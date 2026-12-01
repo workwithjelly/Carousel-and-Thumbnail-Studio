@@ -689,6 +689,22 @@ body.thumb-mode #previewOpen,body.thumb-mode .export-wrap,body.thumb-mode #saveS
 .panel .set-card{margin-bottom:14px}
 .th-dlwrap{position:sticky;bottom:-48px;margin-top:20px;padding:16px 0 20px;background:var(--paper);border-top:1px solid var(--line)}
 .th-dlwrap .btn{margin:0}
+
+/* colour pop-up under the selected text */
+.ink-pop{position:fixed;z-index:80;display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:420px;padding:8px 10px;background:var(--surface);border:1px solid var(--line-strong,#cfc7b9);border-radius:8px;box-shadow:0 8px 24px rgba(20,40,35,.18)}
+.ink-pop .ink-swatch{width:24px;height:24px}
+.ink-pop .color-pick{width:24px;height:24px}
+.ink-pop-t{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--olive);margin-right:2px}
+.ink-sep{width:1px;height:20px;background:var(--line);margin:0 2px}
+/* tighter panel spacing */
+.psec .field{margin-bottom:12px}
+.psec .field .hint{margin-top:4px}
+.psec .psub{padding-top:12px}
+.psec .psub+.psub{margin-top:12px}
+.psec .psub-t{margin-bottom:8px}
+.size-grp{padding:2px 0 6px}.size-grp+.size-grp{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+.size-grp-t{font-size:12.5px;font-weight:600;color:var(--forest);margin:0 0 6px}
+.size-row{margin-bottom:6px!important}.size-row label{margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -781,7 +797,7 @@ body.thumb-mode #previewOpen,body.thumb-mode .export-wrap,body.thumb-mode #saveS
       <div class="field"><label for="bodyFont">Body font</label><select id="bodyFont"></select></div>
       <div class="field"><label for="uploadFont">Upload your own</label><input id="uploadFont" type="file" accept=".ttf,.otf,.woff,.woff2" multiple><span class="hint">TTF, OTF or WOFF. Uploaded fonts stay in this browser.</span></div>
 </div>
-<div class="psub"><p class="psub-t">Text size</p>
+<div class="psub"><p class="psub-t">Text size &amp; spacing</p>
       <div id="sizeBox"></div>
 </div>
 <div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Selected text color</p><button id="inkReset" class="link-btn hidden">Reset slide color</button></div>
@@ -885,7 +901,7 @@ body.thumb-mode #previewOpen,body.thumb-mode .export-wrap,body.thumb-mode #saveS
       <div class="field"><label for="thBodyFontSel">Small text font <span class="hint">label and tags</span></label><select id="thBodyFontSel"></select></div>
       <div class="field"><label for="thFontUpload">Upload your own</label><input id="thFontUpload" type="file" accept=".ttf,.otf,.woff,.woff2" multiple><span class="hint">TTF, OTF or WOFF. Shared with your carousels and kept in this browser.</span></div>
 </div>
-<div class="psub"><p class="psub-t">Text size</p>
+<div class="psub"><p class="psub-t">Text size &amp; spacing</p>
       <div id="thSizeBox"></div>
 </div>
 <div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Selected text color</p><button id="thInkReset" class="link-btn hidden">Reset colors</button></div>
@@ -1138,22 +1154,32 @@ let RICH_SCALE={head:1,text:1};
 /* Text size sliders (Editor + Thumbnails): 70–140% of the template's size */
 function sizeControls(box,getScale,setScale,extra){
   const s=scaleOf(getScale());box.innerHTML='';
-  [['head','Headline'],['text','Other text']].forEach(([k,n])=>{
-    const f=el('div','field'),pct=Math.round(s[k]*100);
-    f.innerHTML=`<label>${n} <span>${pct}%</span></label><input type="range" min="70" max="140" step="5" value="${pct}">`;
-    const inp=f.querySelector('input'),lab=f.querySelector('span');
-    inp.oninput=()=>{lab.textContent=inp.value+'%';const cur=scaleOf(getScale());cur[k]=inp.value/100;setScale(cur,true)};
-    inp.onchange=()=>setScale(scaleOf(getScale()),false);
-    box.append(f);
+  const rows=[['head','Headline'],['text','Other text']];
+  rows.forEach(([k,n])=>{
+    const g=el('div','size-grp');g.append(el('p','size-grp-t',n));
+    [[k,'Size',70,140,5,v=>Math.round(v*100)+'%',v=>v/100,v=>Math.round(v*100)],
+     [k+'Lead','Line spacing',60,160,5,v=>Math.round(v*100)+'%',v=>v/100,v=>Math.round(v*100)],
+     [k+'Track','Letter spacing',-6,12,1,v=>(v>0?'+':'')+Math.round(v*100),v=>v/100,v=>Math.round(v*100)]].forEach(([key,label,min,max,step,fmt,toVal,toInp])=>{
+      const f=el('div','field size-row');f.innerHTML=`<label>${label} <span></span></label><input type="range" min="${min}" max="${max}" step="${step}">`;
+      const inp=f.querySelector('input'),lab=f.querySelector('span');inp.value=toInp(s[key]);lab.textContent=fmt(s[key]);
+      inp.oninput=()=>{const cur=scaleOf(getScale());cur[key]=toVal(+inp.value);lab.textContent=fmt(cur[key]);setScale(cur,true)};
+      inp.onchange=()=>setScale(scaleOf(getScale()),false);
+      g.append(f);
+    });
+    box.append(g);
   });
-  const row=el('div','size-actions'),reset=el('button','link-btn','Reset to 100%');reset.type='button';
-  reset.onclick=()=>{setScale({head:1,text:1},false);sizeControls(box,getScale,setScale,extra)};row.append(reset);
+  const row=el('div','size-actions'),reset=el('button','link-btn','Reset');reset.type='button';
+  reset.onclick=()=>{setScale(scaleOf({}),false);sizeControls(box,getScale,setScale,extra)};row.append(reset);
   if(extra)row.append(extra());box.append(row);
-  const h=el('span','hint','Text can grow until it fills its space on the layout.');box.append(h);
+  box.append(el('span','hint','Text can grow until it fills its space on the layout.'));
 }
-const scaleOf=s=>({head:+(s&&s.head)||1,text:+(s&&s.text)||1});
+
+const scaleOf=s=>{s=s||{};const n=(v,d)=>(v===undefined||v===null||isNaN(+v))?d:+v;
+  return {head:n(s.head,1),text:n(s.text,1),headLead:n(s.headLead,1),textLead:n(s.textLead,1),headTrack:n(s.headTrack,0),textTrack:n(s.textTrack,0)}};
+const isDefaultScale=v=>v.head===1&&v.text===1&&v.headLead===1&&v.textLead===1&&v.headTrack===0&&v.textTrack===0;
 function rich(c,text,o){
-  {const f=RICH_SCALE[o.scaleAs||(o.key==='title'?'head':'text')]||1;if(f!==1)o={...o,size:Math.round(o.size*f),min:Math.max(10,Math.round(o.min*f))}}
+  {const kind=o.scaleAs||(o.key==='title'?'head':'text'),R=RICH_SCALE,f=R[kind]||1,lm=R[kind+'Lead']||1,tr=R[kind+'Track']||0;
+   if(f!==1||lm!==1||tr!==0)o={...o,size:Math.round(o.size*f),min:Math.max(10,Math.round(o.min*f)),lead:o.lead*lm,track:(o.track||0)+tr,italicTrack:o.italicTrack===undefined?undefined:o.italicTrack+tr}}
   let raw=String(text||'');if(o.upper)raw=raw.toUpperCase();
   if(!raw.replace(/\*/g,'').trim())return {top:o.y,bottom:o.y,height:0};
   const marks=o.marks||[];
@@ -1559,7 +1585,7 @@ function renderPanel(){
   }
 }
 function renderSize(){
-  sizeControls($('#sizeBox'),()=>current().scale,(v,live)=>{const s=current();if(v.head===1&&v.text===1)delete s.scale;else s.scale=v;renderCanvas();if(!live){save();refreshActiveThumb()}},
+  sizeControls($('#sizeBox'),()=>current().scale,(v,live)=>{const s=current();if(isDefaultScale(v))delete s.scale;else s.scale=v;renderCanvas();if(!live){save();refreshActiveThumb()}},
     ()=>{const b=el('button','link-btn','Apply to all slides');b.type='button';b.onclick=()=>{const v=current().scale;state.slides.forEach(s=>{if(v)s.scale={...v};else delete s.scale});save();renderEditor();toast('Text size applied to every slide')};return b});
 }
 $('#brandName').value=brandName;
@@ -1620,7 +1646,7 @@ function setTab(name){
   const edit=name==='editor',th=name==='thumbs',tpl=name==='templates';
   $('#editor').classList.toggle('hidden',!edit);$('#templates').classList.toggle('hidden',!tpl);$('#thumbs').classList.toggle('hidden',!th);
   $('#editorTab').setAttribute('aria-selected',String(edit));$('#templatesTab').setAttribute('aria-selected',String(tpl));$('#thumbsTab').setAttribute('aria-selected',String(th));
-  document.body.classList.toggle('thumb-mode',th);
+  document.body.classList.toggle('thumb-mode',th);if(typeof hideInkPop==='function')hideInkPop();
   if(tpl){renderPacks();$('#packDetail').classList.add('hidden');$('#packGallery').classList.remove('hidden')}
   else if(th)thRender();
   else renderEditor();
@@ -1831,6 +1857,7 @@ function slideBg(s){if(!s.bg)s.bg={mode:'template'};return s.bg}
 function bgChanged(){save();renderCanvas();refreshActiveThumb();renderBg();renderInk()}
 function captureSelection(key,ta){
   selection=ta.selectionStart<ta.selectionEnd?{slideId:current().id,key,start:ta.selectionStart,end:ta.selectionEnd}:null;
+  if(selection)showInkPop(ta,applySelectedColor);else if(inkPopFor&&inkPopFor.ta===ta)hideInkPop();
   renderInk();
 }
 function selectedRange(){
@@ -1864,15 +1891,39 @@ function applySelectedColor(color){
   s.marks[r.key]=rest.sort((a,b)=>a.start-b.start);
   save();renderCanvas();refreshActiveThumb();renderInk();
 }
+const INK_BRAND=[['Deep Forest','#003937'],['Soft Clay','#FA9C84'],['Muted Clay','#E3AE9A'],['Olive Field','#897C35'],['Warm Linen','#EFE8DD'],['Paper','#FFFCF7'],['Ink','#1F1F1D']];
+const RECENT_KEY='studio-recent-colors';
+function recentColors(){try{return (JSON.parse(localStorage.getItem(RECENT_KEY))||[]).filter(h=>/^#[0-9a-f]{6}$/i.test(h)).slice(0,6)}catch{return []}}
+function rememberColor(hex){if(!/^#[0-9a-f]{6}$/i.test(hex))return;hex=hex.toLowerCase();if(INK_BRAND.some(([,h])=>h.toLowerCase()===hex))return;
+  const l=[hex,...recentColors().filter(h=>h.toLowerCase()!==hex)].slice(0,6);try{localStorage.setItem(RECENT_KEY,JSON.stringify(l))}catch{}
+  inkRefreshAll()}
+/* builds swatches + custom picker + Default; apply(hex|null) */
+function inkItems(apply,startColor){
+  const items=[],swatch=(name,hex)=>{const b=el('button','ink-swatch');b.type='button';b.style.background=hex;b.title=name+' '+hex;b.setAttribute('aria-label',name+' text color');
+    b.addEventListener('mousedown',e=>e.preventDefault());b.onclick=()=>apply(hex);return b};
+  INK_BRAND.forEach(([n,h])=>items.push(swatch(n,h)));
+  const rec=recentColors();if(rec.length){items.push(el('span','ink-sep'));rec.forEach(h=>items.push(swatch('Your color',h)))}
+  const custom=el('label','color-pick'),input=el('input');input.type='color';input.value=startColor||'#003937';input.setAttribute('aria-label','Pick any color');
+  input.oninput=e=>apply(e.target.value);input.onchange=e=>rememberColor(e.target.value);custom.title='Pick any color (it’s saved to your colors)';custom.append(input);items.push(custom);
+  const reset=el('button','link-btn','Default');reset.type='button';reset.title='Remove color from selected text';reset.addEventListener('mousedown',e=>e.preventDefault());reset.onclick=()=>apply(null);items.push(reset);
+  return items;
+}
+let inkRefreshers=[];function inkRefreshAll(){inkRefreshers.forEach(f=>{try{f()}catch{}})}
+/* small palette that pops up right under the text field you're selecting in */
+const inkPop=(()=>{const d=document.createElement('div');d.id='inkPop';d.className='ink-pop hidden';d.setAttribute('role','toolbar');d.setAttribute('aria-label','Color for selected text');document.body.append(d);return d})();
+let inkPopFor=null;
+function showInkPop(ta,apply){inkPopFor={ta,apply};const lab=el('span','ink-pop-t','Color');inkPop.replaceChildren(lab,...inkItems(apply));inkPop.classList.remove('hidden');placeInkPop()}
+function placeInkPop(){if(!inkPopFor)return;const r=inkPopFor.ta.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){inkPop.classList.add('hidden');return}
+  inkPop.classList.remove('hidden');const w=inkPop.offsetWidth;inkPop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';inkPop.style.top=Math.min(innerHeight-inkPop.offsetHeight-8,r.bottom+6)+'px'}
+function hideInkPop(){inkPopFor=null;inkPop.classList.add('hidden')}
+document.addEventListener('mousedown',e=>{if(!inkPopFor)return;if(inkPop.contains(e.target)||e.target===inkPopFor.ta)return;hideInkPop()});
+document.addEventListener('scroll',()=>placeInkPop(),true);addEventListener('resize',()=>placeInkPop());
+inkRefreshers.push(()=>{if(inkPopFor)showInkPop(inkPopFor.ta,inkPopFor.apply)});
 function renderPalette(){
   const s=current(),p=packs[state.pack],look=resolveLook({...s,textColor:null},p);
-  const colors=[['Template text',look.ink],['Template accent',look.accent],['Coral','#FA9C84'],['Olive','#897C35'],['Cream','#FFFCF7'],['Ink','#1F1F1D']];
-  const seen=new Set(),items=[];
-  for(const [name,hex] of colors){if(seen.has(hex.toLowerCase()))continue;seen.add(hex.toLowerCase());const b=el('button','ink-swatch');b.type='button';b.style.background=hex;b.title=name+' '+hex;b.setAttribute('aria-label',name+' text color');b.onclick=()=>applySelectedColor(hex);items.push(b)}
-  const custom=el('label','color-pick'),input=el('input');input.type='color';input.value=look.ink;input.setAttribute('aria-label','Custom selected text color');input.oninput=e=>applySelectedColor(e.target.value);custom.title='Custom color';custom.append(input);items.push(custom);
-  const reset=el('button','link-btn','Default');reset.type='button';reset.title='Remove color from selected text';reset.onclick=()=>applySelectedColor(null);items.push(reset);
-  $('#inkPalette').replaceChildren(...items);
+  $('#inkPalette').replaceChildren(...inkItems(applySelectedColor,look.ink));
 }
+inkRefreshers.push(()=>{if(!$('#editor').classList.contains('hidden')){renderPalette();renderInk()}});
 function renderInk(){
   const s=current(),r=selectedRange(),text=r?String(s.content[r.key]).slice(r.start,r.end).replace(/\s+/g,' ').trim():'';
   $('#inkSelection').textContent=r?'Selected: “'+(text.length>36?text.slice(0,36)+'…':text)+'”':'Select text to color';
@@ -2897,7 +2948,7 @@ function thFields(){
 async function thRender(){
   if(!thReady){thReady=true;await loadWebFonts();await thPreload()}
   thPick=null;thSegs();thFields();thFontsUI();thInk();thImages();
-  sizeControls($('#thSizeBox'),()=>thCur().scale,(v,live)=>{const t=thCur();if(v.head===1&&v.text===1)delete t.scale;else t.scale=v;thDraw();if(!live){thSave();thRail()}});
+  sizeControls($('#thSizeBox'),()=>thCur().scale,(v,live)=>{const t=thCur();if(isDefaultScale(v))delete t.scale;else t.scale=v;thDraw();if(!live){thSave();thRail()}});
   thRail();thDraw();
 }
 $('#thSet').onclick=e=>{const b=e.target.closest('button');if(!b)return;thCur().set=b.dataset.v;thSave();thRender()};
@@ -2944,17 +2995,14 @@ $('#thFontUpload').onchange=async e=>{for(const file of e.target.files){if(!/\.(
 /* selected text colour — highlight words in a text field, then pick a colour */
 let thPick=null;
 const TH_FIELDS={thLabel:'label',thTitle:'title',thBottom:'bottom'};
-Object.entries(TH_FIELDS).forEach(([id,key])=>{const ta=$('#'+id);const cap=()=>{thPick=ta.selectionStart<ta.selectionEnd?{key,start:ta.selectionStart,end:ta.selectionEnd}:null;thInk()};['select','keyup','mouseup'].forEach(ev=>ta.addEventListener(ev,cap))});
+Object.entries(TH_FIELDS).forEach(([id,key])=>{const ta=$('#'+id);const cap=()=>{thPick=ta.selectionStart<ta.selectionEnd?{key,start:ta.selectionStart,end:ta.selectionEnd}:null;if(thPick)showInkPop(ta,thApplyColor);else if(inkPopFor&&inkPopFor.ta===ta)hideInkPop();thInk()};['select','keyup','mouseup'].forEach(ev=>ta.addEventListener(ev,cap))});
 function thApplyColor(hex){if(!thPick)return;const t=thCur(),k=thPick.key;t.marks=t.marks||{};
   let ms=(t.marks[k]||[]).flatMap(m=>{if(m.end<=thPick.start||m.start>=thPick.end)return [m];const out=[];if(m.start<thPick.start)out.push({...m,end:thPick.start});if(m.end>thPick.end)out.push({...m,start:thPick.end});return out});
   if(hex)ms.push({start:thPick.start,end:thPick.end,color:hex});t.marks[k]=ms.sort((a,b)=>a.start-b.start);thSave();thDraw()}
+inkRefreshers.push(()=>{if(!$('#thumbs').classList.contains('hidden'))thInk()});
 function thInk(){
   const t=thCur(),L=thLook(t);
-  const colors=[['Text',L.ink],['Coral','#FA9C84'],['Olive','#897C35'],['Forest','#003937'],['Cream','#FFFCF7'],['Ink','#1F1F1D']],seen=new Set(),items=[];
-  for(const [n,h] of colors){if(seen.has(h.toLowerCase()))continue;seen.add(h.toLowerCase());const b=el('button','ink-swatch');b.type='button';b.style.background=h;b.title=n+' '+h;b.setAttribute('aria-label',n+' text color');b.onclick=()=>thApplyColor(h);items.push(b)}
-  const custom=el('label','color-pick'),inp=el('input');inp.type='color';inp.value=L.ink;inp.setAttribute('aria-label','Custom selected text color');inp.oninput=e=>thApplyColor(e.target.value);custom.title='Custom color';custom.append(inp);items.push(custom);
-  const reset=el('button','link-btn','Default');reset.type='button';reset.onclick=()=>thApplyColor(null);items.push(reset);
-  $('#thInkPalette').replaceChildren(...items);
+  $('#thInkPalette').replaceChildren(...inkItems(thApplyColor,L.ink));
   const txt=thPick?String(t[thPick.key]||'').slice(thPick.start,thPick.end).replace(/\s+/g,' ').trim():'';
   $('#thInkSel').textContent=thPick?'Selected: “'+(txt.length>36?txt.slice(0,36)+'…':txt)+'”':'Select text to color';
   $('#thInkPalette').querySelectorAll('button,input').forEach(x=>x.disabled=!thPick);
