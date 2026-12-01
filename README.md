@@ -50,7 +50,7 @@ Fonts and colors can be changed in both, so pick by what you're saying, not by t
 ### Make carousels
 - **Two built-in template sets** (Explainer and Bold take), each with a cover, four content layouts (Point, Idea + in practice, Big statement, Point + image) and a Where I'd start closing slide (as a list or as text).
 - **Up to 20 slides** per carousel. Drag to reorder, duplicate, or delete.
-- **Move anything:** drag text and images on the slide. Guides appear when something lines up with the center, the margins or another piece (hold Option/Alt to move freely).
+- **Move anything:** drag text and images on the slide (and text on thumbnails and Reel covers). Guides appear when something lines up with the center, the margins or another piece (hold Option/Alt to move freely).
 - **Format selected text:** highlight words for color, bold, italic, underline and size, or use Cmd/Ctrl + B, I, U.
 - **My carousels:** keep several carousels and switch between them.
 - **Preview** the whole carousel, all slides at once or one at a time.

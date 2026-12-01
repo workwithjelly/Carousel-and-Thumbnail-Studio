@@ -805,6 +805,9 @@ details.psub-fold[open]>summary{margin-bottom:10px}
 </div></details>
 <details class="psec" data-sec="ed-text" open><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
+<div class="psub"><p class="psub-t">Your name on slides</p>
+<div class="field"><input id="brandName" aria-label="Your name on slides" type="text" maxlength="40" placeholder="e.g. your name or brand"><span class="hint">Shown at the top of every slide. Leave it empty to hide it.</span></div>
+</div>
 <div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Content</p><button id="posReset" class="link-btn hidden">Reset text positions</button></div>
       <p class="ink-help">Drag any text on the slide to move it. Guides show when it lines up. Hold Option/Alt to move freely.</p>
       <div id="textFields"></div>
@@ -817,16 +820,13 @@ details.psub-fold[open]>summary{margin-bottom:10px}
 <details class="psub psub-fold" data-sec="ed-size"><summary><p class="psub-t">Text size &amp; spacing</p></summary>
       <div id="sizeBox"></div>
 </details>
-<div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Selected text color</p><button id="inkReset" class="link-btn hidden">Reset slide color</button></div>
-
+<details class="psub psub-fold" data-sec="ed-ink"><summary><p class="psub-t">Selected text color</p></summary>
       <p class="ink-help">Highlight words in a text field, then choose a color. The pop-up also has bold, italic, underline and size, or use Cmd/Ctrl + B, I, U.</p>
       <p id="inkSelection" class="ink-selection" role="status">Select text to color</p>
       <div id="inkPalette" class="ink-palette"></div>
       <p id="inkWarning" class="ink-warning hidden" role="status"></p>
-</div>
-<div class="psub"><p class="psub-t">Your name on slides</p>
-<div class="field"><input id="brandName" aria-label="Your name on slides" type="text" maxlength="40" placeholder="e.g. your name or brand"><span class="hint">Shown at the top of every slide. Leave it empty to hide it.</span></div>
-</div>
+      <button id="inkReset" class="link-btn hidden">Reset slide color</button>
+</details>
 </div></details>
 <details class="psec" data-sec="ed-image" open><summary><span class="psec-t">Image</span><span class="psec-s" id="imgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
@@ -907,7 +907,8 @@ details.psub-fold[open]>summary{margin-bottom:10px}
 </div></details>
 <details class="psec" data-sec="th-text" open><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
-<div class="psub"><p class="psub-t">Content</p>
+<div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Content</p><button id="thPosReset" class="link-btn hidden">Reset text positions</button></div>
+      <p class="ink-help">Drag any text on the thumbnail to move it. Guides show when it lines up. Hold Option/Alt to move freely.</p>
       <div class="field"><label for="thLabel">Small label <span class="hint">optional · series or episode</span></label><textarea id="thLabel" rows="1" maxlength="40"></textarea></div>
       <div class="field"><label for="thTitle">Headline</label><textarea id="thTitle" rows="3"></textarea><span id="thTitleHint" class="hint"></span></div>
       <div id="thBottomField" class="field hidden"><label for="thBottom">Bottom line</label><textarea id="thBottom" rows="2"></textarea></div>
@@ -921,12 +922,12 @@ details.psub-fold[open]>summary{margin-bottom:10px}
 <details class="psub psub-fold" data-sec="th-size"><summary><p class="psub-t">Text size &amp; spacing</p></summary>
       <div id="thSizeBox"></div>
 </details>
-<div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Selected text color</p><button id="thInkReset" class="link-btn hidden">Reset colors</button></div>
-
-      <p class="ink-help">Highlight words in a text field, then choose a color. See the result on the thumbnail.</p>
+<details class="psub psub-fold" data-sec="th-ink"><summary><p class="psub-t">Selected text color</p></summary>
+      <p class="ink-help">Highlight words in a text field, then choose a color. The pop-up also has bold, italic, underline and size, or use Cmd/Ctrl + B, I, U.</p>
       <p id="thInkSel" class="ink-selection" role="status">Select text to color</p>
       <div id="thInkPalette" class="ink-palette"></div>
-</div>
+      <button id="thInkReset" class="link-btn hidden">Reset colors</button>
+</details>
 </div></details>
 <details class="psec" data-sec="th-images" open><summary><span class="psec-t">Images</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
@@ -1179,7 +1180,7 @@ function richLayout(c,o,paras,size){
 /* o: {x,y,w,h,size,min,lead,font,weight,track,stretch,italicFont,italicWeight,italicTrack,color,align,anchor('top'|'bottom'),upper,hl:{fill,text},marks,key} */
 let RICH_SCALE={head:1,text:1};
 /* moved text: per-slide {key:{dx,dy}}; RICH_BOXES records where each text field was drawn (for dragging) */
-let RICH_POS={},RICH_BOXES={},CANVAS_BOXES={},GUIDES=[];
+let RICH_POS={},RICH_BOXES={},CANVAS_BOXES={},GUIDES=[],TH_BOXES={},TH_GUIDES=[];
 /* Text size sliders (Editor + Thumbnails): 70–140% of the template's size */
 function sizeControls(box,getScale,setScale,extra){
   const s=scaleOf(getScale());box.innerHTML='';
@@ -2950,11 +2951,11 @@ function thText(c,t,L){
   const J=L.J;
   const keyOf=text=>text===t.bottom?'bottom':'title';
   const head=(text,o)=>J
-    ?rich(c,text,{scaleAs:'head',font:HF,weight:'500',italicFont:G,italicWeight:'500',lead:.84,track:-.045,italicTrack:-.02,wordGap:.07,color:L.ink,hl:L.hl,marks:M[keyOf(text)]||[],...o})
-    :rich(c,text,{scaleAs:'head',font:HF,weight:'800',stretch:'condensed',upper:true,lead:.84,track:-.012,italicFont:G,italicWeight:'500',italicTrack:-.02,color:L.ink,marks:[...(M[keyOf(text)]||[]),...lastLine(String(text||''),L.tone)],...o});
+    ?rich(c,text,{key:keyOf(text),scaleAs:'head',font:HF,weight:'500',italicFont:G,italicWeight:'500',lead:.84,track:-.045,italicTrack:-.02,wordGap:.07,color:L.ink,hl:L.hl,marks:M[keyOf(text)]||[],...o})
+    :rich(c,text,{key:keyOf(text),scaleAs:'head',font:HF,weight:'800',stretch:'condensed',upper:true,lead:.84,track:-.012,italicFont:G,italicWeight:'500',italicTrack:-.02,color:L.ink,marks:[...(M[keyOf(text)]||[]),...lastLine(String(text||''),L.tone)],...o});
   const label=(o)=>{const raw=String(t.label||'');if(!raw.trim())return {height:0,bottom:o.y};
-    return BF?rich(c,raw,{font:BF,weight:'500',italicFont:G,color:L.voice,lead:1.1,min:18,marks:M.label||[],...o,size:Math.round(o.size*.8)})
-             :rich(c,'*'+raw.replace(/\*/g,'')+'*',{font:G,weight:'400',italicFont:G,color:L.voice,lead:1.1,min:20,marks:(M.label||[]).map(m=>({...m,start:m.start+1,end:m.end+1})),...o})};
+    return BF?rich(c,raw,{key:'label',font:BF,weight:'500',italicFont:G,color:L.voice,lead:1.1,min:18,marks:M.label||[],...o,size:Math.round(o.size*.8)})
+             :rich(c,'*'+raw.replace(/\*/g,'')+'*',{key:'label',font:G,weight:'400',italicFont:G,color:L.voice,lead:1.1,min:20,marks:(M.label||[]).map(m=>({...m,start:m.start+1,end:m.end+1})),...o})};
   if(t.format==='reel'){
     if(lay==='face'){label({x:92,y:330,w:896,h:50,size:40});head(title,{x:90,y:t.label?392:350,w:900,h:t.label?520:560,size:J?150:160,min:64})}
     if(lay==='stack'){label({x:90,y:300,w:900,h:46,size:38,align:'center'});head(title,{x:90,y:t.label?356:320,w:900,h:t.label?270:300,size:J?124:132,min:56,align:'center'});head(t.bottom,{x:90,y:1390,w:900,h:240,size:J?104:112,min:48,align:'center',hl:null})}
@@ -2980,7 +2981,7 @@ function thText(c,t,L){
   }
 }
 function paintThumb(cv,t,k=1,screen=false){
-  RICH_SCALE=scaleOf(t.scale);RICH_POS={};
+  RICH_SCALE=scaleOf(t.scale);RICH_POS=t.pos||{};RICH_BOXES={};
   const {w:TW,h:TH}=thDims(t);
   if(cv.width!==TW*k)cv.width=TW*k;if(cv.height!==TH*k)cv.height=TH*k;
   const c=cv.getContext('2d');c.setTransform(k,0,0,k,0,0);
@@ -2998,7 +2999,9 @@ async function thPreload(){const ids=thumbs.list.flatMap(t=>(t.slots||[]).map(s=
 
 /* ---------- UI ---------- */
 function thDraw(){
-  const t=thCur(),reel=t.format==='reel',D=thDims(t);paintThumb($('#thCanvas'),t,1,true);
+  const t=thCur(),reel=t.format==='reel',D=thDims(t);paintThumb($('#thCanvas'),t,1,true);TH_BOXES={...RICH_BOXES};
+  if(TH_GUIDES.length){const c=$('#thCanvas').getContext('2d');c.save();c.strokeStyle='#E0604A';c.lineWidth=2;c.setLineDash([10,7]);TH_GUIDES.forEach(g=>{c.beginPath();if(g.v!=null){c.moveTo(g.v,0);c.lineTo(g.v,D.h)}else{c.moveTo(0,g.h);c.lineTo(D.w,g.h)}c.stroke()});c.restore()}
+  $('#thPosReset').classList.toggle('hidden',!(t.pos&&Object.keys(t.pos).length));
   $('#thFrameWrap').classList.toggle('reel',reel);
   const off=document.createElement('canvas');paintThumb(off,t,1);
   const s1=$('#thSmall1'),s2=$('#thSmall2'),k=2;
@@ -3044,6 +3047,7 @@ function thImages(){
     box.append(row);
   });
 }
+$('#thPosReset').onclick=()=>{const t=thCur(),was=t.pos;delete t.pos;thSave();thDraw();thRail();toast('Text moved back to the layout','Undo',()=>{t.pos=was;thSave();thDraw();thRail()})};
 const thRailSize=t=>t.format==='reel'?[180,320]:[320,180];
 function thRail(){
   const r=$('#thRail');r.innerHTML='';
@@ -3087,7 +3091,7 @@ $('#thBgDim').oninput=e=>{const t=thCur();t.bg={...t.bg,dim:e.target.value/100};
 $('#thLayout').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=thCur();
   // keep the face photo when switching layouts: it lives in the frame named "your face"
   const old=t.slots||[],byHint={};thFramesOf(t).forEach((f,i)=>{if(old[i])byHint[f.hint]=old[i]});
-  t.layout=b.dataset.v;t.slots=thFramesOf(t).map(f=>byHint[f.hint]||{id:null,ox:0,oy:0,zoom:1,tag:''});
+  if(t.layout!==b.dataset.v)delete t.pos;t.layout=b.dataset.v;t.slots=thFramesOf(t).map(f=>byHint[f.hint]||{id:null,ox:0,oy:0,zoom:1,tag:''});
   thSel=0;thSave();thRender()};
 /* fonts — same list as the Editor, including fonts you uploaded */
 function thFontsUI(){
@@ -3120,7 +3124,7 @@ function thInk(){
   const any=Object.values(t.marks||{}).some(a=>a&&a.length);$('#thInkReset').classList.toggle('hidden',!any);
 }
 $('#thInkReset').onclick=()=>{const t=thCur(),was=t.marks;t.marks={};thSave();thDraw();thInk();toast('Text colors reset','Undo',()=>{t.marks=was;thSave();thDraw();thInk()})};
-$('#thFormat').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=thCur();t.format=b.dataset.v==='reel'?'reel':'yt';thSel=0;thSave();thRender()};
+$('#thFormat').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=thCur(),nf=b.dataset.v==='reel'?'reel':'yt';if(t.format!==nf)delete t.pos;t.format=nf;thSel=0;thSave();thRender()};
 $('#thGridToggle').onchange=e=>{thShowGrid=e.target.checked;thDraw()};
 ['thLabel','thTitle','thBottom'].forEach(id=>{$('#'+id).oninput=e=>{const k={thLabel:'label',thTitle:'title',thBottom:'bottom'}[id],T=thCur();adjustMarks(T,k,T[k]||'',e.target.value);T[k]=e.target.value;thSave();thDraw();clearTimeout(thRail.t);thRail.t=setTimeout(thRail,400)}});
 $('#thFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -3140,6 +3144,24 @@ $('#thDownload').onclick=async()=>{await loadWebFonts();const t=thCur(),cv=docum
   const cv=$('#thCanvas');let d=null;
   const pt=e=>{const r=cv.getBoundingClientRect(),D=thDims(thCur());return {x:(e.clientX-r.left)*D.w/r.width,y:(e.clientY-r.top)*D.h/r.height}};
   const hit=p=>{const fr=thFramesOf(thCur());for(let i=fr.length-1;i>=0;i--){const f=fr[i];if(p.x>=f.x&&p.x<=f.x+f.w&&p.y>=f.y&&p.y<=f.y+f.h)return i}return -1};
+  let td=null;const SN=12;
+  const tHit=p=>{let best=null,ba=Infinity;for(const [k,b] of Object.entries(TH_BOXES)){if(p.x<b.x0-12||p.x>b.x1+12||p.y<b.y0-12||p.y>b.y1+12)continue;const a=(b.x1-b.x0)*(b.y1-b.y0);if(a<ba){ba=a;best=k}}return best};
+  const tSnap=(box,skip,t)=>{const D=thDims(t),vx=[D.w/2,80,D.w-80],hy=[D.h/2];
+    for(const [k,b] of Object.entries(TH_BOXES)){if(k===skip)continue;vx.push(b.x0,(b.x0+b.x1)/2,b.x1);hy.push(b.y0,b.y1)}
+    for(const f of thFramesOf(t)){vx.push(f.x,f.x+f.w/2,f.x+f.w);hy.push(f.y,f.y+f.h/2,f.y+f.h)}
+    let ax=0,ay=0,bx=SN+1,by=SN+1;const g=[];const cx=(box.x0+box.x1)/2,cy=(box.y0+box.y1)/2;
+    for(const v of [box.x0,cx,box.x1])for(const tv of vx){const dd=tv-v;if(Math.abs(dd)<Math.abs(bx)&&Math.abs(dd)<=SN){bx=dd;ax=dd;g[0]={v:tv}}}
+    for(const v of [box.y0,cy,box.y1])for(const th of hy){const dd=th-v;if(Math.abs(dd)<Math.abs(by)&&Math.abs(dd)<=SN){by=dd;ay=dd;g[1]={h:th}}}
+    return {ax,ay,g:g.filter(Boolean)}};
+  cv.addEventListener('pointerdown',e=>{const p=pt(e),k=tHit(p);if(!k)return;const t=thCur(),P=(t.pos||{})[k]||{};
+    td={key:k,p,dx:P.dx||0,dy:P.dy||0,box:{...TH_BOXES[k]},moved:false};cv.setPointerCapture(e.pointerId);e.stopImmediatePropagation();e.preventDefault()});
+  cv.addEventListener('pointermove',e=>{if(!td)return;const t=thCur(),p=pt(e);let mx=p.x-td.p.x,my=p.y-td.p.y;if(!td.moved&&Math.hypot(mx,my)<4)return;td.moved=true;
+    const b=td.box,sn=e.altKey?{ax:0,ay:0,g:[]}:tSnap({x0:b.x0+mx,y0:b.y0+my,x1:b.x1+mx,y1:b.y1+my},td.key,t);mx+=sn.ax;my+=sn.ay;TH_GUIDES=sn.g;
+    t.pos=t.pos||{};t.pos[td.key]={dx:Math.round(td.dx+mx),dy:Math.round(td.dy+my)};thDraw();e.stopImmediatePropagation()});
+  const tEnd=()=>{if(!td)return;const d=td;td=null;TH_GUIDES=[];
+    if(!d.moved){const ta=$('#'+{label:'thLabel',title:'thTitle',bottom:'thBottom'}[d.key]);if(ta){ta.focus();ta.scrollIntoView({block:'center',behavior:'smooth'})}thDraw();return}
+    thSave();thDraw();thRail()};
+  cv.addEventListener('pointerup',tEnd);cv.addEventListener('pointercancel',tEnd);
   cv.addEventListener('pointerdown',e=>{const p=pt(e),i=hit(p);if(i<0)return;thSel=i;const t=thCur(),sl=thSlot(t,i);
     if(!sl.id){thTarget=i;thImages();thDraw();$('#thFile').click();return}
     const f=thFramesOf(t)[i],bm=photoFor(sl.id);if(!bm)return;
@@ -3147,7 +3169,7 @@ $('#thDownload').onclick=async()=>{await loadWebFonts();const t=thCur(),cv=docum
   cv.addEventListener('pointermove',e=>{if(!d)return;const p=pt(e),g=thImgGeom(d.f,d.bm,d.sl);
     d.sl.ox=g.mx?Math.max(-1,Math.min(1,d.ox+(p.x-d.p.x)/g.mx)):0;d.sl.oy=g.my?Math.max(-1,Math.min(1,d.oy+(p.y-d.p.y)/g.my)):0;thDraw()});
   const end=()=>{if(d){d=null;thSave();thRail()}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
-  cv.addEventListener('pointermove',e=>{if(d)return;cv.style.cursor=hit(pt(e))>=0?'grab':'default'});
+  cv.addEventListener('pointermove',e=>{if(d||td)return;const p=pt(e);cv.style.cursor=tHit(p)?'move':hit(p)>=0?'grab':'default'});
 })();
 
 </script>
