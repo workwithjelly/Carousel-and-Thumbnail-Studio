@@ -669,6 +669,26 @@ body.thumb-mode #previewOpen,body.thumb-mode .export-wrap,body.thumb-mode #saveS
 #brandName,.th-slot input[type=text]{width:100%;height:40px;padding:0 12px;border:1px solid #D2D7CF;border-radius:5px;background:var(--surface);font:inherit;font-size:14px;color:var(--forest)}
 .size-actions{display:flex;gap:16px;align-items:center;margin:2px 0 6px}
 .th-dl{width:100%;justify-content:center;height:44px}
+
+/* ---------- Collapsible panel sections ---------- */
+.panel .psec{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin:0 0 12px}
+.panel .psec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;user-select:none}
+.panel .psec>summary::-webkit-details-marker{display:none}
+.psec-t{font-size:15px;font-weight:650;color:var(--forest);letter-spacing:-.01em}
+.psec-s{font-size:12px;color:#7a837c;margin-left:auto}
+.psec-chev{width:18px;height:18px;color:#7a837c;transition:transform .15s;flex:none}
+.psec-s+.psec-chev{margin-left:8px}.psec>summary>.psec-t+.psec-chev{margin-left:auto}
+.psec[open]>summary .psec-chev{transform:rotate(180deg)}
+.psec[open]>summary{border-bottom:1px solid var(--line)}
+.psec>summary:hover .psec-t{text-decoration:underline;text-underline-offset:3px}
+.psec-b{padding:2px 16px 16px}
+.psub{padding-top:16px}
+.psub+.psub{margin-top:16px;border-top:1px dashed var(--line)}
+.psub-t{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);margin:0 0 10px}
+.psub-head{display:flex;justify-content:space-between;align-items:baseline}.psub-head .psub-t{margin:0 0 10px}
+.panel .set-card{margin-bottom:14px}
+.th-dlwrap{position:sticky;bottom:-48px;margin-top:20px;padding:16px 0 20px;background:var(--paper);border-top:1px solid var(--line)}
+.th-dlwrap .btn{margin:0}
 </style>
 </head>
 <body>
@@ -740,22 +760,57 @@ body.thumb-mode #previewOpen,body.thumb-mode .export-wrap,body.thumb-mode #saveS
   </main>
 
   <aside class="panel" aria-label="Slide settings">
-    <section class="group">
-      <div class="field"><label for="brandName">Your name on slides</label><input id="brandName" type="text" maxlength="40" placeholder="e.g. your name or brand"><span class="hint">Shown at the top of every slide. Leave it empty to hide it.</span></div>
-    </section>
     <div class="set-card">
       <div id="setSwatches" class="swatches" aria-hidden="true"></div>
       <div class="set-info"><strong id="setName"></strong><small>Template set</small></div>
       <button id="changeSet" class="btn sm">Change</button>
     </div>
-    <section class="group">
-      <p class="kicker">Slide type</p>
+<details class="psec" data-sec="ed-slide" open><summary><span class="psec-t">Slide type</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b">
       <div id="roleChips" class="roles" role="group" aria-label="Slide type"></div>
       <div id="layoutPicker" class="field layout-picker hidden"><label for="contentLayout">Content layout</label><select id="contentLayout"></select></div>
       <p id="rolePurpose" class="role-purpose"></p>
-    </section>
-    <section class="group">
-      <div class="kicker-row"><p class="kicker">Background</p><button id="bgApplyAll" class="link-btn">Apply to all slides</button></div>
+</div></details>
+<details class="psec" data-sec="ed-text" open><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b">
+<div class="psub"><p class="psub-t">Content</p>
+      <div id="textFields"></div>
+</div>
+<div class="psub"><p class="psub-t">Fonts</p>
+      <div class="field"><label for="headlineFont">Headline font</label><select id="headlineFont"></select></div>
+      <div class="field"><label for="bodyFont">Body font</label><select id="bodyFont"></select></div>
+      <div class="field"><label for="uploadFont">Upload your own</label><input id="uploadFont" type="file" accept=".ttf,.otf,.woff,.woff2" multiple><span class="hint">TTF, OTF or WOFF. Uploaded fonts stay in this browser.</span></div>
+</div>
+<div class="psub"><p class="psub-t">Text size</p>
+      <div id="sizeBox"></div>
+</div>
+<div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Selected text color</p><button id="inkReset" class="link-btn hidden">Reset slide color</button></div>
+
+      <p class="ink-help">Highlight words in a text field, then choose a color. See the result on the slide.</p>
+      <p id="inkSelection" class="ink-selection" role="status">Select text to color</p>
+      <div id="inkPalette" class="ink-palette"></div>
+      <p id="inkWarning" class="ink-warning hidden" role="status"></p>
+</div>
+<div class="psub"><p class="psub-t">Your name on slides</p>
+<div class="field"><input id="brandName" aria-label="Your name on slides" type="text" maxlength="40" placeholder="e.g. your name or brand"><span class="hint">Shown at the top of every slide. Leave it empty to hide it.</span></div>
+</div>
+</div></details>
+<details class="psec" data-sec="ed-image" open><summary><span class="psec-t">Image</span><span class="psec-s" id="imgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b">
+<div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Image on this slide</p><button id="imgRemove" class="link-btn hidden">Remove image</button></div>
+
+      <div id="imgEmpty" class="img-empty"><button id="imgAdd" class="btn sm">Add image</button><span class="hint">A PNG with a transparent background works best for cut-outs.</span></div>
+      <div id="imgControls" class="hidden">
+        <div class="field"><label for="imgSize">Size <span id="imgSizeVal"></span></label><input id="imgSize" type="range" min="10" max="150" step="1"></div>
+        <div class="img-actions"><button id="imgCenter" class="link-btn">Center it</button><span class="hint">Drag the image on the slide to move it.</span></div>
+      </div>
+      <input id="imgFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+</div>
+</div></details>
+<details class="psec" data-sec="ed-bg" open><summary><span class="psec-t">Background</span><span class="psec-s" id="bgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b">
+<div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Background</p><button id="bgApplyAll" class="link-btn">Apply to all slides</button></div>
+
       <div id="bgMode" class="seg" role="group" aria-label="Background type">
         <button data-mode="template">Template</button><button data-mode="color">Color</button><button data-mode="photo">Photo</button>
       </div>
@@ -771,37 +826,8 @@ body.thumb-mode #previewOpen,body.thumb-mode .export-wrap,body.thumb-mode #saveS
         <div class="field"><label>Photo contrast</label><div id="bgTone" class="seg" role="group" aria-label="Text on photo"><button data-tone="light">Light text</button><button data-tone="dark">Dark text</button></div></div>
         <div class="field"><label for="bgDim">Photo fade <span id="bgDimVal"></span></label><input id="bgDim" type="range" min="0" max="85" step="5"><span class="hint">Fades the photo so your text stays readable.</span></div>
       </div>
-    </section>
-    <section class="group" id="imgGroup">
-      <div class="kicker-row"><p class="kicker">Image</p><button id="imgRemove" class="link-btn hidden">Remove image</button></div>
-      <div id="imgEmpty" class="img-empty"><button id="imgAdd" class="btn sm">Add image</button><span class="hint">A PNG with a transparent background works best for cut-outs.</span></div>
-      <div id="imgControls" class="hidden">
-        <div class="field"><label for="imgSize">Size <span id="imgSizeVal"></span></label><input id="imgSize" type="range" min="10" max="150" step="1"></div>
-        <div class="img-actions"><button id="imgCenter" class="link-btn">Center it</button><span class="hint">Drag the image on the slide to move it.</span></div>
-      </div>
-      <input id="imgFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-    </section>
-    <section class="group ink-group">
-      <div class="kicker-row"><p class="kicker">Selected text color</p><button id="inkReset" class="link-btn hidden">Reset slide color</button></div>
-      <p class="ink-help">Highlight words in a text field, then choose a color. See the result on the slide.</p>
-      <p id="inkSelection" class="ink-selection" role="status">Select text to color</p>
-      <div id="inkPalette" class="ink-palette"></div>
-      <p id="inkWarning" class="ink-warning hidden" role="status"></p>
-    </section>
-    <section class="group">
-      <p class="kicker">Content</p>
-      <div id="textFields"></div>
-    </section>
-    <section class="group">
-      <p class="kicker">Text size</p>
-      <div id="sizeBox"></div>
-    </section>
-    <details class="fold">
-      <summary><span class="kicker">Fonts</span><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <div class="field"><label for="headlineFont">Headline font</label><select id="headlineFont"></select></div>
-      <div class="field"><label for="bodyFont">Body font</label><select id="bodyFont"></select></div>
-      <div class="field"><label for="uploadFont">Upload your own</label><input id="uploadFont" type="file" accept=".ttf,.otf,.woff,.woff2" multiple><span class="hint">TTF, OTF or WOFF. Uploaded fonts stay in this browser.</span></div>
-    </details>
+</div>
+</div></details>
   </aside>
 </div>
 
@@ -832,17 +858,54 @@ body.thumb-mode #previewOpen,body.thumb-mode .export-wrap,body.thumb-mode #saveS
     </div>
   </main>
   <aside class="panel" aria-label="Thumbnail settings">
-    <section class="group">
-      <p class="kicker">Format</p>
+<details class="psec" data-sec="th-format" open><summary><span class="psec-t">Format & layout</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b">
+<div class="psub"><p class="psub-t">Format</p>
       <div id="thFormat" class="seg" role="group" aria-label="Format"><button data-v="yt">YouTube · 16:9</button><button data-v="reel">Reel cover · 9:16</button></div>
       <label id="thGridRow" class="th-gridrow hidden"><input id="thGridToggle" type="checkbox" checked> Show profile grid crop</label>
-    </section>
-    <section class="group">
-      <p class="kicker">Look</p>
+</div>
+<div class="psub"><p class="psub-t">Layout</p>
+      <div id="thLayout" class="th-layouts" role="group" aria-label="Layout">
+        <button data-v="face"><b>Headline + face</b><span>Big headline left, you framed on the right</span></button>
+        <button data-v="stack"><b>Text above + below</b><span>One line on top, you in the middle, one line under</span></button>
+        <button data-v="split"><b>Face + screenshot</b><span>Headline on top, your screen and your face side by side</span></button>
+      </div>
+</div>
+</div></details>
+<details class="psec" data-sec="th-text" open><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b">
+<div class="psub"><p class="psub-t">Content</p>
+      <div class="field"><label for="thLabel">Small label <span class="hint">optional · series or episode</span></label><textarea id="thLabel" rows="1" maxlength="40"></textarea></div>
+      <div class="field"><label for="thTitle">Headline</label><textarea id="thTitle" rows="3"></textarea><span id="thTitleHint" class="hint"></span></div>
+      <div id="thBottomField" class="field hidden"><label for="thBottom">Bottom line</label><textarea id="thBottom" rows="2"></textarea></div>
+      <p class="th-note">Five words or fewer reads best on a phone.</p>
+</div>
+<div class="psub"><p class="psub-t">Fonts</p>
+      <div class="field"><label for="thHeadFontSel">Headline font</label><select id="thHeadFontSel"></select></div>
+      <div class="field"><label for="thBodyFontSel">Small text font <span class="hint">label and tags</span></label><select id="thBodyFontSel"></select></div>
+      <div class="field"><label for="thFontUpload">Upload your own</label><input id="thFontUpload" type="file" accept=".ttf,.otf,.woff,.woff2" multiple><span class="hint">TTF, OTF or WOFF. Shared with your carousels and kept in this browser.</span></div>
+</div>
+<div class="psub"><p class="psub-t">Text size</p>
+      <div id="thSizeBox"></div>
+</div>
+<div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Selected text color</p><button id="thInkReset" class="link-btn hidden">Reset colors</button></div>
+
+      <p class="ink-help">Highlight words in a text field, then choose a color. See the result on the thumbnail.</p>
+      <p id="thInkSel" class="ink-selection" role="status">Select text to color</p>
+      <div id="thInkPalette" class="ink-palette"></div>
+</div>
+</div></details>
+<details class="psec" data-sec="th-images" open><summary><span class="psec-t">Images</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b">
+      <div id="thImgs"></div>
+      <input id="thFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+</div></details>
+<details class="psec" data-sec="th-look" open><summary><span class="psec-t">Look & background</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b">
+<div class="psub"><p class="psub-t">Look</p>
       <div id="thSet" class="seg" role="group" aria-label="Look"><button data-v="journal">Field Journal</button><button data-v="cutout">Cutout</button></div>
-    </section>
-    <section class="group">
-      <p class="kicker">Background</p>
+</div>
+<div class="psub"><p class="psub-t">Background</p>
       <div id="thBgMode" class="seg" role="group" aria-label="Background type"><button data-mode="template">Template</button><button data-mode="color">Color</button><button data-mode="photo">Photo</button></div>
       <div id="thBg" class="seg th-seg2" role="group" aria-label="Template background"><button data-v="light">Light</button><button data-v="dark">Forest</button></div>
       <div id="thBgColor" class="th-bgbox hidden"><div id="thSwatches" class="th-swatches"></div><span class="hint">Text switches to light or dark to stay readable.</span></div>
@@ -854,46 +917,10 @@ body.thumb-mode #previewOpen,body.thumb-mode .export-wrap,body.thumb-mode #saveS
         </div>
         <input id="thBgFile" type="file" accept="image/*" hidden>
       </div>
-    </section>
-    <section class="group">
-      <p class="kicker">Layout</p>
-      <div id="thLayout" class="th-layouts" role="group" aria-label="Layout">
-        <button data-v="face"><b>Headline + face</b><span>Big headline left, you framed on the right</span></button>
-        <button data-v="stack"><b>Text above + below</b><span>One line on top, you in the middle, one line under</span></button>
-        <button data-v="split"><b>Face + screenshot</b><span>Headline on top, your screen and your face side by side</span></button>
-      </div>
-    </section>
-    <section class="group">
-      <p class="kicker">Text</p>
-      <div class="field"><label for="thLabel">Small label <span class="hint">optional · series or episode</span></label><textarea id="thLabel" rows="1" maxlength="40"></textarea></div>
-      <div class="field"><label for="thTitle">Headline</label><textarea id="thTitle" rows="3"></textarea><span id="thTitleHint" class="hint"></span></div>
-      <div id="thBottomField" class="field hidden"><label for="thBottom">Bottom line</label><textarea id="thBottom" rows="2"></textarea></div>
-      <p class="th-note">Five words or fewer reads best on a phone.</p>
-    </section>
-    <section class="group">
-      <p class="kicker">Text size</p>
-      <div id="thSizeBox"></div>
-    </section>
-    <section class="group">
-      <p class="kicker">Images</p>
-      <div id="thImgs"></div>
-      <input id="thFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-    </section>
-    <section class="group ink-group">
-      <div class="kicker-row"><p class="kicker">Selected text color</p><button id="thInkReset" class="link-btn hidden">Reset colors</button></div>
-      <p class="ink-help">Highlight words in a text field, then choose a color. See the result on the thumbnail.</p>
-      <p id="thInkSel" class="ink-selection" role="status">Select text to color</p>
-      <div id="thInkPalette" class="ink-palette"></div>
-    </section>
-    <details class="fold">
-      <summary><span class="kicker">Fonts</span><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <div class="field"><label for="thHeadFontSel">Headline font</label><select id="thHeadFontSel"></select></div>
-      <div class="field"><label for="thBodyFontSel">Small text font <span class="hint">label and tags</span></label><select id="thBodyFontSel"></select></div>
-      <div class="field"><label for="thFontUpload">Upload your own</label><input id="thFontUpload" type="file" accept=".ttf,.otf,.woff,.woff2" multiple><span class="hint">TTF, OTF or WOFF. Shared with your carousels and kept in this browser.</span></div>
-    </details>
-    <section class="group">
-      <button id="thDownload" class="btn primary th-dl">Download</button>
-    </section>
+</div>
+</div></details>
+<div class="th-dlwrap"><button id="thDownload" class="btn primary th-dl">Download</button>
+    </section></div>
   </aside>
 </div>
 
@@ -1858,6 +1885,7 @@ function renderInk(){
 $('#inkReset').onclick=()=>{delete current().textColor;save();renderCanvas();refreshActiveThumb();renderInk();renderBg()};
 function renderBg(){
   const s=current(),b=s.bg||{mode:'template'},mode=b.mode||'template';
+  $('#bgStatus').textContent={template:'Template',color:'Color',photo:'Photo'}[mode]||'';
   document.querySelectorAll('#bgMode button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode===mode)));
   $('#bgColorBox').classList.toggle('hidden',mode!=='color');
   $('#bgPhotoBox').classList.toggle('hidden',mode!=='photo');
@@ -2638,13 +2666,14 @@ async function storeSlideImage(file){
 }
 function renderImg(){
   const s=current(),im=s.img;
+  $('#imgStatus').textContent=im?'Added':'None';
   $('#imgEmpty').classList.toggle('hidden',!!im);$('#imgControls').classList.toggle('hidden',!im);$('#imgRemove').classList.toggle('hidden',!im);
   if(im){const pct=Math.round(im.w/1080*100);$('#imgSize').value=pct;$('#imgSizeVal').textContent=pct+'%'}
 }
 $('#imgAdd').onclick=()=>$('#imgFile').click();
 $('#imgFile').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
-  try{const id=await storeSlideImage(f),s=current(),def=imageDefaults(packs[state.pack],s.role);s.img={id,...def};save();renderEditor();toast('Image added. Drag it on the slide to move it.')}
+  try{const id=await storeSlideImage(f),s=current(),def=imageDefaults(packs[state.pack],s.role);s.img={id,...def};save();renderEditor();openSec('ed-image');toast('Image added. Drag it on the slide to move it.')}
   catch{toast('Could not load that image')}
 };
 $('#imgRemove').onclick=()=>{const s=current(),was=s.img;delete s.img;save();renderEditor();toast('Image removed','Undo',()=>{s.img=was;save();renderEditor()})};
@@ -2668,6 +2697,11 @@ $('#imgCenter').onclick=()=>{const s=current();if(!s.img)return;s.img.cx=540;sav
 /* ---------- Boot ---------- */
 renderEditor();
 Promise.all([loadWebFonts(),preloadPhotos()]).then(()=>{renderEditor();return restoreFonts()});
+/* panel sections: remember which are open */
+(function(){const K='studio-panel-sections';let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch{}
+  document.querySelectorAll('.psec').forEach(d=>{const k=d.dataset.sec;if(k in st)d.open=!!st[k];d.addEventListener('toggle',()=>{st[k]=d.open;try{localStorage.setItem(K,JSON.stringify(st))}catch{}})});})();
+function openSec(k){const d=document.querySelector(`.psec[data-sec="${k}"]`);if(d&&!d.open){d.open=true}if(d)d.scrollIntoView({block:'nearest',behavior:'smooth'})}
+
 
 /* =====================================================================
    THUMBNAILS — 1280 × 720 YouTube thumbnails in the Field Journal / Cutout looks
