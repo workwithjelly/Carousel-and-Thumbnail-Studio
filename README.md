@@ -8,6 +8,21 @@ No sign-up, no install. It's a single HTML file, and everything you make stays i
 
 ![The carousel editor](docs/editor.png)
 
+## Made with it
+
+<table>
+  <tr>
+    <td><img src="docs/sample-carousel.png" alt="A carousel slide" height="260"></td>
+    <td><img src="docs/sample-reel-cover.jpg" alt="A Reel cover" height="260"></td>
+    <td><img src="docs/sample-youtube-thumbnail.jpg" alt="A YouTube thumbnail" height="260"></td>
+  </tr>
+  <tr>
+    <td align="center">Carousel slide</td>
+    <td align="center">Reel cover</td>
+    <td align="center">YouTube thumbnail</td>
+  </tr>
+</table>
+
 ## Why I built it
 
 Every time I opened a design app to make a carousel, I'd end up adding things just because the options were there. I wanted the opposite: a few strong templates, text and images only, and nothing to fiddle with. So I built a deliberately narrow tool. Pick a template, write, export.
@@ -27,14 +42,6 @@ It also keeps my carousels, thumbnails and Reel covers looking like they belong 
 **Field Journal** is serif-led: tight EB Garamond headlines on grid paper, with small Bricolage Grotesque text that moves around the slide.
 
 **Cutout** is loud: condensed all-caps Bricolage Grotesque, big cut-out images, and Garamond italic as the aside.
-
-![The two template sets](docs/templates.png)
-
-## Thumbnails and Reel covers
-
-![The thumbnail maker](docs/thumbnails.png)
-
-![A Reel cover with the profile grid crop guide](docs/reel-cover.png)
 
 ## Everything it can do
 
