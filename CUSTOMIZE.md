@@ -25,7 +25,7 @@ The whole studio is one file: HTML, CSS and JavaScript together. Slides are draw
 
 ### How a slide is drawn
 - **`paint()`**: draws the background, texture and image, then hands off to the set's painter.
-- **`paintJournal()`** and **`paintCutout()`**: one block per slide type. Each text field is placed with an x, y, width, height, size and line spacing, on a 1080 × 1350 canvas.
+- **`paintJournal()`** (Explainer) and **`paintCutout()`** (Bold take): one block per slide type. Each text field is placed with an x, y, width, height, size and line spacing, on a 1080 × 1350 canvas.
 - **`rich()`**: the text engine every layout uses. It handles `*italic*` words, coloured words, letter spacing, condensed width, the highlight block, and shrinking text until it fits its box. Options worth knowing: `size`, `min`, `lead` (line spacing), `track` (letter spacing in em), `stretch: 'condensed'`, `upper`, `hl` (highlight block colours), `anchor: 'bottom'`.
 - **`brandMark()`**: draws "Your name on slides" at the top.
 - **`texture()`**: draws grid, grain, paper and dot textures.

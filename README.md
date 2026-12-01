@@ -37,16 +37,18 @@ It also keeps my carousels, thumbnails and Reel covers looking like they belong 
 | YouTube thumbnail | 1280 × 720 (16:9) | JPG |
 | Reel cover | 1080 × 1920 (9:16) | JPG |
 
-## Two looks
+## Two template sets
 
-**Field Journal** is serif-led: tight EB Garamond headlines on grid paper, with small Bricolage Grotesque text that moves around the slide.
+**Explainer** is for teaching: how-tos, frameworks, guide summaries and lessons from client work. There's room for full sentences, so each slide can explain one idea and what it looks like in practice.
 
-**Cutout** is loud: condensed all-caps Bricolage Grotesque, big cut-out images, and Garamond italic as the aside.
+**Bold take** is for opinions, stories and big statements, where the headline does the work. Few words per slide, big headlines and a big image.
+
+Fonts and colors can be changed in both, so pick by what you're saying, not by the look.
 
 ## Everything it can do
 
 ### Make carousels
-- **Two built-in template sets** (Field Journal and Cutout), each with a cover, four content layouts and a closing slide.
+- **Two built-in template sets** (Explainer and Bold take), each with a cover, four content layouts (Point, Idea + in practice, Big statement, Point + image) and a Where I'd start closing slide.
 - **Up to 20 slides** per carousel. Drag to reorder, duplicate, or delete.
 - **My carousels:** keep several carousels and switch between them.
 - **Preview** the whole carousel, all slides at once or one at a time.
@@ -79,8 +81,8 @@ It also keeps my carousels, thumbnails and Reel covers looking like they belong 
 - **Your name on slides:** add it at the top of the Editor panel to show it on every slide, or leave it empty to hide it.
 
 ### Writing shortcuts
-- Put `*asterisks*` around a word to make it italic Garamond. In Field Journal, it also gets a solid highlight block.
-- In Cutout, press Enter before the words you want in the second tone.
+- Put `*asterisks*` around a word to make it italic Garamond. In Explainer, it also gets a solid highlight block.
+- In Bold take, press Enter before the words you want in the second tone.
 
 ### Export
 - **Instagram:** every slide as a PNG, in one ZIP. Or download a single slide.
@@ -100,7 +102,7 @@ Please customise the studio for my brand:
 - Headline font: [a Google Font] · Body font: [a Google Font]
 - The feel I want: [e.g. calm and editorial / bold and playful]
 - Reference images: [attach 2–3 carousels or thumbnails you love]
-- Keep or remove: [e.g. keep Field Journal, replace Cutout with my own set]
+- Keep or remove: [e.g. keep Explainer, replace Bold take with my own set]
 
 Change only what's needed, keep everything else working, and give me back the full updated index.html. Then list what you changed.
 ```

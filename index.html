@@ -921,7 +921,7 @@ body.thumb-mode #previewOpen,body.thumb-mode .export-wrap,body.thumb-mode #saveS
 <details class="psec" data-sec="th-look" open><summary><span class="psec-t">Look & background</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
 <div class="psub"><p class="psub-t">Look</p>
-      <div id="thSet" class="seg" role="group" aria-label="Look"><button data-v="journal">Field Journal</button><button data-v="cutout">Cutout</button></div>
+      <div id="thSet" class="seg" role="group" aria-label="Look"><button data-v="journal">Explainer</button><button data-v="cutout">Bold take</button></div>
 </div>
 <div class="psub"><p class="psub-t">Background</p>
       <div id="thBgMode" class="seg" role="group" aria-label="Background type"><button data-mode="template">Template</button><button data-mode="color">Color</button><button data-mode="photo">Photo</button></div>
@@ -947,7 +947,7 @@ body.thumb-mode #previewOpen,body.thumb-mode .export-wrap,body.thumb-mode #saveS
   <div class="templates-inner">
     <div id="packGallery">
       <div class="page-head"><h1 class="page-title">Template <em>sets</em></h1><button id="tplNew" class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Upload template</button></div>
-      <p class="page-lede">Each set has its own colors, type and texture. Use Cover, Content and Closing slides, then choose a layout for Content.</p>
+      <p class="page-lede">Pick a set by what the post is doing. Fonts and colors can be changed in any of them. Use Cover, Content and Closing slides, then choose a layout for Content.</p>
       <div id="packCards" class="set-grid"></div>
       <div id="packMore"></div>
     </div>
@@ -1109,8 +1109,8 @@ const baseFonts = [
 /* =====================================================================
    FIELD JOURNAL + CUTOUT — the two WWJ sets (Nov 2026)
    Type in *asterisks* to make words italic Garamond.
-   Field Journal: on content slides those words also get a solid block.
-   Cutout: press Enter before the words you want in the second tone.
+   Explainer: on content slides those words also get a solid block.
+   Bold take: press Enter before the words you want in the second tone.
    ===================================================================== */
 const ROMAN=['i.','ii.','iii.','iv.','v.','vi.'];
 /* Rich text: *italic* segments, colour marks, letter spacing, condensed width, block highlight */
@@ -1334,8 +1334,8 @@ function paintCutout(c,slide,role,index,total,head,body,ink,accent,look){
 }
 
 Object.assign(packs,{
-  journal:{name:'Field Journal',tagline:'Garamond-led · grid paper',layout:'journal',texture:'grid',
-    description:'Serif-led and quiet. Tight Garamond headlines on grid paper, small Bricolage text that moves around the slide. Type *asterisks* around words to make them italic. On content slides those words also get a solid block.',
+  journal:{name:'Explainer',tagline:'For teaching, how-tos and frameworks',layout:'journal',texture:'grid',
+    description:'Use it when you’re teaching something: a how-to, a framework, a summary of a guide or a lesson from client work. There’s room for full sentences, so each slide can explain one idea and what it looks like in practice. Tip: type *asterisks* around a word to highlight it.',
     fonts:{head:'EB Garamond',body:'Bricolage Grotesque'},
     imageBox:{cover:{cx:760,cy:1130,w:300},detail:{cx:540,cy:710,w:400},any:{cx:760,cy:1120,w:320}},
     colors:{cover:['#F5F1EA','#003937','#897C35'],explanation:['#F5F1EA','#003937','#897C35'],progression:['#F5F1EA','#003937','#897C35'],transition:['#F5F1EA','#003937','#897C35'],detail:['#F5F1EA','#003937','#897C35'],closing:['#003937','#F5F1EA','#FA9C84']},
@@ -1347,8 +1347,8 @@ Object.assign(packs,{
       transition:{eyebrow:'So before you rebuild —',title:'Make the decisions *first.*',body:'The design gets easier once the job of the workspace is clear.'},
       closing:{eyebrow:'',title:'Three decisions to make *first.*',items:'What the workspace is for\nHow work actually moves\nWho keeps it current',sub:'Save this before your next rebuild.'}
     }},
-  cutout:{name:'Cutout',tagline:'Condensed caps · cut-out images',layout:'cutout',texture:'grain',
-    description:'Sans-led and loud. Condensed all-caps Bricolage, a big cut-out image, Garamond italic as the aside. Press Enter before the words you want in the second tone. On the cover, drag the image to the top and the headline moves to the bottom.',
+  cutout:{name:'Bold take',tagline:'For opinions, stories and big statements',layout:'cutout',texture:'grain',
+    description:'Use it when the headline does the work: an opinion, a hot take, a personal story, an announcement or a before-and-after with photos. Few words per slide, big headlines and a big image. Tip: press Enter before the words you want in the second tone, and drag the cover image to the top to move the headline down.',
     fonts:{head:'Bricolage Grotesque',body:'Bricolage Grotesque'},
     imageBox:{cover:{cx:790,cy:1130,w:540},detail:{cx:540,cy:470,w:888},any:{cx:780,cy:1100,w:560}},
     colors:{cover:['#F7F4EE','#003937','#A7A08E'],explanation:['#F7F4EE','#003937','#A7A08E'],progression:['#F7F4EE','#003937','#A7A08E'],transition:['#F7F4EE','#003937','#A7A08E'],detail:['#003937','#F5F1EA','#FA9C84'],closing:['#003937','#F5F1EA','#FA9C84']},
@@ -2634,7 +2634,7 @@ async function importTemplateFile(file){
 const HIDE_KEY='jelly-hidden-sets';
 let hiddenSets=[];try{hiddenSets=JSON.parse(localStorage.getItem(HIDE_KEY))||[]}catch{hiddenSets=[]}
 function saveHidden(){try{localStorage.setItem(HIDE_KEY,JSON.stringify(hiddenSets))}catch{}}
-/* one-time: tuck the older built-in sets away so the gallery opens on Field Journal + Cutout (undo with "Show hidden sets") */
+/* one-time: tuck the older built-in sets away so the gallery opens on Explainer + Bold take (undo with "Show hidden sets") */
 try{if(!localStorage.getItem('jelly-two-sets-v1')){['index','sunlit','linen','field','poster','editorial','quote'].forEach(id=>{if(id!==state.pack&&!hiddenSets.includes(id))hiddenSets.push(id)});saveHidden();localStorage.setItem('jelly-two-sets-v1','1')}}catch{}
 function hideSet(id){
   const p=packs[id];if(!p)return;
@@ -2763,7 +2763,7 @@ function openSec(k){const d=document.querySelector(`.psec[data-sec="${k}"]`);if(
 
 
 /* =====================================================================
-   THUMBNAILS — 1280 × 720 YouTube thumbnails in the Field Journal / Cutout looks
+   THUMBNAILS — 1280 × 720 YouTube thumbnails in the Explainer / Bold take looks
    Own state, own canvas; shares fonts, rich text and photo storage with carousels.
    ===================================================================== */
 const TH_KEY='jelly-thumbs-v1';
