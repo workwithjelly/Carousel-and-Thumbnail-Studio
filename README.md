@@ -87,6 +87,26 @@ It also keeps my carousels, thumbnails and Reel covers looking like they belong 
 - **LinkedIn:** the whole carousel as one PDF, a page per slide.
 - **Thumbnails and Reel covers:** a JPG at the exact size each platform uses.
 
+## Make it yours
+
+Want your own colours, fonts and layouts? You don't need to code. Download `index.html` and `CUSTOMIZE.md` from this repo, attach both to a chat with Claude (or another AI assistant that can write code), and paste the prompt below, filled in with your details.
+
+```
+I'm attaching index.html (a carousel and thumbnail studio) and CUSTOMIZE.md (a guide to its code). Read CUSTOMIZE.md first and follow its design rules.
+
+Please customise the studio for my brand:
+- My name or brand (shown on slides): [your name]
+- Colours: [background], [text], [accent] (hex codes if you have them)
+- Headline font: [a Google Font] · Body font: [a Google Font]
+- The feel I want: [e.g. calm and editorial / bold and playful]
+- Reference images: [attach 2–3 carousels or thumbnails you love]
+- Keep or remove: [e.g. keep Field Journal, replace Cutout with my own set]
+
+Change only what's needed, keep everything else working, and give me back the full updated index.html. Then list what you changed.
+```
+
+Open the new `index.html` in your browser to try it. If something looks off, tell the assistant what you see and ask for a fix. `CUSTOMIZE.md` also works on its own if you'd rather edit the code yourself.
+
 ## Privacy
 
 Nothing is uploaded anywhere. Your carousels, thumbnails, photos and fonts are saved in your browser's local storage. That also means they're tied to that browser on that device. Clearing your browser data clears your work, so export anything you want to keep.

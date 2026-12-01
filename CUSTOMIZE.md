@@ -1,0 +1,69 @@
+# Customising the studio
+
+A map of `index.html` for anyone (or any AI assistant) changing the studio to fit their own brand. Read this before editing: it says where things live and which design rules keep the output looking good.
+
+The whole studio is one file: HTML, CSS and JavaScript together. Slides are drawn on a `<canvas>`, so most visual changes happen in JavaScript, not CSS. Search for the names below rather than relying on line numbers, which shift as the file changes.
+
+## Where things live
+
+### Fonts
+- **Google Fonts link** in `<head>`: the `fonts.googleapis.com/css2?family=...` line. Add or swap families here. Keep the variable axes (`wght`, and `wdth` for condensed styles) if your layouts use them.
+- **`loadWebFonts()`**: the list of weights the studio waits for before drawing. Add any new family and weight you use, or the first render may fall back to a system font.
+- **`baseFonts`**: the fonts offered in the Fonts dropdowns.
+- **`GARAMOND`**: the italic accent font used for `*asterisk*` words. Change it if you want a different accent face.
+
+### Template sets (carousels)
+- **`Object.assign(packs, { journal: {...}, cutout: {...} })`**: the two built-in sets. Each set has:
+  - `name`, `tagline`, `description`: shown in the gallery
+  - `layout`: which painter function draws it (`'journal'` or `'cutout'`)
+  - `texture`: background texture (`'grid'`, `'grain'`, `'paper'`, `'dots'` or `'none'`)
+  - `fonts`: `{head, body}` defaults
+  - `colors`: per slide type, `[background, text, accent]`
+  - `imageBox`: default position and width for an added image, per slide type
+  - `samples`: the example text shown in the gallery and in a new carousel
+- **Slide types** are in `roles` and `roleOrder`: `cover`, `explanation` (Text 1), `progression` (Two sections), `transition` (Statement), `detail` (Text 2), `closing`. Their text fields (`eyebrow`, `title`, `body`, `sub`, `items`…) are defined in `roles`.
+
+### How a slide is drawn
+- **`paint()`**: draws the background, texture and image, then hands off to the set's painter.
+- **`paintJournal()`** and **`paintCutout()`**: one block per slide type. Each text field is placed with an x, y, width, height, size and line spacing, on a 1080 × 1350 canvas.
+- **`rich()`**: the text engine every layout uses. It handles `*italic*` words, coloured words, letter spacing, condensed width, the highlight block, and shrinking text until it fits its box. Options worth knowing: `size`, `min`, `lead` (line spacing), `track` (letter spacing in em), `stretch: 'condensed'`, `upper`, `hl` (highlight block colours), `anchor: 'bottom'`.
+- **`brandMark()`**: draws "Your name on slides" at the top.
+- **`texture()`**: draws grid, grain, paper and dot textures.
+
+To add a third set: copy the `cutout` entry in `packs`, give it a new id and `layout` name, write a `paintYourSet()` function modelled on `paintCutout()`, and add one line to `paint()`: `if(pack.layout==='yourset')return paintYourSet(...)`.
+
+### Colours
+- **`brandSwatches`**: colours offered for carousel backgrounds and text.
+- **`TH_SWATCHES`**: colours offered for thumbnail backgrounds.
+- **`resolveLook()`**: works out readable text colours when someone picks a background colour or photo.
+
+### Thumbnails and Reel covers
+- **`TH_LAYOUTS`** (YouTube, 1280 × 720) and **`TH_REEL`** (Reel cover, 1080 × 1920): the photo frames for each layout as `{x, y, w, h, r}`.
+- **`thLook()`**: colours for each look and background.
+- **`thText()`**: where the label, headline and bottom line go in each layout and format.
+
+### Saved data
+Everything is stored in the browser: carousels in `localStorage` (`jelly-carousel-library-v1`), thumbnails in `jelly-thumbs-v1`, and images and fonts in IndexedDB. If you rename these keys, existing users lose access to their saved work, so leave them alone unless you're starting fresh.
+
+## Design rules that keep it looking good
+
+These are what make the two built-in sets feel designed rather than templated. Keep them in any new set.
+
+1. **Scale contrast.** Headlines are roughly 4–5× the body size. When everything is similar in size, every slide feels the same.
+2. **Two kinds of line spacing.** Headlines sit tight (about 0.70–0.90). Body text breathes (about 1.35–1.45).
+3. **Weight contrast.** Pair a heavy headline with light body text (for example 800 with 300–350).
+4. **Condensed type works in caps.** Condensed extra-bold looks strong in ALL CAPS and awkward in lowercase.
+5. **Text moves.** Body text doesn't always sit under the headline. Drop it to a corner, centre it under an image, or set it opposite a short line.
+6. **One emphasis per slide.** An italic word, a highlight block, a second tone or a colour. Pick one.
+7. **Text and images only.** No decorative lines, icons or shapes. It keeps slides consistent and quick to make.
+8. **Check it small.** Thumbnails are seen at phone size. Five words or fewer in a headline reads best.
+
+## Testing a change
+
+Open `index.html` in a browser and check, for every slide type in every set:
+- long and short headlines (text should shrink to fit, never overlap)
+- a slide with an image and one without
+- a colour background and a photo background
+- the export: a ZIP of PNGs, the PDF, and a thumbnail JPG
+
+Nothing needs building or installing. Edit the file, refresh the page, and you'll see the change.
