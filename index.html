@@ -724,6 +724,23 @@ details.psub-fold[open]>summary{margin-bottom:10px}
 .fmt-btn[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
 .fmt-btn.fb{font-weight:800}.fmt-btn.fi{font-style:italic;font-family:"EB Garamond",Georgia,serif;font-size:15px}.fmt-btn.fu{text-decoration:underline}
 .fmt-size{font-size:12px;color:#7a837c;min-width:36px;text-align:center;font-variant-numeric:tabular-nums}
+/* compact selection pop-up (2026-12-01): borderless format buttons, divider, small round swatches */
+.ink-pop{width:max-content;max-width:calc(100vw - 16px);padding:6px;gap:0;border-radius:10px;border-color:#DCE1DA;box-shadow:0 6px 20px rgba(20,40,35,.14)}
+.ink-pop .fmt-row{gap:2px;flex-wrap:nowrap}
+.ink-pop .fmt-btn{min-width:28px;height:28px;padding:0 6px;border:0;border-radius:6px;background:transparent;font-size:13px}
+.ink-pop .fmt-btn:hover{background:rgba(0,57,55,.07)}
+.ink-pop .fmt-btn[aria-pressed="true"]{background:var(--forest);color:#fff}
+.ink-pop .fmt-size{font-size:11.5px;min-width:34px}
+.ink-pop .ink-sep{width:1px;height:16px;background:#DCE1DA;margin:0 4px}
+.ink-colors{border-top:1px solid #E4E8E2;margin-top:6px;padding:7px 4px 2px;display:flex;flex-direction:column;gap:6px}
+.ink-pop .ink-pop-t{font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--forest-80);margin:0}
+.ink-swatches{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ink-pop .ink-swatch{width:18px;height:18px;padding:0;border:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.ink-pop .ink-swatch:hover,.ink-pop .ink-swatch:focus-visible{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),0 0 0 2px #fff,0 0 0 3px var(--forest)}
+.ink-pop .color-pick{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.ink-pop .color-pick input{inset:-8px;width:34px;height:34px}
+.ink-pop .ink-swatches .ink-sep{height:14px;margin:0 1px}
+.ink-pop .link-btn{margin-left:4px;font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:0;text-transform:none}
 </style>
 </head>
 <body>
@@ -2003,7 +2020,7 @@ function fmtRow(ta,F){
     el('span','ink-sep'),btn('A−','Smaller',null,()=>fmtSize(F,-.1)),el('span','fmt-size',sz+'%'),btn('A+','Bigger',null,()=>fmtSize(F,.1)));
   return row;
 }
-function showInkPop(ta,apply,F){inkPopFor={ta,apply,F};const kids=[];if(F)kids.push(fmtRow(ta,F));const col=el('div','fmt-row');col.append(el('span','ink-pop-t','Color'),...inkItems(apply));kids.push(col);inkPop.replaceChildren(...kids);inkPop.classList.remove('hidden');placeInkPop()}
+function showInkPop(ta,apply,F){inkPopFor={ta,apply,F};const kids=[];if(F)kids.push(fmtRow(ta,F));const col=el('div','ink-colors'),sw=el('div','ink-swatches');sw.append(...inkItems(apply));col.append(el('span','ink-pop-t','Text color'),sw);kids.push(col);inkPop.replaceChildren(...kids);inkPop.classList.remove('hidden');placeInkPop()}
 function refreshInkPop(){if(inkPopFor)showInkPop(inkPopFor.ta,inkPopFor.apply,inkPopFor.F)}
 function placeInkPop(){if(!inkPopFor)return;const r=inkPopFor.ta.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){inkPop.classList.add('hidden');return}
   inkPop.classList.remove('hidden');const w=inkPop.offsetWidth;inkPop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';inkPop.style.top=Math.min(innerHeight-inkPop.offsetHeight-8,r.bottom+6)+'px'}
