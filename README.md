@@ -32,31 +32,53 @@ It also keeps my carousels, thumbnails and Reel covers looking like they belong 
 
 ## Thumbnails and Reel covers
 
-Three layouts for each format, built around a small framed photo of you. That's handy if, like me, you're not ready to put your full face on every thumbnail yet.
-
-- **Headline + face**
-- **Text above + below**
-- **Face + screenshot**
-
-Click a frame to add a photo, then drag inside the frame to reposition it. "How it reads small" shows your thumbnail at phone size, so you can check the headline before you export. Reel covers show which parts your profile grid will crop.
-
 ![The thumbnail maker](docs/thumbnails.png)
 
 ![A Reel cover with the profile grid crop guide](docs/reel-cover.png)
 
-## Writing tips
+## Everything it can do
 
+### Make carousels
+- **Two built-in template sets** (Field Journal and Cutout), each with a cover, four content layouts and a closing slide.
+- **Up to 20 slides** per carousel. Drag to reorder, duplicate, or delete.
+- **My carousels:** keep several carousels and switch between them.
+- **Preview** the whole carousel, all slides at once or one at a time.
+- **Check profile grid crop:** see which edges of your cover Instagram's profile grid will hide.
+- **Fit warnings:** the studio tells you when a slide has too much text and roughly how many words to cut.
+
+### Bring your own templates
+- **Upload your own designs** from Canva or anywhere else: one image per slide (1080 × 1350 PNG or JPG), with your placeholder text left in.
+- **Draw a box over each piece of text** and say what it is (headline, label, body…). The studio reads the colour, size and alignment from your design.
+- **Save a template file** (.json) to back it up or share it, and drop it back in any time.
+- Hide any template set you don't use from your gallery.
+
+### Import from a spreadsheet
+- **One row becomes one slide.** Upload a CSV or Excel file, or paste rows straight from Google Sheets.
+- Match your columns to the slide fields, then add the slides as a new carousel or replace the current one.
+- **Download a sample sheet** to see the format.
+
+### Thumbnails and Reel covers
+- **YouTube thumbnails** (1280 × 720) and **Reel covers** (1080 × 1920) in the same two looks.
+- **Three layouts** built around a small framed photo: Headline + face, Text above + below, and Face + screenshot.
+- **Click a frame to add a photo**, drag to reposition it, and zoom to crop tighter. Add an optional small tag above each frame.
+- **"How it reads small"** previews your thumbnail at phone size, and Reel covers show what your profile grid will crop.
+- Keep a list of thumbnails, and duplicate one to try a second headline.
+
+### Style it your way
+- **Backgrounds:** the template's own, a brand colour, or your own photo with a fade and light or dark text.
+- **Fonts:** choose from the built-in list or upload your own (TTF, OTF, WOFF). Uploaded fonts work everywhere in the studio.
+- **Text size:** make the headline or the other text smaller or bigger, per slide or for the whole carousel.
+- **Colour individual words:** highlight words in any text field, then pick a colour.
+- **Your name on slides:** add it at the top of the Editor panel to show it on every slide, or leave it empty to hide it.
+
+### Writing shortcuts
 - Put `*asterisks*` around a word to make it italic Garamond. In Field Journal, it also gets a solid highlight block.
 - In Cutout, press Enter before the words you want in the second tone.
-- Highlight words in any text field, then pick a colour to recolour just those words.
-- Use **Text size** to make the headline or the other text smaller or bigger.
-- Add **your name** at the top of the Editor panel to show it on every slide.
 
-## Your own touches
-
-- Backgrounds: template, a brand colour, or your own photo with a fade.
-- Fonts: choose from the built-in list or upload your own (TTF, OTF, WOFF).
-- Templates: upload slide designs made in Canva or anywhere else.
+### Export
+- **Instagram:** every slide as a PNG, in one ZIP. Or download a single slide.
+- **LinkedIn:** the whole carousel as one PDF, a page per slide.
+- **Thumbnails and Reel covers:** a JPG at the exact size each platform uses.
 
 ## Privacy
 
