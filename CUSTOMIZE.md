@@ -38,7 +38,9 @@ To add a third set: copy the `cutout` entry in `packs`, give it a new id and `la
 - **`resolveLook()`**: works out readable text colours when someone picks a background colour or photo.
 
 ### Thumbnails and Reel covers
-- **`TH_LAYOUTS`** (YouTube, 1280 × 720) and **`TH_REEL`** (Reel cover, 1080 × 1920): the photo frames for each layout as `{x, y, w, h, r}`.
+- **`TH_LAYOUTS`** (YouTube, 1280 × 720) and **`TH_REEL`** (Reel cover, 1080 × 1920): the photo frames for each layout as `{x, y, w, h, r}`. `r` is 0 everywhere (square corners). A frame with `shade: true` gets a soft dark gradient on its lower half so light text reads over a photo. The Reel-only layouts `home` (Talking Reel) and `canvas` (Voiceover Reel) match the two Reel editing styles.
+- **`TH_SERIES`**: the "Start from a series" starters (Talking Reel, Voiceover Reel, Notioning). Each is a complete starting thumbnail: format, look, layout, colours, label. Add a series here to give it a fixed template, so only the words and photos change.
+- A thumbnail with `grid: false` drops the Explainer grid paper (used by the Reel starters, which match the grainy Reel pages).
 - **`thLook()`**: colours for each look and background.
 - **`thText()`**: where the label, headline and bottom line go in each layout and format.
 
@@ -57,6 +59,7 @@ These are what make the two built-in sets feel designed rather than templated. K
 6. **One emphasis per slide.** An italic word, a highlight block, a second tone or a colour. Pick one.
 7. **Text and images only.** No decorative lines, icons or shapes. It keeps slides consistent and quick to make.
 8. **Check it small.** Thumbnails are seen at phone size. Five words or fewer in a headline reads best.
+9. **Square corners.** Photo frames, image boxes and highlight blocks are sharp rectangles (radius 0). A slight rounding reads as unsure; a sharp edge reads as decided. Use a circle only when the thing itself is round, never as softened corners.
 
 ## Testing a change
 

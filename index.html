@@ -635,6 +635,10 @@ body.thumb-mode #previewOpen,body.thumb-mode .export-wrap,body.thumb-mode #saveS
 .th-rail-head{padding:6px 2px 14px}.th-rail-head h2{font-size:22px;font-weight:600;color:var(--forest)}.th-rail-head small{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#7a837c}
 .th-new{width:100%;justify-content:center;margin-bottom:14px}
 .th-rail{display:flex;flex-direction:column;gap:10px}
+.th-series{margin:-4px 0 16px}.th-series .kicker{margin:0 0 6px}
+.th-series-row{display:flex;flex-direction:column;gap:4px}
+.th-series-row button{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--forest);padding:7px 10px;border:1px solid #D2D7CF;background:var(--surface)}
+.th-series-row button:hover{border-color:var(--forest)}
 .th-item{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid transparent;border-radius:8px}
 .th-item canvas{width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .th-item.reel canvas{width:46%}
@@ -869,6 +873,9 @@ details.psub-fold[open]>summary{margin-bottom:10px}
   <aside class="rail" aria-label="Thumbnails">
     <div class="th-rail-head"><h2>Thumbnails</h2><small>YouTube · Reel covers</small></div>
     <button id="thNew" class="btn sm th-new">+ New thumbnail</button>
+    <div class="th-series"><p class="kicker">Start from a series</p>
+      <div id="thSeries" class="th-series-row"><button data-v="talking">Talking Reel</button><button data-v="voiceover">Voiceover Reel</button><button data-v="notioning">Notioning</button></div>
+    </div>
     <div id="thRail" class="th-rail"></div>
   </aside>
   <main class="stage th-stage">
@@ -902,6 +909,8 @@ details.psub-fold[open]>summary{margin-bottom:10px}
         <button data-v="face"><b>Headline + face</b><span>Big headline left, you framed on the right</span></button>
         <button data-v="stack"><b>Text above + below</b><span>One line on top, you in the middle, one line under</span></button>
         <button data-v="split"><b>Face + screenshot</b><span>Headline on top, your screen and your face side by side</span></button>
+        <button data-v="home" class="th-reelonly"><b>Talking Reel</b><span></span></button>
+        <button data-v="canvas" class="th-reelonly"><b>Voiceover Reel</b><span></span></button>
       </div>
 </div>
 </div></details>
@@ -2874,19 +2883,24 @@ function openSec(k){const d=document.querySelector(`.psec[data-sec="${k}"]`);if(
 const TH_KEY='jelly-thumbs-v1';
 const TH_FMT={yt:{w:1280,h:720,name:'YouTube thumbnail'},reel:{w:1080,h:1920,name:'Reel cover',grid:[240,1680]}};
 const thDims=t=>TH_FMT[t.format==='reel'?'reel':'yt'];
+/* All frames are square (r:0): sharp rectangles read as decided; a slight rounding reads as unsure. */
 const TH_REEL={
-  face:{frames:[{x:240,y:960,w:600,h:640,r:30,hint:'your face'}],desc:'Headline on top, you framed underneath'},
-  stack:{frames:[{x:220,y:650,w:640,h:700,r:30,hint:'your face'}],desc:'One line on top, you in the middle, one line under'},
-  split:{frames:[{x:90,y:740,w:900,h:520,r:16,hint:'screenshot'},{x:610,y:1070,w:380,h:510,r:26,hint:'your face'}],desc:'Headline on top, your face overlapping the screenshot'}
+  face:{frames:[{x:240,y:960,w:600,h:640,r:0,hint:'your face'}],desc:'Headline on top, you framed underneath'},
+  stack:{frames:[{x:220,y:650,w:640,h:700,r:0,hint:'your face'}],desc:'One line on top, you in the middle, one line under'},
+  split:{frames:[{x:90,y:740,w:900,h:520,r:0,hint:'screenshot'},{x:610,y:1070,w:380,h:510,r:0,hint:'your face'}],desc:'Headline on top, your face overlapping the screenshot'},
+  // matches the Reel's home frame: 720px box, centred, bottom edge at 1420, headline above
+  home:{frames:[{x:180,y:520,w:720,h:900,r:0,hint:'your face'}],desc:'Talking Reel: headline above, your box like the Reel'},
+  // matches the voiceover Reel: your face fills the frame inside a thin border, text in the lower zone
+  canvas:{frames:[{x:36,y:36,w:1008,h:1848,r:0,hint:'your face',shade:true}],desc:'Voiceover Reel: full face inside a thin border'}
 };
 const thFramesOf=t=>(t.format==='reel'?TH_REEL:TH_LAYOUTS)[t.layout]?.frames||TH_LAYOUTS.face.frames;
 const TH_LAYOUTS={
   face:{name:'Headline + face',hint:'Big headline left, you framed on the right.',
-    frames:[{x:770,y:78,w:430,h:564,r:26,hint:'your face'}]},
+    frames:[{x:770,y:78,w:430,h:564,r:0,hint:'your face'}]},
   stack:{name:'Text above + below',hint:'One line on top, you in the middle, one line under.',
-    frames:[{x:400,y:196,w:480,h:362,r:22,hint:'your face'}]},
+    frames:[{x:400,y:196,w:480,h:362,r:0,hint:'your face'}]},
   split:{name:'Face + screenshot',hint:'Headline across the top, screen and face side by side.',
-    frames:[{x:60,y:268,w:720,h:404,r:14,hint:'screenshot'},{x:820,y:238,w:400,h:434,r:26,hint:'your face'}]}
+    frames:[{x:60,y:268,w:720,h:404,r:0,hint:'screenshot'},{x:820,y:238,w:400,h:434,r:0,hint:'your face'}]}
 };
 const TH_SAMPLE={set:'journal',layout:'face',dark:false,label:'Notioning · ep 8',title:'Why your Notion gets messy *again*',bottom:'(even after a rebuild)',slots:[]};
 let thumbs={list:[],active:0},thSel=0,thTarget=0,thReady=false;
@@ -2901,7 +2915,7 @@ function thMix(a,b,p){const x=hexRgb(a),y=hexRgb(b);return '#'+x.map((v,i)=>Math
 function thLook(t){
   const J=t.set!=='cutout',B=t.bg||{mode:'template'};
   if(B.mode==='color'&&B.color||B.mode==='photo'&&B.photoId){
-    let bg,ink,photo=null,veil=null,grid=J;
+    let bg,ink,photo=null,veil=null,grid=J&&t.grid!==false;
     if(B.mode==='color'){bg=B.color;ink=contrast(LIGHT_INK,bg)>=contrast(DARK_INK,bg)?'#F5F1EA':'#003937'}
     else{const light=B.tone!=='dark',dim=B.dim==null?.45:B.dim;photo=photoFor(B.photoId);bg=light?'#26302E':'#EFE8DD';ink=light?'#F5F1EA':'#003937';veil=light?`rgba(10,20,19,${dim})`:`rgba(255,252,247,${dim})`;grid=false}
     const dark=lum(ink)>.5;
@@ -2913,7 +2927,7 @@ function thLook(t){
       empty:thMix(bg,ink,.12)};
   }
   const dark=!!t.dark;
-  return {J,dark,grid:J,bg:dark?'#003937':(J?'#F5F1EA':'#F7F4EE'),ink:dark?'#F5F1EA':'#003937',
+  return {J,dark,grid:J&&t.grid!==false,bg:dark?'#003937':(J?'#F5F1EA':'#F7F4EE'),ink:dark?'#F5F1EA':'#003937',
     tone:dark?'#FA9C84':'#A7A08E',voice:dark?'#FA9C84':'#897C35',
     hl:dark?{fill:'#FA9C84',text:'#003937'}:{fill:'#003937',text:'#F5F1EA'},
     empty:dark?'#0F4A47':'#E3DCCF'};
@@ -2937,11 +2951,12 @@ function thFrames(c,t,L,screen){
     const sl=thSlot(t,i),bm=sl.id?photoFor(sl.id):null;
     c.save();roundRect(c,f.x,f.y,f.w,f.h,f.r);c.clip();
     if(bm){const g=thImgGeom(f,bm,sl);c.drawImage(bm,g.x,g.y,g.dw,g.dh)}
-    else{c.fillStyle=L.empty;c.fillRect(f.x,f.y,f.w,f.h);
+    if(f.shade){const gr=c.createLinearGradient(0,f.y+f.h*.55,0,f.y+f.h*.82);gr.addColorStop(0,'rgba(10,30,28,0)');gr.addColorStop(1,'rgba(10,30,28,.55)');c.fillStyle=gr;c.fillRect(f.x,f.y+f.h*.55,f.w,f.h*.45)}
+    if(!bm){c.fillStyle=L.empty;c.fillRect(f.x,f.y,f.w,f.h);
       if(screen){c.fillStyle=L.ink;c.globalAlpha=.55;c.font=`italic 500 34px "${GARAMOND}", Georgia, serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('+ '+f.hint,f.x+f.w/2,f.y+f.h/2)}}
     c.restore();
     if(sl.tag){c.save();c.fillStyle=L.ink;c.globalAlpha=.75;c.font=fontStr('500',19,thBodyFont(t)||'Bricolage Grotesque');spacing(c,'1.2px');c.textBaseline='alphabetic';c.fillText(sl.tag.toUpperCase(),f.x+2,f.y-12);c.restore();spacing(c,'0px')}
-    if(screen&&i===thSel){c.save();c.strokeStyle='#FA9C84';c.lineWidth=4;c.setLineDash([14,10]);roundRect(c,f.x-6,f.y-6,f.w+12,f.h+12,f.r+6);c.stroke();c.restore()}
+    if(screen&&i===thSel){c.save();c.strokeStyle='#FA9C84';c.lineWidth=4;c.setLineDash([14,10]);roundRect(c,f.x-6,f.y-6,f.w+12,f.h+12,f.r?f.r+6:0);c.stroke();c.restore()}
   });
 }
 const thHeadFont=t=>t.headFont||(t.set==='cutout'?'Bricolage Grotesque':GARAMOND);
@@ -2960,6 +2975,8 @@ function thText(c,t,L){
     if(lay==='face'){label({x:92,y:330,w:896,h:50,size:40});head(title,{x:90,y:t.label?392:350,w:900,h:t.label?520:560,size:J?150:160,min:64})}
     if(lay==='stack'){label({x:90,y:300,w:900,h:46,size:38,align:'center'});head(title,{x:90,y:t.label?356:320,w:900,h:t.label?270:300,size:J?124:132,min:56,align:'center'});head(t.bottom,{x:90,y:1390,w:900,h:240,size:J?104:112,min:48,align:'center',hl:null})}
     if(lay==='split'){label({x:92,y:320,w:896,h:46,size:38});head(title,{x:90,y:t.label?380:340,w:900,h:t.label?320:360,size:J?132:140,min:56})}
+    if(lay==='home'){head(title,{x:90,y:470,w:900,h:240,size:J?100:108,min:48,align:'center',anchor:'bottom'});label({x:90,y:1452,w:900,h:46,size:38,align:'center'})}
+    if(lay==='canvas'){const r=head(title,{x:108,y:1650,w:860,h:280,size:J?110:118,min:52,anchor:'bottom'});label({x:110,y:(r&&r.top?r.top:1370)-16,w:860,h:46,size:38,anchor:'bottom'})}
     return;
   }
   if(lay==='face'){
@@ -3023,7 +3040,8 @@ function thSegs(){
   thBgPanel();
   document.querySelectorAll('#thLayout button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.v===t.layout));const s=b.querySelector('span');if(!s.dataset.yt)s.dataset.yt=s.textContent;s.textContent=t.format==='reel'?TH_REEL[b.dataset.v].desc:s.dataset.yt});
   document.querySelectorAll('#thFormat button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===(t.format==='reel'?'reel':'yt'))));
-  $('#thGridRow').classList.toggle('hidden',t.format!=='reel');$('#thGridToggle').checked=thShowGrid;
+  $('#thGridRow').classList.toggle('hidden',t.format!=='reel');
+  document.querySelectorAll('#thLayout .th-reelonly').forEach(b=>b.classList.toggle('hidden',t.format!=='reel'));$('#thGridToggle').checked=thShowGrid;
   $('#thDownload').textContent='Download '+(t.format==='reel'?'Reel cover · 1080 × 1920':'thumbnail · 1280 × 720');
   $('#thHint').textContent=t.format==='reel'?'Click a frame to add a photo. Keep text and faces out of the shaded bands.':'Click a frame to add a photo';
   $('#thBottomField').classList.toggle('hidden',t.layout!=='stack');
@@ -3124,13 +3142,24 @@ function thInk(){
   const any=Object.values(t.marks||{}).some(a=>a&&a.length);$('#thInkReset').classList.toggle('hidden',!any);
 }
 $('#thInkReset').onclick=()=>{const t=thCur(),was=t.marks;t.marks={};thSave();thDraw();thInk();toast('Text colors reset','Undo',()=>{t.marks=was;thSave();thDraw();thInk()})};
-$('#thFormat').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=thCur(),nf=b.dataset.v==='reel'?'reel':'yt';if(t.format!==nf)delete t.pos;t.format=nf;thSel=0;thSave();thRender()};
+$('#thFormat').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=thCur(),nf=b.dataset.v==='reel'?'reel':'yt';if(t.format!==nf)delete t.pos;t.format=nf;
+  if(nf==='yt'&&(t.layout==='home'||t.layout==='canvas')){t.layout='face';t.slots=thFramesOf(t).map(()=>({id:null,ox:0,oy:0,zoom:1,tag:''}))}
+  thSel=0;thSave();thRender()};
 $('#thGridToggle').onchange=e=>{thShowGrid=e.target.checked;thDraw()};
 ['thLabel','thTitle','thBottom'].forEach(id=>{$('#'+id).oninput=e=>{const k={thLabel:'label',thTitle:'title',thBottom:'bottom'}[id],T=thCur();adjustMarks(T,k,T[k]||'',e.target.value);T[k]=e.target.value;thSave();thDraw();clearTimeout(thRail.t);thRail.t=setTimeout(thRail,400)}});
 $('#thFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const id=await storeSlideImage(f),sl=thSlot(thCur(),thTarget);thSel=thTarget;Object.assign(sl,{id,ox:0,oy:0,zoom:1});thSave();thRender();toast('Image added. Drag it inside the frame to reposition.')}
   catch{toast('Could not load that image')}};
 $('#thNew').onclick=()=>{const t=thCur();thumbs.list.unshift({id:uid(),format:t.format,set:t.set,layout:t.layout,dark:t.dark,headFont:t.headFont,bodyFont:t.bodyFont,bg:t.bg?{...t.bg}:undefined,label:t.label,title:'New thumbnail *headline*',bottom:'',slots:[]});thumbs.active=0;thSel=0;thSave();thRender()};
+/* Series starters: same layout every time, so only the words and photos change */
+const TH_SERIES={
+  talking:{format:'reel',set:'journal',layout:'home',dark:true,grid:false,headFont:'Bricolage Grotesque',label:'',title:'Your *headline* here'},
+  voiceover:{format:'reel',set:'journal',layout:'canvas',dark:true,grid:false,headFont:'Bricolage Grotesque',label:'',title:'Your *headline* here'},
+  notioning:{format:'reel',set:'journal',layout:'split',dark:false,label:'Notioning · ep 8',title:'Your *headline* here'}
+};
+$('#thSeries').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  const t={id:uid(),...structuredClone(TH_SERIES[b.dataset.v]),bottom:'',slots:[]};
+  thumbs.list.unshift(t);thumbs.active=0;thSel=0;thSave();thRender()};
 $('#thDelete').onclick=()=>{if(thumbs.list.length<2){toast('Keep at least one thumbnail');return}
   const i=thumbs.active,was=thumbs.list[i];thumbs.list.splice(i,1);thumbs.active=Math.max(0,i-1);thSave();thRender();
   toast('Thumbnail deleted','Undo',()=>{thumbs.list.splice(i,0,was);thumbs.active=i;thSave();thRender()})};
