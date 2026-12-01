@@ -707,6 +707,19 @@ body.thumb-mode #previewOpen,body.thumb-mode .export-wrap,body.thumb-mode #saveS
 .size-row{margin-bottom:6px!important}.size-row label{margin-bottom:2px}
 .field label .wc{margin-left:auto;font-variant-numeric:tabular-nums}
 .field label .wc.over{color:#B4553E}
+details.psub-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none}
+details.psub-fold>summary::-webkit-details-marker{display:none}
+details.psub-fold>summary .psub-t{margin:0}
+details.psub-fold>summary::after{content:'+';font-size:17px;line-height:1;color:var(--olive)}
+details.psub-fold[open]>summary::after{content:'–'}
+details.psub-fold[open]>summary{margin-bottom:10px}
+.ink-pop{flex-direction:column;align-items:stretch}
+.fmt-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fmt-btn{min-width:30px;height:28px;padding:0 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:13px;color:var(--forest);cursor:pointer}
+.fmt-btn:hover{border-color:var(--forest)}
+.fmt-btn[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.fmt-btn.fb{font-weight:800}.fmt-btn.fi{font-style:italic;font-family:"EB Garamond",Georgia,serif;font-size:15px}.fmt-btn.fu{text-decoration:underline}
+.fmt-size{font-size:12px;color:#7a837c;min-width:36px;text-align:center;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -792,20 +805,21 @@ body.thumb-mode #previewOpen,body.thumb-mode .export-wrap,body.thumb-mode #saveS
 </div></details>
 <details class="psec" data-sec="ed-text" open><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
-<div class="psub"><p class="psub-t">Content</p>
+<div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Content</p><button id="posReset" class="link-btn hidden">Reset text positions</button></div>
+      <p class="ink-help">Drag any text on the slide to move it. Guides show when it lines up. Hold Option/Alt to move freely.</p>
       <div id="textFields"></div>
 </div>
-<div class="psub"><p class="psub-t">Fonts</p>
+<details class="psub psub-fold" data-sec="ed-fonts"><summary><p class="psub-t">Fonts</p></summary>
       <div class="field"><label for="headlineFont">Headline font</label><select id="headlineFont"></select></div>
       <div class="field"><label for="bodyFont">Body font</label><select id="bodyFont"></select></div>
       <div class="field"><label for="uploadFont">Upload your own</label><input id="uploadFont" type="file" accept=".ttf,.otf,.woff,.woff2" multiple><span class="hint">TTF, OTF or WOFF. Uploaded fonts stay in this browser.</span></div>
-</div>
-<div class="psub"><p class="psub-t">Text size &amp; spacing</p>
+</details>
+<details class="psub psub-fold" data-sec="ed-size"><summary><p class="psub-t">Text size &amp; spacing</p></summary>
       <div id="sizeBox"></div>
-</div>
+</details>
 <div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Selected text color</p><button id="inkReset" class="link-btn hidden">Reset slide color</button></div>
 
-      <p class="ink-help">Highlight words in a text field, then choose a color. See the result on the slide.</p>
+      <p class="ink-help">Highlight words in a text field, then choose a color. The pop-up also has bold, italic, underline and size, or use Cmd/Ctrl + B, I, U.</p>
       <p id="inkSelection" class="ink-selection" role="status">Select text to color</p>
       <div id="inkPalette" class="ink-palette"></div>
       <p id="inkWarning" class="ink-warning hidden" role="status"></p>
@@ -899,14 +913,14 @@ body.thumb-mode #previewOpen,body.thumb-mode .export-wrap,body.thumb-mode #saveS
       <div id="thBottomField" class="field hidden"><label for="thBottom">Bottom line</label><textarea id="thBottom" rows="2"></textarea></div>
       <p class="th-note">Five words or fewer reads best on a phone.</p>
 </div>
-<div class="psub"><p class="psub-t">Fonts</p>
+<details class="psub psub-fold" data-sec="th-fonts"><summary><p class="psub-t">Fonts</p></summary>
       <div class="field"><label for="thHeadFontSel">Headline font</label><select id="thHeadFontSel"></select></div>
       <div class="field"><label for="thBodyFontSel">Small text font <span class="hint">label and tags</span></label><select id="thBodyFontSel"></select></div>
       <div class="field"><label for="thFontUpload">Upload your own</label><input id="thFontUpload" type="file" accept=".ttf,.otf,.woff,.woff2" multiple><span class="hint">TTF, OTF or WOFF. Shared with your carousels and kept in this browser.</span></div>
-</div>
-<div class="psub"><p class="psub-t">Text size &amp; spacing</p>
+</details>
+<details class="psub psub-fold" data-sec="th-size"><summary><p class="psub-t">Text size &amp; spacing</p></summary>
       <div id="thSizeBox"></div>
-</div>
+</details>
 <div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Selected text color</p><button id="thInkReset" class="link-btn hidden">Reset colors</button></div>
 
       <p class="ink-help">Highlight words in a text field, then choose a color. See the result on the thumbnail.</p>
@@ -1119,13 +1133,14 @@ const baseFonts = [
    ===================================================================== */
 const ROMAN=['i.','ii.','iii.','iv.','v.','vi.'];
 /* Rich text: *italic* segments, colour marks, letter spacing, condensed width, block highlight */
-function parseRich(raw,colorAt){
+function parseRich(raw,propsAt){
   const t=String(raw||''),lines=[[]];let it=false,word=null;
   const push=(ch,idx)=>{
-    const col=colorAt(idx);
+    const p=propsAt(idx),q=(p&&typeof p==='object')?p:{col:p};
+    const col=q.col,b=!!q.b,u=!!q.u,sc=q.sc||1;
     if(!word){word=[];lines[lines.length-1].push(word)}
     const last=word[word.length-1];
-    if(last&&last.it===it&&last.col===col)last.text+=ch;else word.push({text:ch,it,col});
+    if(last&&last.it===it&&last.col===col&&last.b===b&&last.u===u&&last.sc===sc)last.text+=ch;else word.push({text:ch,it,col,b,u,sc});
   };
   for(let i=0;i<t.length;i++){
     const ch=t[i];
@@ -1139,7 +1154,9 @@ function parseRich(raw,colorAt){
 function richSet(c,o,seg,size){
   const italic=seg.it&&o.italicFont;
   const fam=italic?o.italicFont:o.font;
-  const w=italic?(o.italicWeight||o.weight):o.weight;
+  let w=italic?(o.italicWeight||o.weight):o.weight;
+  if(seg.b)w=String(Math.min(800,(parseInt(w,10)||400)+300));
+  size=size*(seg.sc||1);
   c.font=`${seg.it?'italic ':''}${w} ${size}px "${fam}", Georgia, serif`;
   if('fontStretch' in c)c.fontStretch=(!italic&&o.stretch)?o.stretch:'normal';
   spacing(c,((italic?(o.italicTrack??o.track):o.track)||0)*size+'px');
@@ -1161,6 +1178,8 @@ function richLayout(c,o,paras,size){
 }
 /* o: {x,y,w,h,size,min,lead,font,weight,track,stretch,italicFont,italicWeight,italicTrack,color,align,anchor('top'|'bottom'),upper,hl:{fill,text},marks,key} */
 let RICH_SCALE={head:1,text:1};
+/* moved text: per-slide {key:{dx,dy}}; RICH_BOXES records where each text field was drawn (for dragging) */
+let RICH_POS={},RICH_BOXES={},CANVAS_BOXES={},GUIDES=[];
 /* Text size sliders (Editor + Thumbnails): 70–140% of the template's size */
 function sizeControls(box,getScale,setScale,extra){
   const s=scaleOf(getScale());box.innerHTML='';
@@ -1193,8 +1212,9 @@ function rich(c,text,o){
   let raw=String(text||'');if(o.upper)raw=raw.toUpperCase();
   if(!raw.replace(/\*/g,'').trim())return {top:o.y,bottom:o.y,height:0};
   const marks=o.marks||[];
-  const colorAt=i=>{const m=marks.find(m=>i>=m.start&&i<m.end);return m?m.color:o.color};
-  const paras=parseRich(raw,colorAt);
+  const propsAt=i=>{let col=o.color,b=false,u=false,sc=1;for(const m of marks)if(i>=m.start&&i<m.end){if(m.color)col=m.color;if(m.b)b=true;if(m.u)u=true;if(m.size)sc=m.size}return {col,b,u,sc}};
+  const paras=parseRich(raw,propsAt);
+  const MP=o.key&&RICH_POS[o.key],dx=MP?(MP.dx||0):0,dy=MP?(MP.dy||0):0;let bx0=Infinity,bx1=-Infinity;
   const asc=.78,desc=.24;
   const hOf=(n,sz)=>sz*asc+(n-1)*sz*o.lead+sz*desc;
   let sz=o.size,L;
@@ -1205,8 +1225,9 @@ function rich(c,text,o){
   const top=o.anchor==='bottom'?o.y-height:o.y;
   c.save();c.textBaseline='alphabetic';c.textAlign='left';
   L.lines.forEach((ln,i)=>{
-    const base=top+sz*asc+i*sz*o.lead;
+    const base=top+sz*asc+i*sz*o.lead+dy;
     let x=o.x;if(o.align==='center')x=o.x+(o.w-ln.w)/2;else if(o.align==='right')x=o.x+o.w-ln.w;
+    x+=dx;bx0=Math.min(bx0,x);bx1=Math.max(bx1,x+ln.w);
     // pass 1: one solid block behind each run of italic words
     if(o.hl){let xx=x,cur=null;const runs=[];
       ln.words.forEach(wd=>{for(const s of wd.word){richSet(c,o,s,sz);const sw=c.measureText(s.text).width;if(s.it){if(cur)cur.end=xx+sw;else cur={start:xx,end:xx+sw}}else if(cur){runs.push(cur);cur=null}xx+=sw}xx+=L.sp});
@@ -1214,9 +1235,13 @@ function rich(c,text,o){
       c.fillStyle=o.hl.fill;runs.forEach(r=>c.fillRect(r.start-sz*.07,base-sz*.68,r.end-r.start+sz*.17,sz*.92));}
     // pass 2: text
     let xx=x;
-    ln.words.forEach(wd=>{for(const s of wd.word){richSet(c,o,s,sz);c.fillStyle=(s.it&&o.hl)?o.hl.text:s.col;c.fillText(s.text,xx,base);xx+=c.measureText(s.text).width}xx+=L.sp});
+    ln.words.forEach(wd=>{for(const s of wd.word){richSet(c,o,s,sz);c.fillStyle=(s.it&&o.hl)?o.hl.text:s.col;c.fillText(s.text,xx,base);const sw=c.measureText(s.text).width;
+      if(s.u){const ss=sz*(s.sc||1);c.fillRect(xx,base+ss*.1,sw,Math.max(2,ss*.055))}xx+=sw}
+      if(wd.word.length&&wd.word[wd.word.length-1].u&&wd!==ln.words[ln.words.length-1]){const nx=ln.words[ln.words.indexOf(wd)+1];if(nx&&nx.word[0]&&nx.word[0].u){const ls=wd.word[wd.word.length-1],ss=sz*(ls.sc||1);c.fillStyle=ls.col;c.fillRect(xx,base+ss*.1,L.sp,Math.max(2,ss*.055))}}
+      xx+=L.sp});
   });
   c.restore();spacing(c,'0px');if('fontStretch' in c)c.fontStretch='normal';
+  if(o.key&&bx1>bx0){const b=RICH_BOXES[o.key],nb={x0:bx0,y0:top+dy,x1:bx1,y1:top+height+dy};RICH_BOXES[o.key]=b?{x0:Math.min(b.x0,nb.x0),y0:Math.min(b.y0,nb.y0),x1:Math.max(b.x1,nb.x1),y1:Math.max(b.y1,nb.y1)}:nb}
   return {top,bottom:top+height,height,size:sz};
 }
 const BRAND_KEY='studio-brand-name';
@@ -1273,7 +1298,7 @@ function paintJournal(c,slide,role,index,total,head,body,ink,accent,look){
     if(slide.closingStyle==='text'){sansBody('body',96,Math.max(t.bottom+90,640),780,440,{size:38,min:24});}
     else{const items=listedItems(slide);let y=Math.max(t.bottom+90,640);const gap=Math.min(96,(1080-y)/Math.max(items.length,1));
     items.forEach((entry,i)=>{
-      c.save();c.font=`italic 500 46px "${G}", Georgia, serif`;c.fillStyle=accent;c.textBaseline='alphabetic';c.fillText(ROMAN[i]||'',96,y+i*gap+38);c.restore();
+      c.save();c.font=`italic 500 46px "${G}", Georgia, serif`;c.fillStyle=accent;c.textBaseline='alphabetic';const IP=RICH_POS.items||{};c.fillText(ROMAN[i]||'',96+(IP.dx||0),y+i*gap+38+(IP.dy||0));c.restore();if(RICH_BOXES.items)RICH_BOXES.items.x0=Math.min(RICH_BOXES.items.x0,96+(IP.dx||0));
       rich(c,entry.text,{key:'items',x:186,y:y+i*gap,w:760,h:gap-10,size:38,min:24,lead:1.2,font:body,weight:'350',italicFont:G,track:-.01,color:ink,marks:itemMarks(marks,entry)});
     });}
     rich(c,italicAll(o.sub),{key:'sub',x:96,y:1200,w:888,h:90,size:40,min:26,lead:1.15,font:G,weight:'400',italicFont:G,color:accent,anchor:'bottom'});
@@ -1333,7 +1358,7 @@ function paintCutout(c,slide,role,index,total,head,body,ink,accent,look){
     if(slide.closingStyle==='text'){light('body',96,Math.max(t.bottom+80,680),800,420,40);}
     else{const items=listedItems(slide);let y=Math.max(t.bottom+80,680);const gap=Math.min(90,(1090-y)/Math.max(items.length,1));
     items.forEach((entry,i)=>{
-      c.save();c.font=`italic 500 46px "${G}", Georgia, serif`;c.fillStyle=voice;c.textBaseline='alphabetic';c.fillText(ROMAN[i]||'',96,y+i*gap+36);c.restore();
+      c.save();c.font=`italic 500 46px "${G}", Georgia, serif`;c.fillStyle=voice;c.textBaseline='alphabetic';const IP=RICH_POS.items||{};c.fillText(ROMAN[i]||'',96+(IP.dx||0),y+i*gap+36+(IP.dy||0));c.restore();if(RICH_BOXES.items)RICH_BOXES.items.x0=Math.min(RICH_BOXES.items.x0,96+(IP.dx||0));
       rich(c,entry.text,{key:'items',x:180,y:y+i*gap,w:780,h:gap-10,size:40,min:24,lead:1.2,font:body,weight:'300',italicFont:G,track:-.01,color:ink,marks:itemMarks(marks,entry)});
     });}
     aside('sub',96,1200,888,90,40,{anchor:'bottom'});
@@ -1482,7 +1507,7 @@ function texture(c,type,ink){
 /* ---------- Painting ---------- */
 const EXPORT_SCALE=2;
 function paint(canvas,slide,index,total,packId=state.pack,k=1){
-  RICH_SCALE=scaleOf(slide.scale);
+  RICH_SCALE=scaleOf(slide.scale);RICH_POS=slide.pos||{};RICH_BOXES={};
   const c=canvas.getContext('2d'),pack=packs[packId],role=slide.role,o=slide.content,marks=slide.marks||{},look=resolveLook(slide,pack),{bg,ink,accent}=look;
   if(canvas.width!==1080*k)canvas.width=1080*k;
   if(canvas.height!==1350*k)canvas.height=1350*k;
@@ -1516,6 +1541,9 @@ const snippet=s=>(s.content.title||s.content.eyebrow||'').replace(/\*/g,'').repl
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function renderCanvas(){
   const r=measureFit(()=>paint($('#canvas'),current(),state.active+1,state.slides.length));
+  CANVAS_BOXES={...RICH_BOXES};
+  if(GUIDES.length){const c=$('#canvas').getContext('2d');c.save();c.strokeStyle='#E0604A';c.lineWidth=2;c.setLineDash([10,7]);
+    GUIDES.forEach(g=>{c.beginPath();if(g.v!=null){c.moveTo(g.v,0);c.lineTo(g.v,1350)}else{c.moveTo(0,g.h);c.lineTo(1080,g.h)}c.stroke()});c.restore()}
   showFit(r);renderGridCrop();
 }
 function showFit(r){
@@ -1589,11 +1617,12 @@ function renderPanel(){
     ta.onselect=()=>captureSelection(key,ta);
     ta.onkeyup=()=>captureSelection(key,ta);
     ta.onmouseup=()=>captureSelection(key,ta);
+    fmtKeys(ta,FMT_EDITOR);
     ta.oninput=()=>{adjustMarks(s,key,s.content[key]||'',ta.value);s.content[key]=ta.value;updWc();captureSelection(key,ta);save();renderCanvas();refreshActiveThumb()};
     if(unusedFields.has(key)){box.classList.add('unused');em.textContent='Your template’s design for this slide doesn’t show this field.'}
     box.append(l,ta,em);updWc();return box;
   }));
-  renderPalette();
+  renderPalette();renderPosReset();
   const fontList=[...baseFonts,...state.customFonts];
   for(const k of ['headlineFont','bodyFont']){
     const sel=$('#'+k);
@@ -1621,6 +1650,7 @@ function add(role,type=role==='cover'?'cover':role==='closing'?'closing':'conten
   const first=document.querySelector('#textFields textarea');if(first)first.focus();
 }
 function changeRole(r,type=slideType(current())){
+  if(current().role!==r)delete current().pos;
   const s=current();if(s.role===r&&slideType(s)===type)return;
   if(s.role!==r){s.content=Object.fromEntries(Object.keys(roles[r].fields).map(k=>[k,s.content[k]||'']));s.role=r;s.marks=Object.fromEntries(Object.entries(s.marks||{}).filter(([k])=>k in roles[r].fields))}
   s.type=type;selection=null;
@@ -1874,7 +1904,7 @@ function slideBg(s){if(!s.bg)s.bg={mode:'template'};return s.bg}
 function bgChanged(){save();renderCanvas();refreshActiveThumb();renderBg();renderInk()}
 function captureSelection(key,ta){
   selection=ta.selectionStart<ta.selectionEnd?{slideId:current().id,key,start:ta.selectionStart,end:ta.selectionEnd}:null;
-  if(selection)showInkPop(ta,applySelectedColor);else if(inkPopFor&&inkPopFor.ta===ta)hideInkPop();
+  if(selection)showInkPop(ta,applySelectedColor,FMT_EDITOR);else if(inkPopFor&&inkPopFor.ta===ta)hideInkPop();
   renderInk();
 }
 function selectedRange(){
@@ -1895,19 +1925,44 @@ function adjustMarks(s,key,before,after){
     return null;
   }).filter(m=>m&&m.start<m.end);
 }
-function applySelectedColor(color){
-  const r=selectedRange();if(!r)return;
-  const s=current();s.marks=s.marks||{};
-  const rest=[];
-  for(const m of s.marks[r.key]||[]){
-    if(m.end<=r.start||m.start>=r.end){rest.push(m);continue}
-    if(m.start<r.start)rest.push({...m,end:r.start});
-    if(m.end>r.end)rest.push({...m,start:r.end});
+/* marks are non-overlapping spans {start,end,color?,b?,u?,size?}; set one property over a range */
+const markProps=m=>Object.keys(m).filter(k=>k!=='start'&&k!=='end').sort();
+const sameProps=(a,b)=>{const ka=markProps(a),kb=markProps(b);return ka.length===kb.length&&ka.every((k,i)=>k===kb[i]&&a[k]===b[k])};
+function setMarkProp(list,r,prop,val){
+  const out=[];
+  for(const m of list||[]){
+    if(m.end<=r.start||m.start>=r.end){out.push({...m});continue}
+    if(m.start<r.start)out.push({...m,end:r.start});
+    if(m.end>r.end)out.push({...m,start:r.end});
+    out.push({...m,start:Math.max(m.start,r.start),end:Math.min(m.end,r.end),_in:1});
   }
-  if(color)rest.push({start:r.start,end:r.end,color});
-  s.marks[r.key]=rest.sort((a,b)=>a.start-b.start);
-  save();renderCanvas();refreshActiveThumb();renderInk();
+  let cur=r.start;for(const m of out.filter(m=>m._in).sort((a,b)=>a.start-b.start)){if(m.start>cur)out.push({start:cur,end:m.start,_in:1});cur=Math.max(cur,m.end)}
+  if(cur<r.end)out.push({start:cur,end:r.end,_in:1});
+  for(const m of out)if(m._in){delete m._in;if(val==null||val===false)delete m[prop];else m[prop]=val}
+  const res=[];for(const m of out.filter(m=>m.start<m.end&&markProps(m).length).sort((a,b)=>a.start-b.start)){const l=res[res.length-1];if(l&&l.end===m.start&&sameProps(l,m))l.end=m.end;else res.push(m)}
+  return res;
 }
+function allHave(list,r,prop){const txt=[];for(const m of list||[])if(m[prop])txt.push([m.start,m.end]);txt.sort((a,b)=>a[0]-b[0]);let cur=r.start;for(const [a,b] of txt){if(a>cur)break;cur=Math.max(cur,b);if(cur>=r.end)return true}return cur>=r.end}
+const FMT_EDITOR={range:()=>selectedRange(),get:k=>(current().marks||{})[k]||[],set:(k,l)=>{const s=current();s.marks=s.marks||{};s.marks[k]=l;save();renderCanvas();refreshActiveThumb();renderInk();refreshInkPop()}};
+function fmtApply(F,prop,val){const r=F.range();if(!r)return;F.set(r.key,setMarkProp(F.get(r.key),r,prop,val))}
+function fmtToggle(F,prop){const r=F.range();if(!r)return;fmtApply(F,prop,allHave(F.get(r.key),r,prop)?null:true)}
+function fmtSizeOf(F){const r=F.range();if(!r)return 1;const m=F.get(r.key).find(m=>m.start<r.end&&m.end>r.start&&m.size);return m?m.size:1}
+function fmtSize(F,step){const r=F.range();if(!r)return;let v=Math.round((fmtSizeOf(F)+step)*10)/10;v=Math.max(.5,Math.min(2,v));fmtApply(F,'size',v===1?null:v)}
+/* italic = *asterisks*, same as typing them; done one character at a time so colors/bold stay put */
+function toggleItalic(ta){
+  let a=ta.selectionStart,b=ta.selectionEnd;const v0=ta.value;if(a===b)return;
+  while(a<b&&/\s/.test(v0[a]))a++;while(b>a&&/\s/.test(v0[b-1]))b--;if(a===b)return;
+  const step=(pos,del,ins)=>{const v=ta.value;ta.value=v.slice(0,pos)+ins+v.slice(pos+del);ta.dispatchEvent(new Event('input',{bubbles:true}))};
+  let s,e;
+  if(v0[a-1]==='*'&&v0[b]==='*'){step(b,1,'');step(a-1,1,'');s=a-1;e=b-1}
+  else if(v0[a]==='*'&&v0[b-1]==='*'&&b-a>1){step(b-1,1,'');step(a,1,'');s=a;e=b-2}
+  else{step(b,0,'*');step(a,0,'*');s=a+1;e=b+1}
+  ta.focus();ta.setSelectionRange(s,e);ta.dispatchEvent(new Event('select'));
+}
+function fmtKeys(ta,F){ta.addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey)||e.altKey||e.shiftKey)return;const k=e.key.toLowerCase();
+  if(k==='i'){e.preventDefault();toggleItalic(ta);return}
+  if(k!=='b'&&k!=='u')return;e.preventDefault();ta.dispatchEvent(new Event('select'));fmtToggle(F,k)})}
+function applySelectedColor(color){fmtApply(FMT_EDITOR,'color',color||null)}
 const INK_BRAND=[['Deep Forest','#003937'],['Soft Clay','#FA9C84'],['Muted Clay','#E3AE9A'],['Olive Field','#897C35'],['Warm Linen','#EFE8DD'],['Paper','#FFFCF7'],['Ink','#1F1F1D']];
 const RECENT_KEY='studio-recent-colors';
 function recentColors(){try{return (JSON.parse(localStorage.getItem(RECENT_KEY))||[]).filter(h=>/^#[0-9a-f]{6}$/i.test(h)).slice(0,6)}catch{return []}}
@@ -1929,13 +1984,23 @@ let inkRefreshers=[];function inkRefreshAll(){inkRefreshers.forEach(f=>{try{f()}
 /* small palette that pops up right under the text field you're selecting in */
 const inkPop=(()=>{const d=document.createElement('div');d.id='inkPop';d.className='ink-pop hidden';d.setAttribute('role','toolbar');d.setAttribute('aria-label','Color for selected text');document.body.append(d);return d})();
 let inkPopFor=null;
-function showInkPop(ta,apply){inkPopFor={ta,apply};const lab=el('span','ink-pop-t','Color');inkPop.replaceChildren(lab,...inkItems(apply));inkPop.classList.remove('hidden');placeInkPop()}
+function fmtRow(ta,F){
+  const r=F.range(),list=r?F.get(r.key):[],row=el('div','fmt-row');
+  const btn=(label,title,on,fn,cls)=>{const b=el('button','fmt-btn'+(cls?' '+cls:''),label);b.type='button';b.title=title;b.setAttribute('aria-label',title);if(on!=null)b.setAttribute('aria-pressed',String(!!on));b.addEventListener('mousedown',e=>e.preventDefault());b.onclick=fn;return b};
+  const it=r&&(()=>{const v=ta.value;let a=r.start,b=r.end;while(a<b&&/\s/.test(v[a]))a++;while(b>a&&/\s/.test(v[b-1]))b--;return (v[a-1]==='*'&&v[b]==='*')||(v[a]==='*'&&v[b-1]==='*')})();
+  const sz=Math.round(fmtSizeOf(F)*100);
+  row.append(btn('B','Bold (Cmd/Ctrl + B)',r&&allHave(list,r,'b'),()=>fmtToggle(F,'b'),'fb'),btn('I','Italic (Cmd/Ctrl + I)',it,()=>toggleItalic(ta),'fi'),btn('U','Underline (Cmd/Ctrl + U)',r&&allHave(list,r,'u'),()=>fmtToggle(F,'u'),'fu'),
+    el('span','ink-sep'),btn('A−','Smaller',null,()=>fmtSize(F,-.1)),el('span','fmt-size',sz+'%'),btn('A+','Bigger',null,()=>fmtSize(F,.1)));
+  return row;
+}
+function showInkPop(ta,apply,F){inkPopFor={ta,apply,F};const kids=[];if(F)kids.push(fmtRow(ta,F));const col=el('div','fmt-row');col.append(el('span','ink-pop-t','Color'),...inkItems(apply));kids.push(col);inkPop.replaceChildren(...kids);inkPop.classList.remove('hidden');placeInkPop()}
+function refreshInkPop(){if(inkPopFor)showInkPop(inkPopFor.ta,inkPopFor.apply,inkPopFor.F)}
 function placeInkPop(){if(!inkPopFor)return;const r=inkPopFor.ta.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){inkPop.classList.add('hidden');return}
   inkPop.classList.remove('hidden');const w=inkPop.offsetWidth;inkPop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';inkPop.style.top=Math.min(innerHeight-inkPop.offsetHeight-8,r.bottom+6)+'px'}
 function hideInkPop(){inkPopFor=null;inkPop.classList.add('hidden')}
 document.addEventListener('mousedown',e=>{if(!inkPopFor)return;if(inkPop.contains(e.target)||e.target===inkPopFor.ta)return;hideInkPop()});
 document.addEventListener('scroll',()=>placeInkPop(),true);addEventListener('resize',()=>placeInkPop());
-inkRefreshers.push(()=>{if(inkPopFor)showInkPop(inkPopFor.ta,inkPopFor.apply)});
+inkRefreshers.push(()=>{if(inkPopFor)showInkPop(inkPopFor.ta,inkPopFor.apply,inkPopFor.F)});
 function renderPalette(){
   const s=current(),p=packs[state.pack],look=resolveLook({...s,textColor:null},p);
   $('#inkPalette').replaceChildren(...inkItems(applySelectedColor,look.ink));
@@ -2749,26 +2814,55 @@ $('#imgRemove').onclick=()=>{const s=current(),was=s.img;delete s.img;save();ren
 $('#imgSize').oninput=e=>{const s=current();if(!s.img)return;s.img.w=Math.round(1080*e.target.value/100);$('#imgSizeVal').textContent=e.target.value+'%';renderCanvas();save();refreshActiveThumb()};
 $('#imgCenter').onclick=()=>{const s=current();if(!s.img)return;s.img.cx=540;save();renderCanvas();refreshActiveThumb()};
 (function(){
-  const cv=$('#canvas');let dragImg=null,raf=0;
+  const cv=$('#canvas');let drag=null,raf=0;
   const pt=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*1080/r.width,y:(e.clientY-r.top)*1350/r.height}};
-  const hit=(s,p)=>{const im=s.img;if(!im)return false;const bm=photoFor(im.id);const h=bm?im.w*bm.height/bm.width:im.w;return Math.abs(p.x-im.cx)<=im.w/2&&Math.abs(p.y-im.cy)<=h/2};
-  cv.addEventListener('pointerdown',e=>{const s=current(),p=pt(e);if(!hit(s,p))return;dragImg={p,cx:s.img.cx,cy:s.img.cy};cv.setPointerCapture(e.pointerId);e.preventDefault()});
+  const imgBox=s=>{const im=s.img;if(!im)return null;const bm=photoFor(im.id);const h=bm?im.w*bm.height/bm.width:im.w;return {x0:im.cx-im.w/2,y0:im.cy-h/2,x1:im.cx+im.w/2,y1:im.cy+h/2}};
+  const inB=(b,p,pad)=>b&&p.x>=b.x0-pad&&p.x<=b.x1+pad&&p.y>=b.y0-pad&&p.y<=b.y1+pad;
+  const shown=s=>new Set(activeFields(s).map(([k])=>k));
+  const hitAt=(s,p)=>{const ok=shown(s);let best=null,ba=Infinity;
+    for(const [k,b] of Object.entries(CANVAS_BOXES)){if(!ok.has(k)||!inB(b,p,12))continue;const a=(b.x1-b.x0)*(b.y1-b.y0);if(a<ba){ba=a;best=k}}
+    if(best)return {kind:'text',key:best};
+    if(inB(imgBox(s),p,0))return {kind:'img'};return null};
+  /* snap the moving box to the slide centre, the side margins, and the edges/centres of the other pieces */
+  const SNAP=12;
+  const snap=(box,skip,s)=>{
+    const vx=[540,96,984],hy=[675];
+    for(const [k,b] of Object.entries(CANVAS_BOXES)){if(k===skip)continue;vx.push(b.x0,(b.x0+b.x1)/2);hy.push(b.y0,b.y1)}
+    const ib=skip==='__img'?null:imgBox(s);if(ib){vx.push((ib.x0+ib.x1)/2,ib.x0,ib.x1);hy.push((ib.y0+ib.y1)/2)}
+    const cx=(box.x0+box.x1)/2,cy=(box.y0+box.y1)/2;let ax=0,ay=0;const g=[];
+    let bestX=SNAP+1;for(const v of [box.x0,cx,box.x1])for(const tv of vx){const d=tv-v;if(Math.abs(d)<Math.abs(bestX)&&Math.abs(d)<=SNAP){bestX=d;ax=d;g[0]={v:tv}}}
+    let bestY=SNAP+1;for(const v of [box.y0,cy,box.y1])for(const th of hy){const d=th-v;if(Math.abs(d)<Math.abs(bestY)&&Math.abs(d)<=SNAP){bestY=d;ay=d;g[1]={h:th}}}
+    return {ax,ay,g:g.filter(Boolean)};
+  };
+  cv.addEventListener('pointerdown',e=>{const s=current(),p=pt(e),h=hitAt(s,p);if(!h)return;
+    if(h.kind==='img')drag={kind:'img',p,cx:s.img.cx,cy:s.img.cy,box:imgBox(s),moved:false};
+    else{const P=(s.pos||{})[h.key]||{};drag={kind:'text',key:h.key,p,dx:P.dx||0,dy:P.dy||0,box:{...CANVAS_BOXES[h.key]},moved:false}}
+    cv.setPointerCapture(e.pointerId);e.preventDefault()});
   cv.addEventListener('pointermove',e=>{
     const s=current(),p=pt(e);
-    if(!dragImg){cv.style.cursor=hit(s,p)?'move':'';return}
-    s.img.cx=Math.round(Math.max(0,Math.min(1080,dragImg.cx+p.x-dragImg.p.x)));s.img.cy=Math.round(Math.max(0,Math.min(1350,dragImg.cy+p.y-dragImg.p.y)));
+    if(!drag){cv.style.cursor=hitAt(s,p)?'move':'';return}
+    let mx=p.x-drag.p.x,my=p.y-drag.p.y;if(!drag.moved&&Math.hypot(mx,my)<4)return;drag.moved=true;
+    if(e.altKey)GUIDES=[];
+    const b=drag.box,sn=e.altKey?{ax:0,ay:0,g:[]}:snap({x0:b.x0+mx,y0:b.y0+my,x1:b.x1+mx,y1:b.y1+my},drag.kind==='img'?'__img':drag.key,s);
+    mx+=sn.ax;my+=sn.ay;GUIDES=sn.g;
+    if(drag.kind==='img'){s.img.cx=Math.round(Math.max(0,Math.min(1080,drag.cx+mx)));s.img.cy=Math.round(Math.max(0,Math.min(1350,drag.cy+my)))}
+    else{s.pos=s.pos||{};s.pos[drag.key]={dx:Math.round(drag.dx+mx),dy:Math.round(drag.dy+my)}}
     cancelAnimationFrame(raf);raf=requestAnimationFrame(renderCanvas);
   });
-  const end=()=>{if(!dragImg)return;dragImg=null;save();refreshActiveThumb()};
+  const end=()=>{if(!drag)return;const d=drag;drag=null;GUIDES=[];
+    if(!d.moved){if(d.kind==='text'){openSec('ed-text');const ta=document.getElementById('f_'+d.key);if(ta){ta.focus();ta.scrollIntoView({block:'center',behavior:'smooth'})}}return}
+    save();renderCanvas();refreshActiveThumb();renderPosReset()};
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 })();
+function renderPosReset(){const s=current(),on=!!(s.pos&&Object.keys(s.pos).length);$('#posReset').classList.toggle('hidden',!on)}
+$('#posReset').onclick=()=>{const s=current(),was=s.pos;delete s.pos;save();renderCanvas();refreshActiveThumb();renderPosReset();toast('Text moved back to the layout','Undo',()=>{s.pos=was;save();renderCanvas();refreshActiveThumb();renderPosReset()})};
 
 /* ---------- Boot ---------- */
 renderEditor();
 Promise.all([loadWebFonts(),preloadPhotos()]).then(()=>{renderEditor();return restoreFonts()});
 /* panel sections: remember which are open */
 (function(){const K='studio-panel-sections';let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch{}
-  document.querySelectorAll('.psec').forEach(d=>{const k=d.dataset.sec;if(k in st)d.open=!!st[k];d.addEventListener('toggle',()=>{st[k]=d.open;try{localStorage.setItem(K,JSON.stringify(st))}catch{}})});})();
+  document.querySelectorAll('.psec,.psub-fold').forEach(d=>{const k=d.dataset.sec;if(k in st)d.open=!!st[k];d.addEventListener('toggle',()=>{st[k]=d.open;try{localStorage.setItem(K,JSON.stringify(st))}catch{}})});})();
 function openSec(k){const d=document.querySelector(`.psec[data-sec="${k}"]`);if(d&&!d.open){d.open=true}if(d)d.scrollIntoView({block:'nearest',behavior:'smooth'})}
 
 
@@ -2886,7 +2980,7 @@ function thText(c,t,L){
   }
 }
 function paintThumb(cv,t,k=1,screen=false){
-  RICH_SCALE=scaleOf(t.scale);
+  RICH_SCALE=scaleOf(t.scale);RICH_POS={};
   const {w:TW,h:TH}=thDims(t);
   if(cv.width!==TW*k)cv.width=TW*k;if(cv.height!==TH*k)cv.height=TH*k;
   const c=cv.getContext('2d');c.setTransform(k,0,0,k,0,0);
@@ -3012,11 +3106,10 @@ $('#thFontUpload').onchange=async e=>{for(const file of e.target.files){if(!/\.(
   e.target.value='';thRender()};
 /* selected text colour — highlight words in a text field, then pick a colour */
 let thPick=null;
+const FMT_THUMB={range:()=>thPick,get:k=>(thCur().marks||{})[k]||[],set:(k,l)=>{const t=thCur();t.marks=t.marks||{};t.marks[k]=l;thSave();thDraw();thInk();refreshInkPop()}};
 const TH_FIELDS={thLabel:'label',thTitle:'title',thBottom:'bottom'};
-Object.entries(TH_FIELDS).forEach(([id,key])=>{const ta=$('#'+id);const cap=()=>{thPick=ta.selectionStart<ta.selectionEnd?{key,start:ta.selectionStart,end:ta.selectionEnd}:null;if(thPick)showInkPop(ta,thApplyColor);else if(inkPopFor&&inkPopFor.ta===ta)hideInkPop();thInk()};['select','keyup','mouseup'].forEach(ev=>ta.addEventListener(ev,cap))});
-function thApplyColor(hex){if(!thPick)return;const t=thCur(),k=thPick.key;t.marks=t.marks||{};
-  let ms=(t.marks[k]||[]).flatMap(m=>{if(m.end<=thPick.start||m.start>=thPick.end)return [m];const out=[];if(m.start<thPick.start)out.push({...m,end:thPick.start});if(m.end>thPick.end)out.push({...m,start:thPick.end});return out});
-  if(hex)ms.push({start:thPick.start,end:thPick.end,color:hex});t.marks[k]=ms.sort((a,b)=>a.start-b.start);thSave();thDraw()}
+Object.entries(TH_FIELDS).forEach(([id,key])=>{const ta=$('#'+id);const cap=()=>{thPick=ta.selectionStart<ta.selectionEnd?{key,start:ta.selectionStart,end:ta.selectionEnd}:null;if(thPick)showInkPop(ta,thApplyColor,FMT_THUMB);else if(inkPopFor&&inkPopFor.ta===ta)hideInkPop();thInk()};['select','keyup','mouseup'].forEach(ev=>ta.addEventListener(ev,cap));fmtKeys(ta,FMT_THUMB)});
+function thApplyColor(hex){fmtApply(FMT_THUMB,'color',hex||null)}
 inkRefreshers.push(()=>{if(!$('#thumbs').classList.contains('hidden'))thInk()});
 function thInk(){
   const t=thCur(),L=thLook(t);
@@ -3029,7 +3122,7 @@ function thInk(){
 $('#thInkReset').onclick=()=>{const t=thCur(),was=t.marks;t.marks={};thSave();thDraw();thInk();toast('Text colors reset','Undo',()=>{t.marks=was;thSave();thDraw();thInk()})};
 $('#thFormat').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=thCur();t.format=b.dataset.v==='reel'?'reel':'yt';thSel=0;thSave();thRender()};
 $('#thGridToggle').onchange=e=>{thShowGrid=e.target.checked;thDraw()};
-['thLabel','thTitle','thBottom'].forEach(id=>{$('#'+id).oninput=e=>{const k={thLabel:'label',thTitle:'title',thBottom:'bottom'}[id],T=thCur();T[k]=e.target.value;if(T.marks&&T.marks[k])T.marks[k]=T.marks[k].filter(m=>m.start<e.target.value.length).map(m=>({...m,end:Math.min(m.end,e.target.value.length)}));thSave();thDraw();clearTimeout(thRail.t);thRail.t=setTimeout(thRail,400)}});
+['thLabel','thTitle','thBottom'].forEach(id=>{$('#'+id).oninput=e=>{const k={thLabel:'label',thTitle:'title',thBottom:'bottom'}[id],T=thCur();adjustMarks(T,k,T[k]||'',e.target.value);T[k]=e.target.value;thSave();thDraw();clearTimeout(thRail.t);thRail.t=setTimeout(thRail,400)}});
 $('#thFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const id=await storeSlideImage(f),sl=thSlot(thCur(),thTarget);thSel=thTarget;Object.assign(sl,{id,ox:0,oy:0,zoom:1});thSave();thRender();toast('Image added. Drag it inside the frame to reposition.')}
   catch{toast('Could not load that image')}};
