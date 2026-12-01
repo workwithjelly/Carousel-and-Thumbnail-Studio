@@ -787,6 +787,7 @@ body.thumb-mode #previewOpen,body.thumb-mode .export-wrap,body.thumb-mode #saveS
 <div class="psec-b">
       <div id="roleChips" class="roles" role="group" aria-label="Slide type"></div>
       <div id="layoutPicker" class="field layout-picker hidden"><label for="contentLayout">Content layout</label><select id="contentLayout"></select></div>
+      <div id="closingPicker" class="field layout-picker hidden"><label>Closing layout</label><div id="closingStyle" class="seg" role="group" aria-label="Closing layout"><button type="button" data-v="list">List</button><button type="button" data-v="text">Text</button></div></div>
       <p id="rolePurpose" class="role-purpose"></p>
 </div></details>
 <details class="psec" data-sec="ed-text" open><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -1081,11 +1082,15 @@ const roles = {
   progression:{name:'Idea + in practice',purpose:'The idea, what it means, and what it looks like in real life. Headline ~10 words. Each section 1–3 sentences, about 20–35 words.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','The point, in one line.'],firstLabel:['Section 1 label','Usually “What it means”.'],first:['Section 1 text','Text for the first section.'],secondLabel:['Section 2 label','Usually “In practice”.'],second:['Section 2 text','Text for the second section.']},sample:{eyebrow:'WHAT USUALLY HAPPENS',title:'It starts small.',firstLabel:'WEEK 1',first:'The new template looks clean. Everyone knows where things go.',secondLabel:'MONTH 3',second:'Tasks appear in two places. A page called “Misc” quietly becomes the default.'}},
   transition:{name:'Big statement',purpose:'One line people remember. Headline up to ~8 words, optional line up to ~20.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','Keep it short enough to read at a glance.'],body:['Supporting line','Optional smaller text beneath the headline.']},sample:{eyebrow:'BEFORE YOU REBUILD',title:'MAKE THE\nDECISIONS\nFIRST.',body:'The design gets easier once the job of the workspace is clear.'}},
   detail:{name:'Point + image',purpose:'A point with a picture or screenshot as proof. Headline ~10 words, caption 1–2 sentences, up to ~30 words.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','The main text on this slide.'],body:['Body text','A short paragraph beneath the headline.']},sample:{eyebrow:'01 / THE PURPOSE',title:'What does your Notion need to do?',body:'Be specific. “Organize our business” is too broad. “Track client projects from proposal to delivery” tells you what information to keep and what to leave out.'}},
-  closing:{name:'Where I’d start',purpose:'The next step. Headline ~10 words, up to 3 short list items, one closing line.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','Introduce the list.'],items:['List items','One item per line. Up to six.'],sub:['Supporting line','Optional smaller text beneath the list.']},sample:{eyebrow:'BEFORE YOU BUILD',title:'Three decisions\nto make first',items:'What the workspace is for\nHow work actually moves\nWho will keep it current',sub:'Save this before your next rebuild.'}}
+  closing:{name:'Where I’d start',purpose:'The next step. Headline ~10 words, up to 3 short list items, one closing line.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','The next step, in one line.'],items:['List items','One item per line. Up to six.'],body:['Body text','A few sentences: where to start and why.'],sub:['Supporting line','Optional smaller line at the bottom, like a save prompt.']},sample:{eyebrow:'BEFORE YOU BUILD',title:'Three decisions\nto make first',items:'What the workspace is for\nHow work actually moves\nWho will keep it current',sub:'Save this before your next rebuild.'}}
 };
 const shortRole = {cover:'Cover',explanation:'Point',progression:'Idea + in practice',transition:'Big statement',detail:'Point + image',closing:'Where I’d start'};
 /* soft word budgets per field: a guide, going over is allowed */
-const wordBudget={cover:{title:12,sub:12},explanation:{title:10,body:45},progression:{title:10,first:35,second:35},transition:{title:8,body:20},detail:{title:10,body:30},closing:{title:10,sub:12}};
+const wordBudget={cover:{title:12,sub:12},explanation:{title:10,body:45},progression:{title:10,first:35,second:35},transition:{title:8,body:20},detail:{title:10,body:30},closing:{title:10,body:40,sub:12}};
+/* closing slides come as a list or as text; only the matching field shows */
+const closingText=s=>s.role==='closing'&&s.closingStyle==='text';
+const activeFields=s=>Object.entries(roles[s.role].fields).filter(([k])=>s.role!=='closing'||(closingText(s)?k!=='items':k!=='body'));
+const purposeOf=s=>closingText(s)?'The next step. Headline ~10 words, a short paragraph of about 40 words, one closing line.':roles[s.role].purpose;
 const wordCount=v=>String(v||'').replace(/\*/g,'').trim().split(/\s+/).filter(Boolean).length;
 const contentLayouts=['explanation','progression','transition','detail','closing'];
 const typeNames={cover:'Cover',content:'Content',closing:'Closing'};
@@ -1265,11 +1270,12 @@ function paintJournal(c,slide,role,index,total,head,body,ink,accent,look){
   if(role==='closing'){
     rich(c,italicAll(o.eyebrow),{key:'eyebrow',x:96,y:200,w:888,h:60,size:36,min:24,lead:1.1,font:G,weight:'400',italicFont:G,color:accent});
     const t=rich(c,o.title,{key:'title',x:96,y:270,w:888,h:400,size:132,min:64,lead:.86,track:-.045,italicTrack:-.02,...serifHead,color:ink,hl,marks:marks.title});
-    const items=listedItems(slide);let y=Math.max(t.bottom+90,640);const gap=Math.min(96,(1080-y)/Math.max(items.length,1));
+    if(slide.closingStyle==='text'){sansBody('body',96,Math.max(t.bottom+90,640),780,440,{size:38,min:24});}
+    else{const items=listedItems(slide);let y=Math.max(t.bottom+90,640);const gap=Math.min(96,(1080-y)/Math.max(items.length,1));
     items.forEach((entry,i)=>{
       c.save();c.font=`italic 500 46px "${G}", Georgia, serif`;c.fillStyle=accent;c.textBaseline='alphabetic';c.fillText(ROMAN[i]||'',96,y+i*gap+38);c.restore();
       rich(c,entry.text,{key:'items',x:186,y:y+i*gap,w:760,h:gap-10,size:38,min:24,lead:1.2,font:body,weight:'350',italicFont:G,track:-.01,color:ink,marks:itemMarks(marks,entry)});
-    });
+    });}
     rich(c,italicAll(o.sub),{key:'sub',x:96,y:1200,w:888,h:90,size:40,min:26,lead:1.15,font:G,weight:'400',italicFont:G,color:accent,anchor:'bottom'});
   }
 }
@@ -1324,11 +1330,12 @@ function paintCutout(c,slide,role,index,total,head,body,ink,accent,look){
   if(role==='closing'){
     aside('eyebrow',96,212,888,70,40);
     const t=caps('title',90,290,900,420,150);
-    const items=listedItems(slide);let y=Math.max(t.bottom+80,680);const gap=Math.min(90,(1090-y)/Math.max(items.length,1));
+    if(slide.closingStyle==='text'){light('body',96,Math.max(t.bottom+80,680),800,420,40);}
+    else{const items=listedItems(slide);let y=Math.max(t.bottom+80,680);const gap=Math.min(90,(1090-y)/Math.max(items.length,1));
     items.forEach((entry,i)=>{
       c.save();c.font=`italic 500 46px "${G}", Georgia, serif`;c.fillStyle=voice;c.textBaseline='alphabetic';c.fillText(ROMAN[i]||'',96,y+i*gap+36);c.restore();
       rich(c,entry.text,{key:'items',x:180,y:y+i*gap,w:780,h:gap-10,size:40,min:24,lead:1.2,font:body,weight:'300',italicFont:G,track:-.01,color:ink,marks:itemMarks(marks,entry)});
-    });
+    });}
     aside('sub',96,1200,888,90,40,{anchor:'bottom'});
   }
 }
@@ -1567,8 +1574,10 @@ function renderPanel(){
   $('#layoutPicker').classList.toggle('hidden',type!=='content');
   $('#contentLayout').replaceChildren(...contentLayouts.map(k=>{const o=el('option',null,shortRole[k]);o.value=k;return o}));
   if(type==='content')$('#contentLayout').value=s.role;
-  $('#rolePurpose').textContent=roles[s.role].purpose;
-  $('#textFields').replaceChildren(...Object.entries(roles[s.role].fields).map(([key,[label,hint]])=>{
+  $('#closingPicker').classList.toggle('hidden',type!=='closing');
+  document.querySelectorAll('#closingStyle button').forEach(b=>{b.setAttribute('aria-pressed',String((closingText(s)?'text':'list')===b.dataset.v));b.onclick=()=>{if(b.dataset.v==='text')s.closingStyle='text';else delete s.closingStyle;save();renderEditor()}});
+  $('#rolePurpose').textContent=purposeOf(s);
+  $('#textFields').replaceChildren(...activeFields(s).map(([key,[label,hint]])=>{
     const box=el('div','field'),id='f_'+key,l=el('label'),ta=el('textarea'),em=el('span','hint',hint);
     l.htmlFor=id;l.append(document.createTextNode(label));
     if(key==='items')l.append(el('span',null,'one per line'));
@@ -1636,7 +1645,7 @@ for(const k of ['headlineFont','bodyFont'])$('#'+k).onchange=e=>{state[k]=e.targ
 $('#changeSet').onclick=()=>{setTab('templates');openPack(state.pack)};
 
 /* Add-slide menu */
-$('#addMenu').replaceChildren(...[['cover','cover','Large headline'],['content','explanation','Choose a content layout after adding'],['closing','closing','Final slide with a list']].map(([type,role,description])=>{const b=el('button');b.setAttribute('role','menuitem');b.append(el('strong',null,typeNames[type]),el('small',null,description));b.onclick=()=>add(role,type);return b}));
+$('#addMenu').replaceChildren(...[['cover','cover','Large headline'],['content','explanation','Choose a content layout after adding'],['closing','closing','Final slide, as a list or text']].map(([type,role,description])=>{const b=el('button');b.setAttribute('role','menuitem');b.append(el('strong',null,typeNames[type]),el('small',null,description));b.onclick=()=>add(role,type);return b}));
 function closeMenu(){$('#addMenu').classList.add('hidden');$('#addSlide').setAttribute('aria-expanded','false')}
 $('#addSlide').onclick=e=>{e.stopPropagation();const open=$('#addMenu').classList.toggle('hidden');$('#addSlide').setAttribute('aria-expanded',String(!open))};
 document.addEventListener('click',e=>{if(!e.target.closest('.add-wrap'))closeMenu()});
@@ -2101,10 +2110,11 @@ function buildSlides(){
     const word=norm(get('role'));
     const role=word==='cover'?'cover':word==='closing'?'closing':get('layout')?roleFrom(get('layout'),i,n,c):word==='content'?(c.first||c.second||c.firstLabel||c.secondLabel?'progression':c.items?'closing':'explanation'):roleFrom(get('role'),i,n,c);
     const type=word==='content'?'content':word==='cover'?'cover':word==='closing'?'closing':role==='cover'?'cover':role==='closing'?'closing':'content';
-    if((role==='cover'||role==='closing')&&!c.sub&&c.body)c.sub=c.body;
+    const closingStyle=role==='closing'&&!c.items&&c.body?'text':null;
+    if((role==='cover'||(role==='closing'&&!closingStyle))&&!c.sub&&c.body)c.sub=c.body;
     if(['explanation','detail','transition'].includes(role)&&!c.body&&c.sub)c.body=c.sub;
     const content={};for(const k of Object.keys(roles[role].fields))content[k]=c[k]||'';
-    return {id:uid(),role,type,content};
+    return closingStyle?{id:uid(),role,type,content,closingStyle}:{id:uid(),role,type,content};
   });
 }
 function renderImportPreview(){
