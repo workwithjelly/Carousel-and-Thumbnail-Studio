@@ -705,6 +705,8 @@ body.thumb-mode #previewOpen,body.thumb-mode .export-wrap,body.thumb-mode #saveS
 .size-grp{padding:2px 0 6px}.size-grp+.size-grp{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
 .size-grp-t{font-size:12.5px;font-weight:600;color:var(--forest);margin:0 0 6px}
 .size-row{margin-bottom:6px!important}.size-row label{margin-bottom:2px}
+.field label .wc{margin-left:auto;font-variant-numeric:tabular-nums}
+.field label .wc.over{color:#B4553E}
 </style>
 </head>
 <body>
@@ -1074,14 +1076,17 @@ const roleOrder = ['cover','explanation','progression','transition','detail','cl
 
 /* ---------- Slide roles (unchanged content model) ---------- */
 const roles = {
-  cover:{name:'Cover',purpose:'Large headline with an optional label and supporting line.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','The main text on this slide.'],sub:['Supporting line','Optional smaller text beneath the headline.']},sample:{eyebrow:'NOTION / SYSTEMS',title:'WHY YOUR\nNOTION GETS\nMESSY AGAIN',sub:'Even after a complete rebuild.'}},
-  explanation:{name:'Text 1',purpose:'Headline and paragraph with generous space between them.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','The main text on this slide.'],body:['Body text','A short paragraph beneath the headline.']},sample:{eyebrow:'THE PATTERN',title:'The workspace grows faster than the decisions behind it.',body:'A new database feels useful in the moment. A few months later, the team has two places for the same work and no clear reason to use either one.'}},
-  progression:{name:'Two sections',purpose:'Headline followed by two labeled text sections.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','Introduce the two sections.'],firstLabel:['Section 1 label','For example, Before or Step 1.'],first:['Section 1 text','Text for the first section.'],secondLabel:['Section 2 label','For example, After or Step 2.'],second:['Section 2 text','Text for the second section.']},sample:{eyebrow:'WHAT USUALLY HAPPENS',title:'It starts small.',firstLabel:'WEEK 1',first:'The new template looks clean. Everyone knows where things go.',secondLabel:'MONTH 3',second:'Tasks appear in two places. A page called “Misc” quietly becomes the default.'}},
-  transition:{name:'Statement',purpose:'Oversized headline with a short line underneath.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','Keep it short enough to read at a glance.'],body:['Supporting line','Optional smaller text beneath the headline.']},sample:{eyebrow:'BEFORE YOU REBUILD',title:'MAKE THE\nDECISIONS\nFIRST.',body:'The design gets easier once the job of the workspace is clear.'}},
-  detail:{name:'Text 2',purpose:'An alternate headline and paragraph layout.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','The main text on this slide.'],body:['Body text','A short paragraph beneath the headline.']},sample:{eyebrow:'01 / THE PURPOSE',title:'What does your Notion need to do?',body:'Be specific. “Organize our business” is too broad. “Track client projects from proposal to delivery” tells you what information to keep and what to leave out.'}},
-  closing:{name:'List',purpose:'Headline, a short list, and an optional final line.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','Introduce the list.'],items:['List items','One item per line. Up to six.'],sub:['Supporting line','Optional smaller text beneath the list.']},sample:{eyebrow:'BEFORE YOU BUILD',title:'Three decisions\nto make first',items:'What the workspace is for\nHow work actually moves\nWho will keep it current',sub:'Save this before your next rebuild.'}}
+  cover:{name:'Cover',purpose:'Topic + payoff. Headline up to ~12 words, supporting line up to ~12.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','The main text on this slide.'],sub:['Supporting line','Optional smaller text beneath the headline.']},sample:{eyebrow:'NOTION / SYSTEMS',title:'WHY YOUR\nNOTION GETS\nMESSY AGAIN',sub:'Even after a complete rebuild.'}},
+  explanation:{name:'Point',purpose:'One idea, explained. The headline is the point (~10 words). Body: 2–3 sentences, about 30–45 words.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','The main text on this slide.'],body:['Body text','A short paragraph beneath the headline.']},sample:{eyebrow:'THE PATTERN',title:'The workspace grows faster than the decisions behind it.',body:'A new database feels useful in the moment. A few months later, the team has two places for the same work and no clear reason to use either one.'}},
+  progression:{name:'Idea + in practice',purpose:'The idea, what it means, and what it looks like in real life. Headline ~10 words. Each section 1–3 sentences, about 20–35 words.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','The point, in one line.'],firstLabel:['Section 1 label','Usually “What it means”.'],first:['Section 1 text','Text for the first section.'],secondLabel:['Section 2 label','Usually “In practice”.'],second:['Section 2 text','Text for the second section.']},sample:{eyebrow:'WHAT USUALLY HAPPENS',title:'It starts small.',firstLabel:'WEEK 1',first:'The new template looks clean. Everyone knows where things go.',secondLabel:'MONTH 3',second:'Tasks appear in two places. A page called “Misc” quietly becomes the default.'}},
+  transition:{name:'Big statement',purpose:'One line people remember. Headline up to ~8 words, optional line up to ~20.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','Keep it short enough to read at a glance.'],body:['Supporting line','Optional smaller text beneath the headline.']},sample:{eyebrow:'BEFORE YOU REBUILD',title:'MAKE THE\nDECISIONS\nFIRST.',body:'The design gets easier once the job of the workspace is clear.'}},
+  detail:{name:'Point + image',purpose:'A point with a picture or screenshot as proof. Headline ~10 words, caption 1–2 sentences, up to ~30 words.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','The main text on this slide.'],body:['Body text','A short paragraph beneath the headline.']},sample:{eyebrow:'01 / THE PURPOSE',title:'What does your Notion need to do?',body:'Be specific. “Organize our business” is too broad. “Track client projects from proposal to delivery” tells you what information to keep and what to leave out.'}},
+  closing:{name:'Where I’d start',purpose:'The next step. Headline ~10 words, up to 3 short list items, one closing line.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','Introduce the list.'],items:['List items','One item per line. Up to six.'],sub:['Supporting line','Optional smaller text beneath the list.']},sample:{eyebrow:'BEFORE YOU BUILD',title:'Three decisions\nto make first',items:'What the workspace is for\nHow work actually moves\nWho will keep it current',sub:'Save this before your next rebuild.'}}
 };
-const shortRole = {cover:'Cover',explanation:'Text 1',progression:'Two sections',transition:'Statement',detail:'Text 2',closing:'List'};
+const shortRole = {cover:'Cover',explanation:'Point',progression:'Idea + in practice',transition:'Big statement',detail:'Point + image',closing:'Where I’d start'};
+/* soft word budgets per field: a guide, going over is allowed */
+const wordBudget={cover:{title:12,sub:12},explanation:{title:10,body:45},progression:{title:10,first:35,second:35},transition:{title:8,body:20},detail:{title:10,body:30},closing:{title:10,sub:12}};
+const wordCount=v=>String(v||'').replace(/\*/g,'').trim().split(/\s+/).filter(Boolean).length;
 const contentLayouts=['explanation','progression','transition','detail','closing'];
 const typeNames={cover:'Cover',content:'Content',closing:'Closing'};
 function slideType(s){return ['cover','content','closing'].includes(s.type)?s.type:s.role==='cover'?'cover':s.role==='closing'?'closing':'content'}
@@ -1338,7 +1343,7 @@ Object.assign(packs,{
       cover:{eyebrow:'',title:'Why your Notion gets messy *again*',sub:'( even after a full rebuild )'},
       explanation:{eyebrow:'The pattern —',title:'The workspace grows faster than the *decisions* behind it.',body:'A new database feels useful in the moment. A few months later, the team has two places for the same work. And no clear reason to use either one.'},
       detail:{eyebrow:'',title:'It starts small.',body:'Week 1, the template looks clean.\nBy month 3, *a page called “Misc”*\nquietly becomes the default.'},
-      progression:{eyebrow:'What usually happens —',title:'It starts *small.*',firstLabel:'Week 1',first:'The new template looks clean. Everyone knows where things go.',secondLabel:'Month 3',second:'Tasks appear in two places. A page called “Misc” quietly becomes the default.'},
+      progression:{eyebrow:'1 of 5 · Context',title:'Put your context in *one place.*',firstLabel:'What it means',first:'One shared place your team and its AI work from. Without it, everyone’s AI knows a different version of the business.',secondLabel:'In practice',second:'Every core database lives on one backend page, and every other page pulls from it.'},
       transition:{eyebrow:'So before you rebuild —',title:'Make the decisions *first.*',body:'The design gets easier once the job of the workspace is clear.'},
       closing:{eyebrow:'',title:'Three decisions to make *first.*',items:'What the workspace is for\nHow work actually moves\nWho keeps it current',sub:'Save this before your next rebuild.'}
     }},
@@ -1351,7 +1356,7 @@ Object.assign(packs,{
       cover:{eyebrow:'',title:'How to fix\na messy\nNotion.',sub:'Your workspace isn’t broken. It’s missing a few decisions.'},
       explanation:{eyebrow:'The pattern —',title:'The workspace\noutgrows its\ndecisions.',body:'A new database feels useful in the moment. A few months later, the team has two places for the same work and no clear reason to use either one.'},
       detail:{eyebrow:'I’ve rebuilt my own workspace three times, so I say this with love.',title:'It starts small.',body:'The new template looks clean. Everyone knows where things go. Then tasks appear in two places.'},
-      progression:{eyebrow:'What usually happens —',title:'It starts\nsmall.',firstLabel:'Week 1',first:'The new template looks clean. Everyone knows where things go.',secondLabel:'Month 3',second:'Tasks appear in two places. A page called “Misc” quietly becomes the default.'},
+      progression:{eyebrow:'1 of 5 · Context',title:'Put your context\nin one place.',firstLabel:'What it means',first:'One shared place your team and its AI work from. Without it, everyone’s AI knows a different version of the business.',secondLabel:'In practice',second:'Every core database lives on one backend page, and every other page pulls from it.'},
       transition:{eyebrow:'So before you touch a single template…',title:'Make the\ndecisions\nfirst.',body:'The design gets easier once the job of the workspace is clear.'},
       closing:{eyebrow:'before you build —',title:'Three decisions\nto make first.',items:'What the workspace is for\nHow work actually moves\nWho keeps it current',sub:'Save this before your next rebuild.'}
     }}
@@ -1498,7 +1503,7 @@ function refreshActiveThumb(){
   clearTimeout(thumbTimer);
   thumbTimer=setTimeout(()=>{const tc=document.querySelector(`.slide-row[data-i="${state.active}"] canvas`);if(tc)drawThumb(tc,current(),state.active,state.slides.length);const sm=document.querySelector(`.slide-row[data-i="${state.active}"] small`);if(sm)sm.textContent=snippet(current())},180);
 }
-const snippet=s=>(s.content.title||s.content.eyebrow||'').replace(/\s+/g,' ').trim()||'Empty slide';
+const snippet=s=>(s.content.title||s.content.eyebrow||'').replace(/\*/g,'').replace(/\s+/g,' ').trim()||'Empty slide';
 
 /* ---------- Render: editor ---------- */
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
@@ -1567,14 +1572,17 @@ function renderPanel(){
     const box=el('div','field'),id='f_'+key,l=el('label'),ta=el('textarea'),em=el('span','hint',hint);
     l.htmlFor=id;l.append(document.createTextNode(label));
     if(key==='items')l.append(el('span',null,'one per line'));
+    const budget=(wordBudget[s.role]||{})[key],wc=budget?el('span','wc'):null;
+    const updWc=()=>{if(!wc)return;const n=wordCount(ta.value);wc.textContent=n+' / ~'+budget+' words';wc.classList.toggle('over',n>budget)};
+    if(wc)l.append(wc);
     ta.id=id;ta.value=s.content[key]||'';
     ta.rows=key==='items'?4:['title','body','first','second'].includes(key)?3:1;
     ta.onselect=()=>captureSelection(key,ta);
     ta.onkeyup=()=>captureSelection(key,ta);
     ta.onmouseup=()=>captureSelection(key,ta);
-    ta.oninput=()=>{adjustMarks(s,key,s.content[key]||'',ta.value);s.content[key]=ta.value;captureSelection(key,ta);save();renderCanvas();refreshActiveThumb()};
+    ta.oninput=()=>{adjustMarks(s,key,s.content[key]||'',ta.value);s.content[key]=ta.value;updWc();captureSelection(key,ta);save();renderCanvas();refreshActiveThumb()};
     if(unusedFields.has(key)){box.classList.add('unused');em.textContent='Your template’s design for this slide doesn’t show this field.'}
-    box.append(l,ta,em);return box;
+    box.append(l,ta,em);updWc();return box;
   }));
   renderPalette();
   const fontList=[...baseFonts,...state.customFonts];
@@ -1999,11 +2007,11 @@ const importFields=[
 ];
 const roleWords=[
   ['cover',['cover','hook','intro','opening','title']],
-  ['explanation',['text 1','explanation','explain','context','why']],
-  ['progression',['two sections','two parts','progression','progress','before after','stages','timeline']],
-  ['transition',['statement','transition','turn','break','divider']],
-  ['detail',['text 2','point','detail','point detail','tip','step','lesson']],
-  ['closing',['list','closing','close','cta','summary','checklist','outro','takeaways','end']]
+  ['explanation',['point','text 1','explanation','explain','context','why']],
+  ['progression',['idea in practice','idea practice','in practice','two sections','two parts','progression','progress','before after','stages','timeline']],
+  ['transition',['big statement','statement','transition','turn','break','divider']],
+  ['detail',['point image','point with image','image','text 2','detail','point detail','tip','step','lesson']],
+  ['closing',['where i d start','where id start','start here','list','closing','close','cta','summary','checklist','outro','takeaways','end']]
 ];
 const MAP_KEY='jelly-carousel-import-map';
 const norm=v=>String(v==null?'':v).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
