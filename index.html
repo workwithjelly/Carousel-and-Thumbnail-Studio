@@ -7,7 +7,7 @@
 <meta name="description" content="A focused carousel editor with complete visual template sets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 <style>
 :root{
   --linen:#F2F1ED;
@@ -741,25 +741,359 @@ details.psub-fold[open]>summary{margin-bottom:10px}
 .ink-pop .color-pick input{inset:-8px;width:34px;height:34px}
 .ink-pop .ink-swatches .ink-sep{height:14px;margin:0 1px}
 .ink-pop .link-btn{margin-left:4px;font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:0;text-transform:none}
+/* paste a plan */
+#planText{min-height:260px;line-height:1.5}
+.plan-ver{grid-column:1/-1}
+.plan-preview{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.plan-preview li{display:grid;grid-template-columns:28px 170px minmax(0,1fr);gap:12px;align-items:start;padding:12px;border-radius:var(--r-sm);background:var(--surface);font-size:13px;line-height:1.45}
+.plan-preview li>b{font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:7px}
+.plan-preview select{width:100%;height:34px;border:1px solid var(--line);border-radius:2px;background:var(--paper);padding:0 8px;font-size:13px}
+.plan-preview small{display:block;margin-top:5px;font-size:12px;color:var(--muted)}
+.plan-preview strong{display:block;font-size:14px;font-weight:600;margin-bottom:3px}
+.plan-preview p{margin:0 0 3px;color:var(--forest-80);white-space:pre-line;overflow-wrap:anywhere}
+.plan-preview p span{color:var(--muted)}
+.plan-skipped{font-size:13px;color:var(--muted);margin:0 0 14px}
+.plan-skipped summary{cursor:pointer}
+.plan-skipped ul{margin:8px 0 0;padding-left:18px}
+@media (max-width:760px){.plan-preview li{grid-template-columns:24px minmax(0,1fr)}.plan-preview li>div:last-child{grid-column:2}}
+/* =====================================================================
+   PLAN → EDIT → EXPORT: warm linen, soft depth, sentence case
+   ===================================================================== */
+:root{
+  --mono:var(--sans);
+  --linen:#EFE8DD;--paper:#F5F2EC;--surface:#FAF7F2;--field:#FBF9F4;--line:#DDD5C6;--line-strong:#CFC6B5;--edge:#A79D8B;
+  --ink:#23302B;--muted:#5A6158;--forest-80:#3B4A43;--olive:#6A6127;
+  --r-sm:7px;--r:9px;--r-lg:14px;
+  --raise:inset 0 1px 0 #FFFDF8,0 1px 2px rgba(70,54,32,.14),0 3px 8px rgba(70,54,32,.10);
+  --card:inset 0 1px 0 #FFFDF8,0 1px 2px rgba(70,54,32,.10),0 14px 32px rgba(70,54,32,.13);
+  --inset:inset 0 2px 4px rgba(70,54,32,.13);
+  --prim:inset 0 1px 0 rgba(255,255,255,.22),0 2px 0 #00211F,0 8px 16px rgba(0,57,55,.24);
+  --shadow-card:0 1px 2px rgba(70,54,32,.2),0 10px 22px rgba(70,54,32,.16);
+  --shadow-slide:0 1px 2px rgba(70,54,32,.22),0 10px 20px rgba(70,54,32,.14),0 30px 56px rgba(70,54,32,.20);
+}
+html,body{background:var(--linen)}
+body{font-size:15px;line-height:1.5;color:var(--ink);min-height:100%;height:auto}
+:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+.card{background:var(--paper);border-radius:var(--r-lg);box-shadow:var(--card)}
+/* no all-caps micro labels */
+.kicker,.rail-meta,.stage-foot,.save,.pager-label,.slide-num,.pill,.set-foot small,.zone-tag,.lib-item small,.field label,.field label span,.field .hint,.sw-label,.layout-picker label,.tpl-design small,.single-count,.all-slide span em,.imp-opts label.t,.map-row span,.setup-title .kicker,.btn,.link-btn,.tabs button,.seg button,.role-chip,.toast,.toast button,.add-btn,.img-empty .hint,.img-actions .hint,.psub-t{font-family:var(--sans);text-transform:none;letter-spacing:0}
+.kicker{font-size:14px;font-weight:600;color:var(--forest)}
+
+/* top bar */
+.topbar{height:68px;margin:14px 16px 0;padding:0 12px 0 22px;border:0;border-radius:var(--r-lg);background:var(--paper);box-shadow:var(--card);z-index:12}
+.brand-text strong{font-size:18px;font-weight:500;letter-spacing:-.01em;color:var(--forest)}
+.tabs{align-self:center;height:auto;gap:4px;padding:4px;border:0;border-radius:11px;background:#E4DCCD;box-shadow:var(--inset)}
+.tabs button,.tabs button:last-child{height:44px;min-width:104px;padding:0 18px;border:0;border-radius:8px;font-size:15px;font-weight:500;color:var(--forest-80);background:transparent}
+.tabs button[aria-selected="true"]{background:var(--forest);color:#FBFAF6;font-weight:600;box-shadow:var(--prim)}
+.tabs button[aria-selected="true"]::after{display:none}
+.tabs button[aria-selected="true"]:hover{color:#fff}
+.top-actions{align-items:center;align-self:center;gap:2px}
+.top-actions>*{border:0}
+.top-actions .save{font-size:13px;color:var(--muted);padding:0 10px 0 0}
+.nav-btn{height:44px;padding:0 13px;border:0;border-radius:8px;background:transparent;font-size:15px;color:var(--ink);white-space:nowrap}
+.nav-btn:hover{background:#ECE6DA}
+.nav-btn[aria-current]{font-weight:600;color:var(--forest);background:#E9E2D5}
+.top-actions .export-wrap{display:block;margin-left:6px}
+.top-actions .export-wrap>.btn{height:44px;border-radius:9px;padding:0 24px;font-size:15px}
+.export-menu{top:calc(100% + 8px)}
+body:not([data-tab="editor"]):not([data-tab="thumbs"]) #saveStatus,body:not([data-tab="editor"]):not([data-tab="thumbs"]) .export-wrap,body:not([data-tab="editor"]) #previewOpen{display:none}
+
+/* buttons, fields, menus */
+.btn,.btn.add{height:44px;padding:0 16px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);color:var(--ink);font-size:14.5px;font-weight:500;box-shadow:var(--raise)}
+.btn:hover{border-color:var(--edge);background:#FFFDF8}
+.btn.primary{border-color:var(--forest);background:var(--forest);color:#FBFAF6;font-weight:600;box-shadow:var(--prim)}
+.btn.primary:hover{background:#0B4A47}
+.btn.primary:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 #00211F}
+.btn.quiet{border-color:transparent;background:transparent;box-shadow:none}
+.btn.quiet:hover{background:rgba(70,54,32,.07)}
+.btn.sm{height:38px;font-size:14px;padding:0 14px}
+.btn.lg{height:48px;font-size:15px;padding:0 20px}
+.btn.add{width:100%}
+.btn:disabled{box-shadow:none}
+.icon-btn{width:40px;height:40px;border-radius:8px;color:var(--ink)}
+.icon-btn:hover{background:#E9E2D5}
+.link-btn{font-size:13.5px;font-weight:500;color:var(--forest);text-decoration:underline;text-decoration-color:var(--edge);min-height:28px}
+.field{margin-bottom:12px}
+.field label{font-size:14px;font-weight:400;color:var(--forest-80);margin-bottom:5px}
+.field label span{font-size:12.5px;color:var(--muted)}
+.field .hint,.ink-help,.th-note,.photo-pick small{font-size:13px;line-height:1.45;color:var(--muted)}
+.field textarea,.field select,.field input[type=file],.field input[type=text],#brandName,.map-row select,.imp-opts select,.inline-sel select,.check-grid select,.th-slot .field input[type=text]{width:100%;border:1px solid var(--edge);border-radius:9px;background-color:var(--field);color:var(--ink);font-size:15px;line-height:1.4;padding:9px 12px;box-shadow:var(--inset)}
+.field textarea:focus,.field select:focus,.field input[type=text]:focus,#brandName:focus{border-color:var(--forest);outline:2px solid var(--forest);outline-offset:0;box-shadow:var(--inset)}
+select,.field select,.map-row select,.imp-opts select,.inline-sel select,.check-grid select{appearance:none;-webkit-appearance:none;height:44px;padding:0 38px 0 12px!important;border:1px solid var(--line-strong)!important;border-radius:9px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2323302B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 15px center!important;box-shadow:var(--raise)!important;font-size:14.5px;text-overflow:ellipsis}
+.seg{border:0;border-radius:10px;padding:4px;gap:4px;background:#E4DCCD;box-shadow:var(--inset)}
+.seg button{height:38px;padding:0 10px;border:0;border-radius:7px;font-size:14px;font-weight:500;color:var(--forest-80);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--forest);font-weight:600;box-shadow:var(--raise)}
+.menu,.export-menu{padding:6px;border:0;border-radius:12px;background:var(--surface);box-shadow:0 0 0 1px var(--line),var(--card)}
+.menu button{border-radius:8px}.menu button:hover{background:#EFE8DB}
+.menu strong{font-size:14.5px}.menu small{font-size:13px}
+.menu.up{top:auto;bottom:calc(100% + 8px)}
+.toast{border-radius:12px;font-size:14.5px;padding-left:18px;max-width:calc(100vw - 32px)}
+.toast button{border-radius:8px;font-size:14px;font-weight:600;height:34px}
+
+/* plan */
+.page{padding:0 28px 56px}
+.big-title{margin:0;font-size:40px;line-height:1.1;font-weight:400;letter-spacing:-.03em;color:var(--forest);text-wrap:balance}
+.big-title.sm{font-size:32px;line-height:1.15}
+.big-title:focus{outline:none}
+.plan-start{max-width:1104px;margin:0 auto;padding-top:40px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:28px 64px}
+.plan-main{flex:999 1 540px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.recent{flex:1 1 280px;margin-top:66px;padding:20px 22px 12px}
+.recent h2{margin:0 0 10px;font-size:18px;font-weight:600;color:var(--forest)}
+.recent-item{display:block;width:100%;padding:13px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;overflow-wrap:anywhere}
+.recent-item strong{display:block;font-weight:600;line-height:1.35}
+.recent-item span{font-size:14px;color:var(--muted)}
+.recent-item:hover strong{text-decoration:underline;text-underline-offset:3px}
+.recent .link-btn{margin:4px 0 6px}
+.formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.formats button{height:168px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:0 10px 14px;border:2px solid var(--paper);border-radius:var(--r-lg);background:var(--paper);box-shadow:var(--card);font-size:15px;color:var(--ink)}
+.formats button:hover{border-color:var(--line-strong)}
+.formats button[aria-pressed="true"]{border-color:var(--forest);color:var(--forest);font-weight:600}
+.shape{display:block;border-radius:3px;background:#FFFDF8;box-shadow:0 1px 2px rgba(70,54,32,.28),0 7px 14px rgba(70,54,32,.18)}
+.s-car{width:72px;height:90px;box-shadow:6px -5px 0 -1px #E9E0D0,7px -5px 5px rgba(70,54,32,.25),0 1px 2px rgba(70,54,32,.28),0 7px 14px rgba(70,54,32,.18)}
+.s-reel{width:54px;height:96px}.s-yt{width:128px;height:72px}
+.formats [aria-pressed="true"] .shape{background:var(--clay)}
+.formats [aria-pressed="true"] .s-car{box-shadow:6px -5px 0 -1px #FCC9BA,7px -5px 5px rgba(70,54,32,.25),0 1px 2px rgba(70,54,32,.28),0 7px 14px rgba(70,54,32,.18)}
+.plan-form{display:flex;flex-direction:column;gap:20px}
+.big-label{display:block;margin:0 0 8px;font-size:16px;color:var(--ink)}
+.big-field{display:block;width:100%;border:1px solid var(--edge);border-radius:10px;background:var(--field);box-shadow:var(--inset);padding:18px 20px;font-size:16px;line-height:1.6;resize:vertical;color:var(--ink)}
+.big-field.head{font-size:24px;line-height:1.3;padding:16px 20px}
+.big-field.one{padding:10px 20px;resize:none}
+.big-field::placeholder{color:#666D62;opacity:1}
+.note{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.plan-acts{display:flex;flex-wrap:wrap;gap:12px}
+.imp-error{font-size:14.5px;border-radius:10px;margin:0}
+#planText{min-height:180px}
+.plan-check,.posts-inner{max-width:1184px;margin:0 auto;padding-top:28px;display:flex;flex-direction:column;gap:22px}
+.check-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 14px}
+.check-title{flex:1 1 340px}
+.check-title p{margin:6px 0 0;font-size:16px;color:var(--forest-80);max-width:60ch}
+.inline-sel{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.inline-sel select{width:150px;height:48px}
+#planVer{width:220px}
+.check-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,208px),1fr));gap:26px 20px}
+.check-grid li{display:flex;flex-direction:column;gap:12px;min-width:0}
+.check-grid canvas{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:4px;box-shadow:var(--shadow-card)}
+.check-grid small{margin-top:-6px;font-size:13px;color:var(--muted)}
+.check-grid small.warn{color:#8A3A26}
+.plan-skipped{font-size:14px;color:var(--forest-80)}
+
+/* my posts */
+.posts-inner .seg{flex:0 1 auto}
+.post-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:28px 22px}
+.post{min-width:0}
+.post-open{display:block;width:100%;padding:0;border:0;background:none;border-radius:10px}
+.post-pic{display:flex;align-items:center;justify-content:center;height:280px;padding:16px;border-radius:var(--r-lg);background:#E7DFD1;box-shadow:var(--inset)}
+.post-pic canvas{max-width:100%;max-height:100%;border-radius:4px;box-shadow:var(--shadow-card);transition:transform .16s}
+.post-open:hover canvas{transform:translateY(-3px)}
+.post-foot{display:flex;align-items:flex-start;gap:6px;padding:10px 2px 0}
+.post-txt{flex:1;min-width:0}
+.post-txt strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;line-height:1.35}
+.post-txt span{font-size:13.5px;color:var(--muted)}
+.post-acts{display:flex;margin:-6px -6px 0 0}
+.post-empty{grid-column:1/-1;padding:40px 0}
+
+/* edit: one shell for every format */
+.editor{grid-template-columns:260px minmax(0,1fr) 340px;gap:0 14px;height:calc(100vh - 82px);padding:16px;align-items:start}
+.rail,.panel{border:0;background:var(--paper);max-height:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.rail{padding:16px 14px;gap:12px}
+.rail-h{margin:0 4px;font-size:16px;font-weight:600;color:var(--forest)}
+.rail-tip{margin:0 4px;font-size:13px;line-height:1.45;color:var(--muted)}
+.slides{gap:4px}
+.slide-row{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:6px 8px;border:2px solid transparent;border-radius:10px}
+.slide-row:hover{background:#ECE5D9}
+.slide-row.active{background:#FFFDF8;border-color:var(--forest);box-shadow:var(--raise)}
+.slide-row.drag-over{border-color:var(--clay)}
+.thumb{border-radius:3px;box-shadow:0 1px 2px rgba(70,54,32,.22),0 6px 12px rgba(70,54,32,.14)}
+.slide-text strong{font-size:14px;line-height:1.3;color:var(--ink)}
+.slide-text small{font-size:13px;color:var(--muted);margin-top:1px}
+.slide-row.warn .slide-text strong::after{content:"";display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#C9583B;vertical-align:1px}
+.stage{height:100%;padding:0 10px 8px;gap:12px;background:transparent}
+.stage-bar{max-width:none;flex-wrap:nowrap}
+.name-input,.name-input.as-title{flex:1;min-width:0;width:auto;margin:0;padding:6px 10px;border-radius:8px;font-size:19px;font-weight:500;letter-spacing:-.01em;color:var(--forest);line-height:1.3;text-overflow:ellipsis}
+.name-input.as-title{overflow:hidden;white-space:nowrap}
+.name-input.as-title:hover{border-color:transparent}
+.tools{padding:3px;border:0;border-radius:11px;background:var(--surface);box-shadow:var(--raise)}
+.slide-wrap{position:relative;flex:none;margin:8px 0 6px;width:min(94%,560px,calc((100vh - 250px)*.8))}
+.slide-frame{position:relative;width:100%;border-radius:4px;box-shadow:var(--shadow-slide)}
+.sheet{position:absolute;inset:0;width:100%;height:100%;border-radius:4px;box-shadow:0 8px 20px rgba(70,54,32,.16)}
+.sheet.a{transform:rotate(-1.2deg) translate(-5px,2px)}
+.sheet.b{transform:rotate(1.9deg) translate(8px,2px)}
+.stage-foot{flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:14px;color:var(--forest-80)}
+.pager-label{font-size:14.5px;font-weight:500;color:var(--ink)}
+.fit-banner{border-radius:10px;font-size:14px}
+.grid-crop em{border-radius:8px;font-size:13px}
+.panel{padding:2px 18px 8px;display:block}
+.panel .psec{margin:0;border:0;border-radius:0;background:transparent;border-top:1px solid var(--line)}
+.panel .psec:first-child{border-top:0}
+.panel .psec>summary{min-height:50px;padding:0;gap:8px}
+.psec[open]>summary{border-bottom:0}
+.psec-t{font-size:16px;font-weight:600;letter-spacing:0;color:var(--forest)}
+.psec-s{font-size:14px;color:var(--muted)}
+.psec-chev{color:var(--muted);width:17px;height:17px}
+.psec-b{padding:0 0 16px}
+.psub-t{font-size:14.5px;font-weight:600;color:var(--ink)}
+.psec .psub{border-color:var(--line)}
+.psec-b>.psub:first-child{padding-top:0}
+.role-purpose{margin:12px 0 0;font-family:var(--sans);font-style:normal;font-size:13px;line-height:1.45;color:var(--muted)}
+.brand-field{margin:14px 0 0}
+.set-card{margin:0 0 6px;padding:10px 12px;border:0;border-radius:10px;background:var(--surface);box-shadow:var(--raise)}
+.set-card strong{font-size:14.5px}.set-card small{font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:8px 2px;border:2px solid transparent;border-radius:10px;background:var(--surface);box-shadow:var(--raise);font-size:13px;line-height:1.2;color:var(--ink)}
+.tile:hover{border-color:var(--line-strong)}
+.tile[aria-pressed="true"]{border-color:var(--forest);color:var(--forest);font-weight:600}
+.tile svg{border-radius:2px;background:#FFFDF8;box-shadow:0 1px 3px rgba(70,54,32,.3)}
+.layout-picker{margin-top:14px}
+.layout-picker label{font-size:14px;font-weight:400;color:var(--forest-80)}
+.th-small-row{flex-direction:column;align-items:flex-start;gap:14px;margin:0 4px}
+.th-small-row canvas{border-radius:4px!important;box-shadow:var(--shadow-card);max-width:100%}
+.th-small figcaption,.th-small-row figcaption{margin-top:7px;font-size:14px;color:var(--muted)}
+.th-small-row figure{margin:0}
+.th-stage{justify-content:flex-start}
+.th-frame{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;max-width:none;padding:14px 0}
+.th-frame canvas,.th-frame.reel canvas{width:auto;height:auto;max-width:min(100%,960px);max-height:calc(100vh - 236px);border-radius:4px;box-shadow:var(--shadow-slide)}
+.th-gridrow{margin:0;font-size:14px}
+.th-slot{padding:12px;border:0;border-radius:10px;background:var(--surface);box-shadow:var(--raise)}
+.th-slot.sel{box-shadow:0 0 0 2px var(--forest)}
+.img-empty{gap:10px}
+/* highlight button in the pop-up */
+.ink-pop{border-radius:12px;border:0;background:#FFFDF8;box-shadow:0 0 0 1px var(--line),0 12px 28px rgba(70,54,32,.22)}
+.ink-pop .fmt-btn{min-width:32px;height:34px;font-size:14px}
+.ink-pop .fmt-btn.fh{padding:0 12px;font-weight:600;border-radius:8px;background:#EFE8DB;color:var(--forest)}
+.ink-pop .fmt-btn.fh[aria-pressed="true"]{background:var(--forest);color:#fff}
+.ink-pop .ink-swatch,.ink-pop .color-pick{width:22px;height:22px}
+/* templates, preview, spreadsheet, setup */
+.templates,.preview{background:var(--linen)}
+.templates{height:auto}
+.page-title{font-size:32px;font-weight:400;letter-spacing:-.03em}
+.page-title em,.modal-head h2 em{font-family:inherit;font-style:normal;color:inherit;font-weight:inherit}
+.page-lede{font-size:16px;color:var(--forest-80)}
+.set canvas,.role-card canvas,.all-slide canvas,.single canvas,.upload-box{border-radius:4px}
+.set-foot small,.role-card p{font-family:var(--sans);font-style:normal;font-size:13.5px;color:var(--muted)}
+.pill{font-size:12px;border-radius:6px;padding:3px 9px}
+.modal-card{border-radius:var(--r-lg);box-shadow:var(--card)}
+.modal-lede{font-size:15px}
+.modal-head h2{font-size:28px}
+.preview-bar{height:72px;border:0;background:var(--paper);box-shadow:var(--card)}
+.preview-bar .tabs button{height:38px}
+@media (max-width:760px){
+  .topbar{margin:10px 10px 0}.top-actions{grid-column:1/-1;justify-content:space-between}.nav-btn{padding:0 9px}
+  .top-actions .btn span{display:inline}
+  .page{padding:0 16px 40px}.plan-start{padding-top:26px;gap:24px}.big-title{font-size:32px}.big-title.sm{font-size:27px}
+  .recent{margin-top:0}
+  .formats{gap:8px}.formats button{height:136px;font-size:13.5px;line-height:1.2;padding:0 4px 12px}.shape{zoom:.68}
+  #planSeries,#postFilter{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+  .check-title{flex-basis:100%}.check-grid{gap:20px 14px}
+  .editor{display:flex;flex-direction:column;align-items:stretch;padding:12px 10px}
+  .rail{order:2}.stage{order:1;padding:0}.panel{order:3}
+  .stage-bar{flex-wrap:wrap}.name-input,.name-input.as-title{flex-basis:100%}
+  .slides{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible}
+  .th-small-row{flex-direction:row}
+}
+.toast{top:94px;bottom:auto;transform:translateX(-50%) translateY(-14px)}
+.toast.show{transform:translateX(-50%)}
+.plan-form>.big-label{margin-bottom:-12px}
+.stage{overflow:visible}
+.ink-help{margin:0 0 12px}
+.ink-help .link-btn{min-height:0;font-size:13px}
+@media (min-width:761px){body[data-tab="editor"] .toast,body[data-tab="thumbs"] .toast{left:288px;top:96px;transform:translateY(-14px)}body[data-tab="editor"] .toast.show,body[data-tab="thumbs"] .toast.show{transform:none}
+.add-wrap{position:sticky;bottom:-16px;margin:0 -4px -16px;padding:8px 4px 14px;background:var(--paper);z-index:3}}
+.rail-h{display:flex;justify-content:space-between;align-items:baseline}.rail-h small{font-size:13px;font-weight:400;color:var(--muted)}
+.add-wrap .menu.up{bottom:calc(100% - 2px)}
+@media (max-width:760px){.top-actions .save{display:none!important}.nav-btn{padding:0 8px;font-size:14.5px}.top-actions .export-wrap{margin-left:2px}.top-actions .export-wrap>.btn{padding:0 16px}.toast{top:auto;bottom:20px;white-space:normal;width:max-content}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (min-width:761px){#editor .rail{min-height:min(430px,100%)}#editor .slides{flex:1;align-content:start}}
+
+/* ---------- Any window size: the app always fills the window it's given ---------- */
+#planText{height:clamp(150px,calc(100vh - 510px),460px)}
+@media (min-width:761px){
+  .topbar{height:68px;grid-template-columns:1fr auto 1fr;padding:0 12px 0 22px;gap:0}
+  .tabs.steps{grid-column:auto;grid-row:auto;justify-self:auto}.top-actions{grid-column:auto;grid-row:auto}
+  .editor{display:grid;height:calc(100vh - 82px);min-height:440px}
+  .rail,.panel{overflow-y:auto;max-height:100%}
+  .panel{display:block;grid-column:auto}
+  .stage{height:100%;padding:0 6px 8px}
+}
+@media (min-width:761px) and (max-width:1240px){
+  .editor{grid-template-columns:206px minmax(0,1fr) 312px;gap:0 10px;padding:14px 12px}
+  .slide-row{gap:9px;padding:5px 6px}
+}
+@media (min-width:761px) and (max-width:1040px){
+  .topbar{grid-template-columns:auto auto 1fr;gap:0 10px;padding:0 10px 0 8px;margin:10px 12px 0}
+  .tabs.steps button{min-width:88px}
+  .editor{grid-template-columns:78px minmax(0,1fr) 290px;height:calc(100vh - 78px)}
+  .th-editor{grid-template-columns:118px minmax(0,1fr) 290px}
+  #editor .rail{padding:12px 9px;gap:8px}
+  #editor .rail-h{display:none}
+  #editor .slide-row{display:flex;justify-content:center;padding:4px}
+  #editor .slide-row .slide-text{display:none}
+  #editor .slide-row.warn{box-shadow:inset 0 0 0 1px #C9583B}
+  #editor .add-wrap{margin:0 -4px -12px;bottom:-12px}
+  #editor .btn.add{padding:0;font-size:0}#editor .btn.add::before{content:"+";font-size:22px;font-weight:400;line-height:1}
+  #editor .rail{overflow-x:visible}
+  .th-editor .rail{padding:12px 10px}.th-editor .rail-h{font-size:14.5px;margin:0}.th-editor .th-small-row{margin:0}
+  .th-small-row canvas{width:100%!important}#thSmall2{width:58%!important}
+  .stage-bar{flex-wrap:wrap;gap:6px 8px;justify-content:flex-end}
+  .name-input,.name-input.as-title{flex:1 1 100%;font-size:17px;padding:4px 8px}
+  .slide-wrap{width:min(92%,560px,calc((100vh - 285px)*.8))}
+  .th-frame canvas,.th-frame.reel canvas{max-height:calc(100vh - 280px)}
+  body[data-tab="editor"] .toast,body[data-tab="thumbs"] .toast{left:104px}
+  .page{padding:0 22px 40px}
+  .plan-start{gap:24px 28px;padding-top:28px}
+  .plan-main{flex-basis:400px;gap:18px}
+  .recent{flex:1 1 210px;max-width:320px;margin-top:62px;padding:16px 18px 8px}
+  .big-title{font-size:34px}.big-title.sm{font-size:28px}
+  .formats button{height:138px;font-size:14px;padding:0 6px 12px;gap:11px;line-height:1.25}.shape{zoom:.76}
+  .plan-acts{gap:8px}.plan-acts .btn.lg{padding:0 15px;font-size:14.5px}
+  .check-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px}
+}
+@media (max-width:1040px) and (min-width:761px) and (max-height:700px){.formats button{height:104px;gap:8px}.shape{zoom:.52}.plan-start{padding-top:18px}#planText{height:clamp(120px,calc(100vh - 400px),300px)}}
+@media (min-width:1041px) and (max-height:760px){.formats button{height:132px;gap:10px}.shape{zoom:.74}.plan-start{padding-top:24px}#planText{height:clamp(130px,calc(100vh - 458px),300px)}}
+body{display:flow-root}
+.rail{position:relative;z-index:6}
+@media (min-width:761px) and (max-width:1040px){#editor .add-wrap .menu.up{position:fixed;left:98px;right:auto;bottom:18px;width:240px}}
+
+/* name + icon, and it takes you home */
+.brand{justify-self:start;display:flex;align-items:center;gap:10px;min-height:48px;margin-left:-10px;padding:0 10px 0 6px;border:0;border-radius:10px;background:transparent;text-align:left}
+.brand:hover{background:#ECE6DA}
+.logo{width:38px;height:38px;flex:none}
+.brand-name{font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.15;color:var(--forest);white-space:nowrap}
+/* outside Plan and Edit, the two steps are plain buttons instead of an empty switch */
+body[data-tab="posts"] .steps,body[data-tab="templates"] .steps{background:transparent;box-shadow:none}
+body[data-tab="posts"] .steps button,body[data-tab="templates"] .steps button{background:var(--surface);box-shadow:var(--raise);color:var(--ink)}
+body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps button:hover{background:#FFFDF8}
+.post-pic{box-shadow:inset 0 1px 3px rgba(70,54,32,.12)}
+@media (max-width:1040px){
+  .brand{margin-left:0;gap:8px;padding:0 6px 0 4px}.logo{width:34px;height:34px}
+  .brand-name{font-size:14px}.brand-name span{display:block}
+  .top-actions .save{font-size:0;padding:0 6px 0 0;gap:0}
+  .nav-btn{padding:0 10px}
+}
+@media (min-width:761px) and (max-width:1040px){.tabs.steps button{min-width:76px;padding:0 14px}.top-actions .export-wrap>.btn{padding:0 18px}}
+@media (max-width:760px){
+  .topbar{grid-template-columns:auto 1fr;padding:8px;gap:6px}.top-actions{grid-column:2;grid-row:1;justify-content:flex-end}.topbar .brand{grid-column:1;grid-row:1;display:flex}
+}
+@media (max-width:520px){body[data-tab="editor"] .brand-name,body[data-tab="thumbs"] .brand-name{display:none}.nav-btn{padding:0 7px;font-size:14px}.top-actions .export-wrap>.btn{padding:0 13px;font-size:14px}}
+@media (max-width:760px){.topbar{height:auto}.tabs.steps{grid-column:1/-1;grid-row:2;justify-self:stretch}.tabs.steps button{flex:1}.brand-name{font-size:14px}}
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <div class="brand">
-    <div class="brand-mark" aria-hidden="true">J</div>
-    <div class="brand-text"><small>by Work With Jelly</small><strong>Carousel &amp; Thumbnail <em>Studio</em></strong></div>
-  </div>
-  <nav class="tabs" role="tablist" aria-label="Sections">
-    <button id="editorTab" role="tab" aria-selected="true">Editor</button>
-    <button id="templatesTab" role="tab" aria-selected="false">Templates</button>
-    <button id="thumbsTab" role="tab" aria-selected="false">Thumbnails</button>
+  <button id="brandHome" class="brand" title="Start something new" aria-label="Carousel &amp; Thumbnail Studio, go to Plan">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#003937" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 8.2 18 6.6a2 2 0 0 1 2.4-1.4l13 3.3a2 2 0 0 1 1.5 2.4l-4.6 18.4a2 2 0 0 1-1.8 1.5"/><rect x="6" y="9" width="21" height="26" rx="2.5"/><path d="M11 16h11M11 21h6"/><path d="M11 28.5c1.4-1.8 2.6-1.8 3.7 0s2.300 1.800 3.700 0 2.400-1.600 3.600-.4" stroke="#B9573B"/></svg>
+    <span class="brand-name">Carousel &amp; <span>Thumbnail Studio</span></span></button>
+  <nav class="tabs steps" role="tablist" aria-label="Steps">
+    <button id="planTab" role="tab" aria-selected="true">Plan</button>
+    <button id="editorTab" role="tab" aria-selected="false">Edit</button>
   </nav>
   <div class="top-actions">
     <span id="saveStatus" class="save">Saved</span>
-    <button id="previewOpen" class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Preview</button>
+    <button id="postsTab" class="nav-btn">My posts</button>
+    <button id="templatesTab" class="nav-btn">Templates</button>
+    <button id="previewOpen" class="nav-btn">Preview</button>
     <div class="export-wrap">
-      <button id="downloadAll" class="btn primary" aria-label="Export" aria-haspopup="true" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Export</span></button>
+      <button id="downloadAll" class="btn primary" aria-label="Export" aria-haspopup="true" aria-expanded="false"><span>Export</span></button>
       <div id="exportMenu" class="menu export-menu hidden" role="menu">
         <button id="exportZip" role="menuitem"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg><span><strong>Instagram</strong><small>Every slide as a PNG, in one ZIP</small></span></button>
         <button id="exportPdf" role="menuitem"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span><strong>LinkedIn</strong><small>One PDF document, a page per slide</small></span></button>
@@ -768,34 +1102,66 @@ details.psub-fold[open]>summary{margin-bottom:10px}
   </div>
 </header>
 
-<!-- ================= EDITOR ================= -->
-<div id="editor" class="editor">
-  <aside class="rail" aria-label="Slides">
-    <div class="lib-wrap">
-      <div class="name-row">
-        <label class="sr" for="carouselName">Carousel name</label>
-        <input id="carouselName" class="name-input" placeholder="Name this carousel" autocomplete="off">
-        <button id="libOpen" class="icon-btn" title="My carousels" aria-label="My carousels" aria-haspopup="true" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/></svg></button>
+<!-- ================= PLAN: the words ================= -->
+<section id="plan" class="page">
+  <div id="planStep1" class="plan-start">
+    <div class="plan-main">
+      <h1 id="planHeading" class="big-title">What are you making?</h1>
+      <div id="planFormats" class="formats" role="group" aria-label="Format">
+        <button data-v="carousel" aria-pressed="true"><i class="shape s-car"></i>Carousel</button>
+        <button data-v="reel" aria-pressed="false"><i class="shape s-reel"></i>Reel cover</button>
+        <button data-v="yt" aria-pressed="false"><i class="shape s-yt"></i>YouTube thumbnail</button>
       </div>
-      <div id="railMeta" class="rail-meta"></div>
-      <div id="libMenu" class="menu lib-menu hidden" role="dialog" aria-label="My carousels"></div>
+      <p id="planError" class="imp-error hidden" role="alert"></p>
+      <div id="planCarousel" class="plan-form">
+        <label class="big-label" for="planText">Paste your slide copy, or the whole Notion page</label>
+        <textarea id="planText" class="big-field" rows="11" placeholder="Slide 1 · Cover&#10;Your headline, with one *italic* word&#10;A supporting line&#10;&#10;Slide 2 · Idea + in practice&#10;Your headline&#10;What it means: …&#10;In practice: …"></textarea>
+        <div class="plan-acts"><button id="planRead" class="btn primary lg">Turn into slides</button><button id="importOpen" class="btn lg">Upload a spreadsheet</button><button id="planBlank" class="btn quiet lg">Start blank</button><button id="planCancelAdd" class="btn quiet lg hidden">Cancel</button></div>
+      </div>
+      <div id="planCover" class="plan-form hidden">
+        <div id="planSeriesBox"><p class="big-label" id="planSeriesLab">Start from a series (optional)</p>
+          <div id="planSeries" class="seg" role="group" aria-labelledby="planSeriesLab"><button data-v="" aria-pressed="true">None</button><button data-v="talking" aria-pressed="false">Talking Reel</button><button data-v="voiceover" aria-pressed="false">Voiceover Reel</button><button data-v="notioning" aria-pressed="false">Notioning</button></div></div>
+        <div><label class="big-label" for="planHead">Headline</label><textarea id="planHead" class="big-field head" rows="2"></textarea><p class="note">Five words or fewer reads best on a phone.</p></div>
+        <div><label class="big-label" for="planLabel">Small label (optional)</label><textarea id="planLabel" class="big-field one" rows="1" maxlength="40" placeholder="Series or episode"></textarea></div>
+        <div class="plan-acts"><button id="planCoverGo" class="btn primary lg">Open in Edit</button></div>
+      </div>
     </div>
+    <aside id="recentBox" class="card recent"><h2>Pick up where you left off</h2><div id="recentList"></div></aside>
+  </div>
+  <div id="planStep2" class="plan-check hidden">
+    <div class="check-head">
+      <div class="check-title"><h1 id="planCount" class="big-title sm" tabindex="-1"></h1><p id="planSummary"></p></div>
+      <label id="planVerWrap" class="inline-sel hidden">Version<select id="planVer"></select></label>
+      <label class="inline-sel" id="planPackWrap">Template set<select id="planPack"></select></label>
+      <button id="planBack" class="btn lg">Back to your copy</button><button id="planGo" class="btn primary lg">Open in Edit</button>
+    </div>
+    <ol id="planPreview" class="check-grid"></ol>
+    <details id="planSkipped" class="plan-skipped hidden"><summary></summary><ul></ul></details>
+  </div>
+</section>
+
+<!-- ================= MY POSTS ================= -->
+<section id="posts" class="page hidden">
+  <div class="posts-inner">
+    <div class="check-head"><div class="check-title"><h1 class="big-title sm">My posts</h1><p>Saved in this browser. Click one to edit it.</p></div>
+      <div id="postFilter" class="seg" role="group" aria-label="Show"><button data-v="all" aria-pressed="true">All</button><button data-v="carousel" aria-pressed="false">Carousels</button><button data-v="reel" aria-pressed="false">Reel covers</button><button data-v="yt" aria-pressed="false">YouTube</button></div></div>
+    <div id="postGrid" class="post-grid"></div>
+  </div>
+</section>
+
+<!-- ================= EDITOR ================= -->
+<div id="editor" class="editor hidden">
+  <aside class="rail card" aria-label="Slides">
+    <h2 class="rail-h">Slides <small>Drag to reorder</small></h2>
     <ol id="slideList" class="slides"></ol>
     <div class="add-wrap">
-      <button id="addSlide" class="add-btn" aria-haspopup="true" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add slide</button>
-      <div id="addMenu" class="menu hidden" role="menu"></div>
-      <button id="importOpen" class="btn quiet sm import-link"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>Import from spreadsheet</button>
+      <button id="addSlide" class="btn add" aria-haspopup="true" aria-expanded="false">Add slide</button>
+      <div id="addMenu" class="menu up hidden" role="menu"></div>
     </div>
-    <p class="rail-tip">Drag slides to reorder. Use the arrow keys to move between slides when you're not typing.</p>
   </aside>
-
   <main class="stage">
     <div class="stage-bar">
-      <div class="pager">
-        <button id="prevSlide" class="icon-btn" aria-label="Previous slide"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
-        <div id="pagerLabel" class="pager-label"></div>
-        <button id="nextSlide" class="icon-btn" aria-label="Next slide"><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-      </div>
+      <label class="sr" for="carouselName">Carousel name</label><input id="carouselName" class="name-input" placeholder="Name this carousel" autocomplete="off">
       <div class="tools" role="toolbar" aria-label="Slide actions">
         <button id="moveLeft" class="icon-btn" title="Move earlier" aria-label="Move slide earlier"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         <button id="moveRight" class="icon-btn" title="Move later" aria-label="Move slide later"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -806,42 +1172,39 @@ details.psub-fold[open]>summary{margin-bottom:10px}
         <button id="removeSlide" class="icon-btn danger" title="Delete" aria-label="Delete slide"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
       </div>
     </div>
-    <div class="slide-frame"><canvas id="canvas" width="1080" height="1350" aria-label="Live preview of selected slide"></canvas><div id="gridCrop" class="grid-crop hidden" aria-hidden="true"><span></span><em>Hatched edges are hidden on your profile grid</em><span></span></div></div>
+    <div class="slide-wrap"><canvas id="sheet2" class="sheet b" width="540" height="675" aria-hidden="true"></canvas><canvas id="sheet1" class="sheet a" width="540" height="675" aria-hidden="true"></canvas>
+    <div class="slide-frame"><canvas id="canvas" width="1080" height="1350" aria-label="Live preview of selected slide"></canvas><div id="gridCrop" class="grid-crop hidden" aria-hidden="true"><span></span><em>Hatched edges are hidden on your profile grid</em><span></span></div></div></div>
     <p id="fitBanner" class="fit-banner hidden" role="status"></p>
-    <div class="stage-foot"><span>1080 × 1350 · 4:5</span><span aria-hidden="true">·</span><button id="gridToggle" class="link-btn" aria-pressed="false">Check profile grid crop</button></div>
+    <div class="stage-foot"><div class="pager"><button id="prevSlide" class="icon-btn" aria-label="Previous slide"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div id="pagerLabel" class="pager-label"></div><button id="nextSlide" class="icon-btn" aria-label="Next slide"><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div><button id="gridToggle" class="link-btn" aria-pressed="false">Check profile grid crop</button></div>
   </main>
-
-  <aside class="panel" aria-label="Slide settings">
-    <div class="set-card">
+  <aside class="panel card" aria-label="Slide controls">
+<details class="psec" data-sec="v3-layout" open><summary><span class="psec-t">Layout</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b">
+<div id="roleTiles" class="tiles" role="group" aria-label="Slide layout"></div>
+<div id="closingPicker" class="field layout-picker hidden"><label>Closing layout</label><div id="closingStyle" class="seg" role="group" aria-label="Closing layout"><button type="button" data-v="list">List</button><button type="button" data-v="text">Text</button></div></div>
+      <p id="rolePurpose" class="role-purpose"></p>
+</div></details>
+<details class="psec" data-sec="v3-text" open><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b">
+<div><p class="ink-help">Drag text on the slide to move it. Hold Option/Alt to turn off the guides. <button id="posReset" class="link-btn hidden">Reset text positions</button></p>
+      <div id="textFields"></div>
+</div>
+<div class="field brand-field"><label for="brandName">Your name on slides</label><input id="brandName" type="text" maxlength="40" placeholder="Leave empty to hide it"></div>
+</div></details>
+<details class="psec" data-sec="v3-look"><summary><span class="psec-t">Fonts, size and color</span><span class="psec-s" id="lookStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b">
+<div class="set-card">
       <div id="setSwatches" class="swatches" aria-hidden="true"></div>
       <div class="set-info"><strong id="setName"></strong><small>Template set</small></div>
       <button id="changeSet" class="btn sm">Change</button>
     </div>
-<details class="psec" data-sec="ed-slide" open><summary><span class="psec-t">Slide type</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-<div class="psec-b">
-      <div id="roleChips" class="roles" role="group" aria-label="Slide type"></div>
-      <div id="layoutPicker" class="field layout-picker hidden"><label for="contentLayout">Content layout</label><select id="contentLayout"></select></div>
-      <div id="closingPicker" class="field layout-picker hidden"><label>Closing layout</label><div id="closingStyle" class="seg" role="group" aria-label="Closing layout"><button type="button" data-v="list">List</button><button type="button" data-v="text">Text</button></div></div>
-      <p id="rolePurpose" class="role-purpose"></p>
-</div></details>
-<details class="psec" data-sec="ed-text" open><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-<div class="psec-b">
-<div class="psub"><p class="psub-t">Your name on slides</p>
-<div class="field"><input id="brandName" aria-label="Your name on slides" type="text" maxlength="40" placeholder="e.g. your name or brand"><span class="hint">Shown at the top of every slide. Leave it empty to hide it.</span></div>
-</div>
-<div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Content</p><button id="posReset" class="link-btn hidden">Reset text positions</button></div>
-      <p class="ink-help">Drag any text on the slide to move it. Guides show when it lines up. Hold Option/Alt to move freely.</p>
-      <div id="textFields"></div>
-</div>
 <details class="psub psub-fold" data-sec="ed-fonts"><summary><p class="psub-t">Fonts</p></summary>
       <div class="field"><label for="headlineFont">Headline font</label><select id="headlineFont"></select></div>
       <div class="field"><label for="bodyFont">Body font</label><select id="bodyFont"></select></div>
       <div class="field"><label for="uploadFont">Upload your own</label><input id="uploadFont" type="file" accept=".ttf,.otf,.woff,.woff2" multiple><span class="hint">TTF, OTF or WOFF. Uploaded fonts stay in this browser.</span></div>
-</details>
-<details class="psub psub-fold" data-sec="ed-size"><summary><p class="psub-t">Text size &amp; spacing</p></summary>
+</details><details class="psub psub-fold" data-sec="ed-size"><summary><p class="psub-t">Text size &amp; spacing</p></summary>
       <div id="sizeBox"></div>
-</details>
-<details class="psub psub-fold" data-sec="ed-ink"><summary><p class="psub-t">Selected text color</p></summary>
+</details><details class="psub psub-fold" data-sec="ed-ink"><summary><p class="psub-t">Selected text color</p></summary>
       <p class="ink-help">Highlight words in a text field, then choose a color. The pop-up also has bold, italic, underline and size, or use Cmd/Ctrl + B, I, U.</p>
       <p id="inkSelection" class="ink-selection" role="status">Select text to color</p>
       <div id="inkPalette" class="ink-palette"></div>
@@ -849,8 +1212,9 @@ details.psub-fold[open]>summary{margin-bottom:10px}
       <button id="inkReset" class="link-btn hidden">Reset slide color</button>
 </details>
 </div></details>
-<details class="psec" data-sec="ed-image" open><summary><span class="psec-t">Image</span><span class="psec-s" id="imgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<details class="psec" data-sec="ed-image2"><summary><span class="psec-t">Image</span><span class="psec-s" id="imgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
+
 <div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Image on this slide</p><button id="imgRemove" class="link-btn hidden">Remove image</button></div>
 
       <div id="imgEmpty" class="img-empty"><button id="imgAdd" class="btn sm">Add image</button><span class="hint">A PNG with a transparent background works best for cut-outs.</span></div>
@@ -860,9 +1224,11 @@ details.psub-fold[open]>summary{margin-bottom:10px}
       </div>
       <input id="imgFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
 </div>
+
 </div></details>
-<details class="psec" data-sec="ed-bg" open><summary><span class="psec-t">Background</span><span class="psec-s" id="bgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<details class="psec" data-sec="v3-bg"><summary><span class="psec-t">Background</span><span class="psec-s" id="bgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
+
 <div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Background</p><button id="bgApplyAll" class="link-btn">Apply to all slides</button></div>
 
       <div id="bgMode" class="seg" role="group" aria-label="Background type">
@@ -881,90 +1247,71 @@ details.psub-fold[open]>summary{margin-bottom:10px}
         <div class="field"><label for="bgDim">Photo fade <span id="bgDimVal"></span></label><input id="bgDim" type="range" min="0" max="85" step="5"><span class="hint">Fades the photo so your text stays readable.</span></div>
       </div>
 </div>
+
 </div></details>
   </aside>
 </div>
 
-<!-- ================= THUMBNAILS ================= -->
 <div id="thumbs" class="editor th-editor hidden">
-  <aside class="rail" aria-label="Thumbnails">
-    <div class="th-rail-head"><h2>Thumbnails</h2><small>YouTube · Reel covers</small></div>
-    <button id="thNew" class="btn sm th-new">+ New thumbnail</button>
-    <div class="th-series"><p class="kicker">Start from a series</p>
-      <div id="thSeries" class="th-series-row"><button data-v="talking">Talking Reel</button><button data-v="voiceover">Voiceover Reel</button><button data-v="notioning">Notioning</button></div>
-    </div>
-    <div id="thRail" class="th-rail"></div>
-  </aside>
-  <main class="stage th-stage">
-    <div class="stage-bar">
-      <div class="pager"><span id="thHint" class="pager-label">Click a frame to add a photo</span></div>
-      <div class="tools" role="toolbar" aria-label="Thumbnail actions">
-        <button id="thDuplicate" class="icon-btn" title="Duplicate" aria-label="Duplicate thumbnail"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
-        <span class="sep"></span>
-        <button id="thDelete" class="icon-btn danger" title="Delete" aria-label="Delete thumbnail"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
-      </div>
-    </div>
-    <div id="thFrameWrap" class="th-frame"><canvas id="thCanvas" width="1280" height="720" aria-label="Thumbnail preview"></canvas></div>
-    <div class="th-small">
-      <p class="kicker">How it reads small</p>
-      <div class="th-small-row">
+  <aside class="rail card" aria-label="Small previews">
+    <h2 class="rail-h">How it reads small</h2>
+    <div class="th-small-row">
         <figure><canvas id="thSmall1" data-w="360"></canvas><figcaption id="thCap1">Phone feed, about this size</figcaption></figure>
         <figure><canvas id="thSmall2" data-w="168"></canvas><figcaption id="thCap2">Up next list</figcaption></figure>
       </div>
-      <p class="th-note">If you can't read the headline in the small one, cut words.</p>
-    </div>
+      
+    <p class="rail-tip">If you can’t read the headline in the smallest one, cut words.</p>
+  </aside>
+  <main class="stage th-stage">
+    <div class="stage-bar"><h1 id="thName" class="name-input as-title"></h1><button id="thCopySize" class="btn"></button><div class="tools" role="toolbar" aria-label="Thumbnail actions">
+        <button id="thDuplicate" class="icon-btn" title="Duplicate" aria-label="Duplicate thumbnail"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+        <span class="sep"></span>
+        <button id="thDelete" class="icon-btn danger" title="Delete" aria-label="Delete thumbnail"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+      </div></div>
+    <div id="thFrameWrap" class="th-frame"><canvas id="thCanvas" width="1280" height="720" aria-label="Cover preview"></canvas></div>
+    <div class="stage-foot"><span id="thHint"></span><label id="thGridRow" class="th-gridrow hidden"><input id="thGridToggle" type="checkbox" checked> Show profile grid crop</label></div>
   </main>
-  <aside class="panel" aria-label="Thumbnail settings">
-<details class="psec" data-sec="th-format" open><summary><span class="psec-t">Format & layout</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <aside class="panel card" aria-label="Cover controls">
+<details class="psec" data-sec="v3-th-layout" open><summary><span class="psec-t">Layout</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
-<div class="psub"><p class="psub-t">Format</p>
-      <div id="thFormat" class="seg" role="group" aria-label="Format"><button data-v="yt">YouTube · 16:9</button><button data-v="reel">Reel cover · 9:16</button></div>
-      <label id="thGridRow" class="th-gridrow hidden"><input id="thGridToggle" type="checkbox" checked> Show profile grid crop</label>
-</div>
-<div class="psub"><p class="psub-t">Layout</p>
-      <div id="thLayout" class="th-layouts" role="group" aria-label="Layout">
-        <button data-v="face"><b>Headline + face</b><span>Big headline left, you framed on the right</span></button>
-        <button data-v="stack"><b>Text above + below</b><span>One line on top, you in the middle, one line under</span></button>
-        <button data-v="split"><b>Face + screenshot</b><span>Headline on top, your screen and your face side by side</span></button>
-        <button data-v="home" class="th-reelonly"><b>Talking Reel</b><span></span></button>
-        <button data-v="canvas" class="th-reelonly"><b>Voiceover Reel</b><span></span></button>
-      </div>
-</div>
+<div id="thLayout" class="tiles" role="group" aria-label="Cover layout"></div>
 </div></details>
-<details class="psec" data-sec="th-text" open><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<details class="psec" data-sec="v3-th-text" open><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
-<div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Content</p><button id="thPosReset" class="link-btn hidden">Reset text positions</button></div>
-      <p class="ink-help">Drag any text on the thumbnail to move it. Guides show when it lines up. Hold Option/Alt to move freely.</p>
-      <div class="field"><label for="thLabel">Small label <span class="hint">optional · series or episode</span></label><textarea id="thLabel" rows="1" maxlength="40"></textarea></div>
-      <div class="field"><label for="thTitle">Headline</label><textarea id="thTitle" rows="3"></textarea><span id="thTitleHint" class="hint"></span></div>
+<div><p class="ink-help">Drag text on the cover to move it. Hold Option/Alt to turn off the guides. <button id="thPosReset" class="link-btn hidden">Reset text positions</button></p>
+      <div class="field"><label for="thTitle">Headline</label><textarea id="thTitle" rows="2"></textarea><span id="thTitleHint" class="hint"></span></div>
       <div id="thBottomField" class="field hidden"><label for="thBottom">Bottom line</label><textarea id="thBottom" rows="2"></textarea></div>
-      <p class="th-note">Five words or fewer reads best on a phone.</p>
+<div class="field"><label for="thLabel">Small label (optional)</label><textarea id="thLabel" rows="1" maxlength="40" placeholder="Series or episode"></textarea></div>
+      </div>
+
+</div></details>
+<details class="psec" data-sec="v3-th-look"><summary><span class="psec-t">Fonts, size and color</span><span class="psec-s" id="thLookStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b">
+<div class="psub"><p class="psub-t">Template set</p>
+      <div id="thSet" class="seg" role="group" aria-label="Look"><button data-v="journal">Explainer</button><button data-v="cutout">Bold take</button></div>
 </div>
 <details class="psub psub-fold" data-sec="th-fonts"><summary><p class="psub-t">Fonts</p></summary>
       <div class="field"><label for="thHeadFontSel">Headline font</label><select id="thHeadFontSel"></select></div>
       <div class="field"><label for="thBodyFontSel">Small text font <span class="hint">label and tags</span></label><select id="thBodyFontSel"></select></div>
       <div class="field"><label for="thFontUpload">Upload your own</label><input id="thFontUpload" type="file" accept=".ttf,.otf,.woff,.woff2" multiple><span class="hint">TTF, OTF or WOFF. Shared with your carousels and kept in this browser.</span></div>
-</details>
-<details class="psub psub-fold" data-sec="th-size"><summary><p class="psub-t">Text size &amp; spacing</p></summary>
+</details><details class="psub psub-fold" data-sec="th-size"><summary><p class="psub-t">Text size &amp; spacing</p></summary>
       <div id="thSizeBox"></div>
-</details>
-<details class="psub psub-fold" data-sec="th-ink"><summary><p class="psub-t">Selected text color</p></summary>
+</details><details class="psub psub-fold" data-sec="th-ink"><summary><p class="psub-t">Selected text color</p></summary>
       <p class="ink-help">Highlight words in a text field, then choose a color. The pop-up also has bold, italic, underline and size, or use Cmd/Ctrl + B, I, U.</p>
       <p id="thInkSel" class="ink-selection" role="status">Select text to color</p>
       <div id="thInkPalette" class="ink-palette"></div>
       <button id="thInkReset" class="link-btn hidden">Reset colors</button>
 </details>
 </div></details>
-<details class="psec" data-sec="th-images" open><summary><span class="psec-t">Images</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<details class="psec" data-sec="v3-th-image"><summary><span class="psec-t">Image</span><span class="psec-s" id="thImgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
+
       <div id="thImgs"></div>
       <input id="thFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+
 </div></details>
-<details class="psec" data-sec="th-look" open><summary><span class="psec-t">Look & background</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<details class="psec" data-sec="v3-th-bg"><summary><span class="psec-t">Background</span><span class="psec-s" id="thBgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
-<div class="psub"><p class="psub-t">Look</p>
-      <div id="thSet" class="seg" role="group" aria-label="Look"><button data-v="journal">Explainer</button><button data-v="cutout">Bold take</button></div>
-</div>
 <div class="psub"><p class="psub-t">Background</p>
       <div id="thBgMode" class="seg" role="group" aria-label="Background type"><button data-mode="template">Template</button><button data-mode="color">Color</button><button data-mode="photo">Photo</button></div>
       <div id="thBg" class="seg th-seg2" role="group" aria-label="Template background"><button data-v="light">Light</button><button data-v="dark">Forest</button></div>
@@ -978,9 +1325,8 @@ details.psub-fold[open]>summary{margin-bottom:10px}
         <input id="thBgFile" type="file" accept="image/*" hidden>
       </div>
 </div>
+
 </div></details>
-<div class="th-dlwrap"><button id="thDownload" class="btn primary th-dl">Download</button>
-    </section></div>
   </aside>
 </div>
 
@@ -989,7 +1335,7 @@ details.psub-fold[open]>summary{margin-bottom:10px}
   <div class="templates-inner">
     <div id="packGallery">
       <div class="page-head"><h1 class="page-title">Template <em>sets</em></h1><button id="tplNew" class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Upload template</button></div>
-      <p class="page-lede">Pick a set by what the post is doing. Fonts and colors can be changed in any of them. Use Cover, Content and Closing slides, then choose a layout for Content.</p>
+      <p class="page-lede">Pick a set by what the post is doing. You can change the fonts and colors in any of them.</p>
       <div id="packCards" class="set-grid"></div>
       <div id="packMore"></div>
     </div>
@@ -1118,12 +1464,12 @@ const roleOrder = ['cover','explanation','progression','transition','detail','cl
 
 /* ---------- Slide roles (unchanged content model) ---------- */
 const roles = {
-  cover:{name:'Cover',purpose:'Topic + payoff. Headline up to ~12 words, supporting line up to ~12.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','The main text on this slide.'],sub:['Supporting line','Optional smaller text beneath the headline.']},sample:{eyebrow:'NOTION / SYSTEMS',title:'WHY YOUR\nNOTION GETS\nMESSY AGAIN',sub:'Even after a complete rebuild.'}},
-  explanation:{name:'Point',purpose:'One idea, explained. The headline is the point (~10 words). Body: 2–3 sentences, about 30–45 words.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','The main text on this slide.'],body:['Body text','A short paragraph beneath the headline.']},sample:{eyebrow:'THE PATTERN',title:'The workspace grows faster than the decisions behind it.',body:'A new database feels useful in the moment. A few months later, the team has two places for the same work and no clear reason to use either one.'}},
-  progression:{name:'Idea + in practice',purpose:'The idea, what it means, and what it looks like in real life. Headline ~10 words. Each section 1–3 sentences, about 20–35 words.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','The point, in one line.'],firstLabel:['Section 1 label','Usually “What it means”.'],first:['Section 1 text','Text for the first section.'],secondLabel:['Section 2 label','Usually “In practice”.'],second:['Section 2 text','Text for the second section.']},sample:{eyebrow:'WHAT USUALLY HAPPENS',title:'It starts small.',firstLabel:'WEEK 1',first:'The new template looks clean. Everyone knows where things go.',secondLabel:'MONTH 3',second:'Tasks appear in two places. A page called “Misc” quietly becomes the default.'}},
-  transition:{name:'Big statement',purpose:'One line people remember. Headline up to ~8 words, optional line up to ~20.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','Keep it short enough to read at a glance.'],body:['Supporting line','Optional smaller text beneath the headline.']},sample:{eyebrow:'BEFORE YOU REBUILD',title:'MAKE THE\nDECISIONS\nFIRST.',body:'The design gets easier once the job of the workspace is clear.'}},
-  detail:{name:'Point + image',purpose:'A point with a picture or screenshot as proof. Headline ~10 words, caption 1–2 sentences, up to ~30 words.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','The main text on this slide.'],body:['Body text','A short paragraph beneath the headline.']},sample:{eyebrow:'01 / THE PURPOSE',title:'What does your Notion need to do?',body:'Be specific. “Organize our business” is too broad. “Track client projects from proposal to delivery” tells you what information to keep and what to leave out.'}},
-  closing:{name:'Where I’d start',purpose:'The next step. Headline ~10 words, up to 3 short list items, one closing line.',fields:{eyebrow:['Small label','Optional topic or category.'],title:['Headline','The next step, in one line.'],items:['List items','One item per line. Up to six.'],body:['Body text','A few sentences: where to start and why.'],sub:['Supporting line','Optional smaller line at the bottom, like a save prompt.']},sample:{eyebrow:'BEFORE YOU BUILD',title:'Three decisions\nto make first',items:'What the workspace is for\nHow work actually moves\nWho will keep it current',sub:'Save this before your next rebuild.'}}
+  cover:{name:'Cover',purpose:'Topic + payoff. Headline up to ~12 words, supporting line up to ~12.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word, then click Highlight to make it stand out.'],sub:['Supporting line','Optional smaller text beneath the headline.']},sample:{eyebrow:'NOTION / SYSTEMS',title:'WHY YOUR\nNOTION GETS\nMESSY AGAIN',sub:'Even after a complete rebuild.'}},
+  explanation:{name:'Point',purpose:'One idea, explained. The headline is the point (~10 words). Body: 2–3 sentences, about 30–45 words.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word, then click Highlight to make it stand out.'],body:['Body text','A short paragraph beneath the headline.']},sample:{eyebrow:'THE PATTERN',title:'The workspace grows faster than the decisions behind it.',body:'A new database feels useful in the moment. A few months later, the team has two places for the same work and no clear reason to use either one.'}},
+  progression:{name:'Idea + in practice',purpose:'The idea, what it means, and what it looks like in real life. Headline ~10 words. Each section 1–3 sentences, about 20–35 words.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word, then click Highlight to make it stand out.'],firstLabel:['Section 1 label','Usually “What it means”.'],first:['Section 1 text','Text for the first section.'],secondLabel:['Section 2 label','Usually “In practice”.'],second:['Section 2 text','Text for the second section.']},sample:{eyebrow:'WHAT USUALLY HAPPENS',title:'It starts small.',firstLabel:'WEEK 1',first:'The new template looks clean. Everyone knows where things go.',secondLabel:'MONTH 3',second:'Tasks appear in two places. A page called “Misc” quietly becomes the default.'}},
+  transition:{name:'Big statement',purpose:'One line people remember. Headline up to ~8 words, optional line up to ~20.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Keep it short enough to read at a glance.'],body:['Supporting line','Optional smaller text beneath the headline.']},sample:{eyebrow:'BEFORE YOU REBUILD',title:'MAKE THE\nDECISIONS\nFIRST.',body:'The design gets easier once the job of the workspace is clear.'}},
+  detail:{name:'Point + image',purpose:'A point with a picture or screenshot as proof. Headline ~10 words, caption 1–2 sentences, up to ~30 words.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word, then click Highlight to make it stand out.'],body:['Body text','A short paragraph beneath the headline.']},sample:{eyebrow:'01 / THE PURPOSE',title:'What does your Notion need to do?',body:'Be specific. “Organize our business” is too broad. “Track client projects from proposal to delivery” tells you what information to keep and what to leave out.'}},
+  closing:{name:'Where I’d start',purpose:'The next step. Headline ~10 words, up to 3 short list items, one closing line.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','The next step, in one line.'],items:['List items','One item per line. Up to six.'],body:['Body text','A few sentences: where to start and why.'],sub:['Supporting line','Optional smaller line at the bottom, like a save prompt.']},sample:{eyebrow:'BEFORE YOU BUILD',title:'Three decisions\nto make first',items:'What the workspace is for\nHow work actually moves\nWho will keep it current',sub:'Save this before your next rebuild.'}}
 };
 const shortRole = {cover:'Cover',explanation:'Point',progression:'Idea + in practice',transition:'Big statement',detail:'Point + image',closing:'Where I’d start'};
 /* soft word budgets per field: a guide, going over is allowed */
@@ -1136,7 +1482,7 @@ const wordCount=v=>String(v||'').replace(/\*/g,'').trim().split(/\s+/).filter(Bo
 const contentLayouts=['explanation','progression','transition','detail','closing'];
 const typeNames={cover:'Cover',content:'Content',closing:'Closing'};
 function slideType(s){return ['cover','content','closing'].includes(s.type)?s.type:s.role==='cover'?'cover':s.role==='closing'?'closing':'content'}
-function slideLabel(s){return slideType(s)==='content'?'Content · '+shortRole[s.role]:typeNames[slideType(s)]}
+function slideLabel(s){return shortRole[s.role]}
 
 /* ---------- Template sets ---------- */
 const packs = {
@@ -1243,26 +1589,42 @@ function rich(c,text,o){
   const paras=parseRich(raw,propsAt);
   const MP=o.key&&RICH_POS[o.key],dx=MP?(MP.dx||0):0,dy=MP?(MP.dy||0):0;let bx0=Infinity,bx1=-Infinity;
   const asc=.78,desc=.24;
-  const hOf=(n,sz)=>sz*asc+(n-1)*sz*o.lead+sz*desc;
-  let sz=o.size,L;
-  for(;;){L=richLayout(c,o,paras,sz);if((hOf(L.lines.length,sz)<=o.h&&L.widest<=o.w)||sz<=o.min)break;sz-=2}
-  const height=hOf(L.lines.length,sz);
+  /* Highlight: the block wraps the whole letters plus any punctuation touching the word, and lines around it make room */
+  const HT=.75,HB=.28,GAP=.09;
+  const isHl=(word,k)=>!!o.hl&&(word[k].it||(k>0&&/^[.,!?;:'"\u2019\u201d)]+$/.test(word[k].text)&&isHl(word,k-1)));
+  const offsets=(L,sz)=>{
+    if(!o.hl)return L.lines.map((_,i)=>i*sz*o.lead);
+    /* side room where a block meets a neighbouring word (italic f and g reach outside their own width) */
+    L.lines.forEach(ln=>ln.words.forEach((wd,k)=>{wd.pre=0;if(!k)return;const p=ln.words[k-1].word,a=isHl(p,p.length-1),b=isHl(wd.word,0);if(a===b)return;
+      if(b){richSet(c,o,wd.word[0],sz);wd.pre=sz*.05+Math.max(0,c.measureText(wd.word[0].text).actualBoundingBoxLeft)}else wd.pre=sz*.05;ln.w+=wd.pre}));
+    L.widest=Math.max(...L.lines.map(l=>l.w));
+    const info=L.lines.map(ln=>{let up=0,dn=0,h=false;ln.words.forEach(wd=>wd.word.forEach((s,k)=>{richSet(c,o,s,sz);const m=c.measureText(s.text);up=Math.max(up,m.actualBoundingBoxAscent/sz);dn=Math.max(dn,m.actualBoundingBoxDescent/sz);if(isHl(wd.word,k))h=true}));return {up,dn,h}});
+    let y=0;return info.map((n,i)=>{if(i){const p=info[i-1];y+=sz*(p.h&&n.h?Math.max(o.lead,HT+HB):n.h?Math.max(o.lead,p.dn+GAP+HT):p.h?Math.max(o.lead,HB+GAP+n.up):o.lead)}return y});
+  };
+  const hOf=(off,sz)=>sz*asc+off[off.length-1]+sz*desc;
+  let sz=o.size,L,off;
+  for(;;){L=richLayout(c,o,paras,sz);off=offsets(L,sz);if((hOf(off,sz)<=o.h&&L.widest<=o.w)||sz<=o.min)break;sz-=2}
+  const height=hOf(off,sz);
   lastFit={size:o.size,sz,h:o.h,used:height,words:raw.replace(/\*/g,'').split(/\s+/).filter(Boolean).length};
   if(o.key)noteFit(o.key);
   const top=o.anchor==='bottom'?o.y-height:o.y;
   c.save();c.textBaseline='alphabetic';c.textAlign='left';
+  const lineX=ln=>dx+(o.align==='center'?o.x+(o.w-ln.w)/2:o.align==='right'?o.x+o.w-ln.w:o.x);
+  // pass 1: every highlight block, before any text, so no block covers a neighbouring line
+  if(o.hl)L.lines.forEach((ln,i)=>{
+    const base=top+sz*asc+off[i]+dy,runs=[];let xx=lineX(ln),cur=null;
+    ln.words.forEach(wd=>{xx+=wd.pre||0;wd.word.forEach((s,k)=>{richSet(c,o,s,sz);const m=c.measureText(s.text);
+      if(isHl(wd.word,k)){const a=xx-m.actualBoundingBoxLeft,b=xx+m.actualBoundingBoxRight;if(cur){cur.a=Math.min(cur.a,a);cur.b=Math.max(cur.b,b)}else cur={a,b}}
+      else if(cur){runs.push(cur);cur=null}
+      xx+=m.width});xx+=L.sp});
+    if(cur)runs.push(cur);
+    c.fillStyle=o.hl.fill;runs.forEach(r=>c.fillRect(Math.round(r.a-sz*.09),Math.round(base-sz*HT),Math.round(r.b-r.a+sz*.18),Math.ceil(sz*(HT+HB))));
+  });
   L.lines.forEach((ln,i)=>{
-    const base=top+sz*asc+i*sz*o.lead+dy;
-    let x=o.x;if(o.align==='center')x=o.x+(o.w-ln.w)/2;else if(o.align==='right')x=o.x+o.w-ln.w;
-    x+=dx;bx0=Math.min(bx0,x);bx1=Math.max(bx1,x+ln.w);
-    // pass 1: one solid block behind each run of italic words
-    if(o.hl){let xx=x,cur=null;const runs=[];
-      ln.words.forEach(wd=>{for(const s of wd.word){richSet(c,o,s,sz);const sw=c.measureText(s.text).width;if(s.it){if(cur)cur.end=xx+sw;else cur={start:xx,end:xx+sw}}else if(cur){runs.push(cur);cur=null}xx+=sw}xx+=L.sp});
-      if(cur)runs.push(cur);
-      c.fillStyle=o.hl.fill;runs.forEach(r=>c.fillRect(r.start-sz*.07,base-sz*.68,r.end-r.start+sz*.17,sz*.92));}
+    const base=top+sz*asc+off[i]+dy,x=lineX(ln);bx0=Math.min(bx0,x);bx1=Math.max(bx1,x+ln.w);
     // pass 2: text
     let xx=x;
-    ln.words.forEach(wd=>{for(const s of wd.word){richSet(c,o,s,sz);c.fillStyle=(s.it&&o.hl)?o.hl.text:s.col;c.fillText(s.text,xx,base);const sw=c.measureText(s.text).width;
+    ln.words.forEach(wd=>{xx+=wd.pre||0;for(const [k,s] of wd.word.entries()){richSet(c,o,s,sz);c.fillStyle=isHl(wd.word,k)?o.hl.text:s.col;c.fillText(s.text,xx,base);const sw=c.measureText(s.text).width;
       if(s.u){const ss=sz*(s.sc||1);c.fillRect(xx,base+ss*.1,sw,Math.max(2,ss*.055))}xx+=sw}
       if(wd.word.length&&wd.word[wd.word.length-1].u&&wd!==ln.words[ln.words.length-1]){const nx=ln.words[ln.words.indexOf(wd)+1];if(nx&&nx.word[0]&&nx.word[0].u){const ls=wd.word[wd.word.length-1],ss=sz*(ls.sc||1);c.fillStyle=ls.col;c.fillRect(xx,base+ss*.1,L.sp,Math.max(2,ss*.055))}}
       xx+=L.sp});
@@ -1589,18 +1951,17 @@ function showFit(r){
 
 function renderRail(){
   if(document.activeElement!==$('#carouselName'))$('#carouselName').value=state.name;
-  $('#railMeta').textContent=state.slides.length+' of '+MAX_SLIDES+' slides · '+packs[state.pack].name;
   $('#addSlide').disabled=state.slides.length>=MAX_SLIDES;$('#addSlide').title=state.slides.length>=MAX_SLIDES?'Instagram allows up to 20 slides':'';
   const list=$('#slideList');
   list.replaceChildren(...state.slides.map((s,i)=>{
     const li=el('li'),b=el('button','slide-row'+(i===state.active?' active':''));
     b.dataset.i=i;b.draggable=true;b.setAttribute('aria-current',i===state.active?'true':'false');
-    const num=el('span','slide-num',pad(i+1)),tc=el('canvas','thumb'),t=el('span','slide-text');
+    const tc=el('canvas','thumb'),t=el('span','slide-text');
     tc.width=120;tc.height=150;
     const fr=measureFit(()=>drawThumb(tc,s,i,state.slides.length));
     if(Object.keys(fr).some(k=>k in roles[s.role].fields))b.classList.add('warn');
-    t.append(el('strong',null,slideLabel(s)),el('small',null,snippet(s)));
-    b.append(num,tc,t);
+    t.append(el('strong',null,(i+1)+'. '+slideLabel(s)),el('small',null,snippet(s)));
+    b.append(tc,t);
     b.onclick=()=>select(i);
     b.ondragstart=e=>{dragFrom=i;b.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(i))}catch{}};
     b.ondragend=()=>{dragFrom=null;document.querySelectorAll('.slide-row').forEach(r=>r.classList.remove('dragging','drag-over'))};
@@ -1613,26 +1974,22 @@ function renderRail(){
 function renderStage(){
   const n=state.slides.length,i=state.active;
   $('#pagerLabel').innerHTML='';
-  $('#pagerLabel').append(document.createTextNode(`${i+1} / ${n} `),el('span',null,'· '+slideLabel(current())));
+  $('#pagerLabel').append(document.createTextNode(`Slide ${i+1} of ${n}`));
   $('#prevSlide').disabled=i===0;$('#nextSlide').disabled=i===n-1;
   $('#moveLeft').disabled=i===0;$('#moveRight').disabled=i===n-1;
   $('#removeSlide').disabled=n<=1;
-  renderCanvas();
+  renderCanvas();renderSheets();
 }
 function renderPanel(){
   const s=current(),p=packs[state.pack];
   const unusedFields=p.custom?(()=>{const used=new Set((designFor(p,s.role).zones||[]).map(z=>z.field));return new Set(Object.keys(roles[s.role].fields).filter(k=>!used.has(k)))})():new Set();
   $('#setName').textContent=p.name;
   $('#setSwatches').replaceChildren(...['cover','explanation','transition'].map(r=>{const d=el('span');d.style.background=p.colors[r][0];return d}));
-  const type=slideType(s);
-  $('#roleChips').replaceChildren(...['cover','content','closing'].map(k=>{const b=el('button','role-chip',typeNames[k]);b.setAttribute('aria-pressed',k===type?'true':'false');b.onclick=()=>changeType(k);return b}));
-  $('#layoutPicker').classList.toggle('hidden',type!=='content');
-  $('#contentLayout').replaceChildren(...contentLayouts.map(k=>{const o=el('option',null,shortRole[k]);o.value=k;return o}));
-  if(type==='content')$('#contentLayout').value=s.role;
-  $('#closingPicker').classList.toggle('hidden',type!=='closing');
+  renderRoleTiles();
+  $('#closingPicker').classList.toggle('hidden',s.role!=='closing');
   document.querySelectorAll('#closingStyle button').forEach(b=>{b.setAttribute('aria-pressed',String((closingText(s)?'text':'list')===b.dataset.v));b.onclick=()=>{if(b.dataset.v==='text')s.closingStyle='text';else delete s.closingStyle;save();renderEditor()}});
   $('#rolePurpose').textContent=purposeOf(s);
-  $('#textFields').replaceChildren(...activeFields(s).map(([key,[label,hint]])=>{
+  $('#textFields').replaceChildren(...activeFields(s).sort((a,b)=>(a[0]==='eyebrow')-(b[0]==='eyebrow')).map(([key,[label,hint]])=>{
     const box=el('div','field'),id='f_'+key,l=el('label'),ta=el('textarea'),em=el('span','hint',hint);
     l.htmlFor=id;l.append(document.createTextNode(label));
     if(key==='items')l.append(el('span',null,'one per line'));
@@ -1640,14 +1997,14 @@ function renderPanel(){
     const updWc=()=>{if(!wc)return;const n=wordCount(ta.value);wc.textContent=n+' / ~'+budget+' words';wc.classList.toggle('over',n>budget)};
     if(wc)l.append(wc);
     ta.id=id;ta.value=s.content[key]||'';
-    ta.rows=key==='items'?4:['title','body','first','second'].includes(key)?3:1;
+    ta.rows=key==='items'?4:['body','first','second'].includes(key)?4:key==='title'?2:1;
     ta.onselect=()=>captureSelection(key,ta);
     ta.onkeyup=()=>captureSelection(key,ta);
     ta.onmouseup=()=>captureSelection(key,ta);
     fmtKeys(ta,FMT_EDITOR);
     ta.oninput=()=>{adjustMarks(s,key,s.content[key]||'',ta.value);s.content[key]=ta.value;updWc();captureSelection(key,ta);save();renderCanvas();refreshActiveThumb()};
     if(unusedFields.has(key)){box.classList.add('unused');em.textContent='Your template’s design for this slide doesn’t show this field.'}
-    box.append(l,ta,em);updWc();return box;
+    box.append(l,ta);if(em.textContent)box.append(em);updWc();return box;
   }));
   renderPalette();renderPosReset();
   const fontList=[...baseFonts,...state.customFonts];
@@ -1684,7 +2041,6 @@ function changeRole(r,type=slideType(current())){
   save();renderEditor();
 }
 function changeType(type){changeRole(type==='cover'?'cover':type==='closing'?'closing':contentLayouts.includes(current().role)?current().role:'explanation',type)}
-$('#contentLayout').onchange=e=>changeRole(e.target.value,'content');
 function removeCurrent(){
   if(state.slides.length<=1)return;
   const at=state.active,[gone]=state.slides.splice(at,1);
@@ -1699,10 +2055,12 @@ $('#moveRight').onclick=()=>move(state.active,state.active+1);
 $('#duplicate').onclick=()=>{if(state.slides.length>=MAX_SLIDES){toast('Instagram allows up to 20 slides');return}const copy=structuredClone(current());copy.id=uid();state.slides.splice(state.active+1,0,copy);state.active++;save();renderEditor();toast('Slide duplicated')};
 $('#removeSlide').onclick=removeCurrent;
 for(const k of ['headlineFont','bodyFont'])$('#'+k).onchange=e=>{state[k]=e.target.value;save();loadWebFonts().then(renderEditor)};
-$('#changeSet').onclick=()=>{setTab('templates');openPack(state.pack)};
+$('#changeSet').onclick=()=>setTab('templates');
+/* Templates shows and changes the set of whatever is open in Edit */
+const openSet=()=>editKind==='cover'?(thCur().set||'journal'):state.pack;
 
 /* Add-slide menu */
-$('#addMenu').replaceChildren(...[['cover','cover','Large headline'],['content','explanation','Choose a content layout after adding'],['closing','closing','Final slide, as a list or text']].map(([type,role,description])=>{const b=el('button');b.setAttribute('role','menuitem');b.append(el('strong',null,typeNames[type]),el('small',null,description));b.onclick=()=>add(role,type);return b}));
+$('#addMenu').replaceChildren(...[['cover','cover','Large headline'],['content','explanation','Pick its layout after adding it'],['closing','closing','Final slide, as a list or text'],['paste','','Paste copy for several slides']].map(([type,role,description])=>{const b=el('button');b.setAttribute('role','menuitem');b.append(el('strong',null,type==='paste'?'Paste more slides':typeNames[type]),el('small',null,description));b.onclick=type==='paste'?()=>{closeMenu();pickFormat('carousel');planAppend=true;$('#planText').value='';setTab('plan');$('#planText').focus()}:()=>add(role,type);return b}));
 function closeMenu(){$('#addMenu').classList.add('hidden');$('#addSlide').setAttribute('aria-expanded','false')}
 $('#addSlide').onclick=e=>{e.stopPropagation();const open=$('#addMenu').classList.toggle('hidden');$('#addSlide').setAttribute('aria-expanded',String(!open))};
 document.addEventListener('click',e=>{if(!e.target.closest('.add-wrap'))closeMenu()});
@@ -1716,18 +2074,156 @@ function toast(msg,label='',action=null){
 }
 
 /* ---------- Tabs & templates ---------- */
-function setTab(name){
-  const edit=name==='editor',th=name==='thumbs',tpl=name==='templates';
-  $('#editor').classList.toggle('hidden',!edit);$('#templates').classList.toggle('hidden',!tpl);$('#thumbs').classList.toggle('hidden',!th);
-  $('#editorTab').setAttribute('aria-selected',String(edit));$('#templatesTab').setAttribute('aria-selected',String(tpl));$('#thumbsTab').setAttribute('aria-selected',String(th));
-  document.body.classList.toggle('thumb-mode',th);if(typeof hideInkPop==='function')hideInkPop();
-  if(tpl){renderPacks();$('#packDetail').classList.add('hidden');$('#packGallery').classList.remove('hidden')}
-  else if(th)thRender();
-  else renderEditor();
+/* =====================================================================
+   PLAN → EDIT → EXPORT
+   Plan is where the words go in. Edit is where they get their look, for every
+   format. Carousels and covers keep their own saved data, exactly as before.
+   ===================================================================== */
+const wire=(w,h,s)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${s}</svg>`;
+const wr=(x,y,w,h,c='#003937')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+const wl=(x,y,w,n,g=5)=>Array.from({length:n},(_,i)=>wr(x,y+i*g,i<n-1?w:w*.6,2,'#8E978C')).join('');
+const WF='#C9C1B1',WF2='#A89F8D';
+const roleWire={cover:wr(6,30,34,6)+wr(6,39,28,6),explanation:wr(6,14,34,5)+wr(6,22,24,5)+wl(24,44,18,3),progression:wr(6,10,34,5)+wl(24,26,18,3)+wl(24,44,18,3),transition:wr(6,16,36,8)+wr(6,27,30,8)+wr(6,38,34,8),detail:wr(10,7,28,5)+wr(9,17,30,26,WF)+wl(12,48,24,2),closing:wr(6,10,32,6)+wl(10,26,28,1)+wl(10,34,28,1)+wl(10,42,28,1)};
+const coverTiles={
+  reel:[['face','Headline + face',wr(5,10,25,5)+wr(5,18,18,5)+wr(9,32,17,20,WF)],['stack','Text above + below',wr(6,9,23,5)+wr(7,20,21,22,WF)+wr(6,47,23,5)],['split','Face + screenshot',wr(5,9,25,5)+wr(4,22,27,16,WF)+wr(18,32,12,16,WF2)],['home','Talking Reel',wr(7,11,21,4)+wr(6,18,23,30,WF)],['canvas','Voiceover Reel',wr(2,2,31,58,WF)+wr(6,46,22,5)]],
+  yt:[['face','Headline + face',wr(6,12,28,5)+wr(6,20,22,5)+wr(42,6,18,28,WF)],['stack','Text above + below',wr(12,4,40,5)+wr(20,12,24,17,WF)+wr(12,32,40,5)],['split','Face + screenshot',wr(5,5,44,5)+wr(5,15,32,20,WF)+wr(41,13,18,22,WF2)]]
+};
+function tile(name,svg,on,fn){const b=el('button','tile');b.type='button';b.innerHTML=svg;b.append(el('span',null,name));b.setAttribute('aria-pressed',String(!!on));b.onclick=fn;return b}
+function renderRoleTiles(){
+  $('#roleTiles').replaceChildren(...roleOrder.map(r=>tile(shortRole[r],wire(48,60,roleWire[r]),current().role===r,()=>{changeRole(r,r==='cover'?'cover':r==='closing'?'closing':'content');const n=$('#roleTiles').children[roleOrder.indexOf(r)];if(n)n.focus()})));
+  $('#lookStatus').textContent=packs[state.pack].name;
 }
-$('#thumbsTab').onclick=()=>setTab('thumbs');
-$('#editorTab').onclick=()=>setTab('editor');
+/* the next slides peek out behind the one you're editing; this is only in the editor, never in an export */
+function renderSheets(){
+  const n=state.slides.length;
+  [['#sheet1',1],['#sheet2',2]].forEach(([q,k])=>{const cv=$(q),show=n>k;cv.classList.toggle('hidden',!show);if(show){const i=(state.active+k)%n;drawThumb(cv,state.slides[i],i,n)}});
+}
+
+/* ---------- Tabs ---------- */
+const KIND_KEY='studio-edit-kind';
+let editKind='carousel';try{if(localStorage.getItem(KIND_KEY)==='cover')editKind='cover'}catch{}
+function setKind(k){editKind=k;try{localStorage.setItem(KIND_KEY,k)}catch{}}
+function setTab(name){
+  if(name==='edit')name=editKind==='cover'?'thumbs':'editor';
+  if(name==='editor')setKind('carousel');if(name==='thumbs')setKind('cover');
+  for(const [q,k] of [['#plan','plan'],['#editor','editor'],['#thumbs','thumbs'],['#templates','templates'],['#posts','posts']])$(q).classList.toggle('hidden',k!==name);
+  const edit=name==='editor'||name==='thumbs';
+  $('#planTab').setAttribute('aria-selected',String(name==='plan'));$('#editorTab').setAttribute('aria-selected',String(edit));
+  for(const [q,k] of [['#postsTab','posts'],['#templatesTab','templates']]){if(k===name)$(q).setAttribute('aria-current','page');else $(q).removeAttribute('aria-current')}
+  document.body.dataset.tab=name;hideInkPop();closeExport();closeMenu();
+  if(name==='templates'){renderPacks();$('#packDetail').classList.add('hidden');$('#packGallery').classList.remove('hidden')}
+  else if(name==='posts')renderPosts();
+  else if(name==='plan')renderPlanStart();
+  else if(name==='thumbs')thRender();
+  else renderEditor();
+  scrollTo(0,0);
+}
+$('#planTab').onclick=()=>setTab('plan');
+/* the studio's name is the way home: a fresh Plan, unless a pasted plan is still waiting to be checked */
+$('#brandHome').onclick=()=>setTab('plan');
+$('#editorTab').onclick=()=>setTab('edit');
+$('#postsTab').onclick=()=>setTab('posts');
 $('#templatesTab').onclick=()=>setTab('templates');
+
+/* ---------- Saved posts: carousels and covers in one list ---------- */
+const coverName=t=>String(t.title||'').replace(/\*/g,'').replace(/\s+/g,' ').trim()||'Untitled';
+const coverKind=t=>t.format==='reel'?'reel':'yt';
+/* draw another carousel with its own fonts, not the open one's */
+function withFonts(c,fn){const h=state.headlineFont,b=state.bodyFont;state.headlineFont=c.headlineFont||'';state.bodyFont=c.bodyFont||'';try{return fn()}finally{state.headlineFont=h;state.bodyFont=b}}
+function allPosts(){
+  return [...Object.values(lib.carousels).map(c=>({kind:'carousel',id:c.id,name:c.name||'Untitled carousel',at:c.updatedAt||0,meta:'Carousel, '+(c.slides||[]).length+((c.slides||[]).length===1?' slide':' slides'),src:c})),
+    ...thumbs.list.map(t=>({kind:coverKind(t),id:t.id,name:coverName(t),at:t.updatedAt||0,meta:t.format==='reel'?'Reel cover':'YouTube thumbnail',src:t}))].sort((a,b)=>b.at-a.at);
+}
+function openCover(id){const i=thumbs.list.findIndex(t=>t.id===id);if(i<0)return;thumbs.active=i;thSel=0;thumbs.list[i].updatedAt=Date.now();thSave();setTab('thumbs')}
+function openPost(p){if(p.kind==='carousel'){openCarousel(p.id);setTab('editor')}else openCover(p.id)}
+function addCover(t){t={id:uid(),bottom:'',slots:[],updatedAt:Date.now(),...t};thumbs.list.unshift(t);thumbs.active=0;thSel=0;thSave();setTab('thumbs');return t}
+function renderRecent(){
+  /* skip the sample carousel a first-time visitor starts with */
+  const sample=p=>p.kind==='carousel'&&p.name==='Untitled carousel'&&((p.src.slides||[])[0]?.content?.title||'')===(sampleSlide('cover','journal').content.title||'-');
+  const list=allPosts().filter(p=>p.at&&!sample(p)).slice(0,4);$('#recentBox').classList.toggle('hidden',!list.length);
+  $('#recentList').replaceChildren(...list.map(p=>{const b=el('button','recent-item');b.append(el('strong',null,p.name),el('span',null,p.meta));b.onclick=()=>openPost(p);return b}),...(allPosts().length>list.length?[(()=>{const b=el('button','link-btn','See all my posts');b.onclick=()=>setTab('posts');return b})()]:[]));
+}
+let postShow='all';
+async function renderPosts(){
+  if(!thReady){thReady=true;await loadWebFonts();await thPreload()}
+  document.querySelectorAll('#postFilter button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===postShow)));
+  const all=allPosts(),list=all.filter(p=>postShow==='all'||p.kind===postShow),grid=$('#postGrid');
+  if(!list.length){const e=el('div','post-empty'),b=el('button','btn primary lg',postShow==='carousel'?'Make a carousel':postShow==='reel'?'Make a Reel cover':'Make a thumbnail');b.onclick=()=>{pickFormat(postShow);setTab('plan')};e.append(el('p',null,'Nothing here yet.'),b);grid.replaceChildren(e);return}
+  grid.replaceChildren(...list.map(p=>{
+    const card=el('article','post'),open=el('button','post-open'),cv=el('canvas'),pic=el('span','post-pic'),foot=el('div','post-foot'),txt=el('div','post-txt'),acts=el('div','post-acts');
+    if(p.kind==='carousel'){cv.width=432;cv.height=540;const f=p.src.slides&&p.src.slides[0];if(f)withFonts(p.src,()=>drawThumb(cv,f,0,p.src.slides.length,packs[p.src.pack]?p.src.pack:'journal'))}
+    else{const D=thDims(p.src),off=document.createElement('canvas');paintThumb(off,p.src,1);cv.width=Math.round(D.w/2.4);cv.height=Math.round(D.h/2.4);cv.getContext('2d').drawImage(off,0,0,cv.width,cv.height)}
+    open.setAttribute('aria-label','Edit '+p.name);open.onclick=()=>openPost(p);pic.append(cv);open.append(pic);
+    txt.append(el('strong',null,p.name),el('span',null,p.meta+(p.at?' · '+timeAgo(p.at):'')));
+    const mk=(title,d,cls,fn)=>{const b=el('button','icon-btn'+cls);b.innerHTML=iconSvg(d);b.title=title;b.setAttribute('aria-label',title+' '+p.name);b.onclick=fn;return b};
+    const alone=p.kind==='carousel'?Object.keys(lib.carousels).length<2:thumbs.list.length<2;
+    const del=mk('Delete','<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',' danger',()=>deletePost(p));del.disabled=alone;if(alone)del.title='Keep at least one';
+    acts.append(mk('Duplicate','<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>','',()=>duplicatePost(p)),del);
+    foot.append(txt,acts);card.append(open,foot);return card;
+  }));
+}
+function duplicatePost(p){
+  const copy=structuredClone(p.src);copy.id=uid();copy.updatedAt=Date.now();
+  if(p.kind==='carousel'){copy.name=p.name+' copy';delete copy.customFonts;lib.carousels[copy.id]=copy;save()}
+  else{const cur=thCur().id;thumbs.list.unshift(copy);thumbs.active=thumbs.list.findIndex(t=>t.id===cur);thSave()}
+  renderPosts();toast('Duplicated');
+}
+function deletePost(p){
+  if(p.kind==='carousel'){
+    if(Object.keys(lib.carousels).length<2)return;
+    const gone=lib.carousels[p.id];delete lib.carousels[p.id];
+    if(p.id===state.id){const next=Object.values(lib.carousels).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0))[0];state=normalize(next);state.customFonts=lib.customFonts;lib.activeId=state.id}
+    persistLib();renderPosts();toast('“'+p.name.slice(0,40)+'” deleted','Undo',()=>{lib.carousels[gone.id]=gone;persistLib();renderPosts()});
+  }else{
+    if(thumbs.list.length<2)return;
+    const cur=thCur().id,i=thumbs.list.findIndex(t=>t.id===p.id),[gone]=thumbs.list.splice(i,1);
+    thumbs.active=Math.max(0,thumbs.list.findIndex(t=>t.id===cur));thSave();renderPosts();
+    toast('“'+p.name.slice(0,40)+'” deleted','Undo',()=>{const c=thCur().id;thumbs.list.splice(i,0,gone);thumbs.active=Math.max(0,thumbs.list.findIndex(t=>t.id===c));thSave();renderPosts()});
+  }
+}
+/* store the library without marking the open carousel as edited */
+function persistLib(){try{localStorage.setItem(LIB_KEY,JSON.stringify(lib))}catch{toast('Browser storage is full. Delete an old carousel to keep saving.')}}
+$('#postFilter').onclick=e=>{const b=e.target.closest('button');if(!b)return;postShow=b.dataset.v;renderPosts()};
+
+/* ---------- Plan: pick a format, add the words ---------- */
+let planFormat='carousel',planSeriesPick='',planAppend=false;
+function pickFormat(f){planFormat=f;if(f!=='reel')planSeriesPick='';if(f!=='carousel')planAppend=false;plan={versions:[],v:0,forced:{}};planStep(false);renderPlanStart()}
+function renderPlanStart(){
+  if(!planVersion())planStep(false);else{planStep(true);renderPlan();return}
+  const car=planFormat==='carousel';
+  $('#planHeading').textContent=planAppend?'Add slides to “'+(state.name||'your carousel')+'”':'What are you making?';
+  $('#planFormats').classList.toggle('hidden',planAppend);
+  document.querySelectorAll('#planFormats button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===planFormat)));
+  $('#planCarousel').classList.toggle('hidden',!car);$('#planCover').classList.toggle('hidden',car);
+  $('#planSeriesBox').classList.toggle('hidden',planFormat!=='reel');
+  document.querySelectorAll('#planSeries button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===planSeriesPick)));
+  $('#importOpen').classList.toggle('hidden',planAppend);$('#planBlank').classList.toggle('hidden',planAppend);$('#planCancelAdd').classList.toggle('hidden',!planAppend);
+  renderRecent();
+}
+$('#planFormats').onclick=e=>{const b=e.target.closest('button');if(!b)return;planError('');pickFormat(b.dataset.v)};
+$('#planSeries').onclick=e=>{const b=e.target.closest('button');if(!b)return;planSeriesPick=b.dataset.v;const S=TH_SERIES[planSeriesPick];if(S&&S.label&&!$('#planLabel').value.trim())$('#planLabel').value=S.label;renderPlanStart()};
+$('#planCoverGo').onclick=()=>{
+  const title=$('#planHead').value.trim();if(!title){planError('Add a headline first.');$('#planHead').focus();return}
+  planError('');const last=thCur(),S=planFormat==='reel'?TH_SERIES[planSeriesPick]:null;
+  addCover({format:planFormat,set:(last&&last.set)||'journal',layout:'face',dark:false,...(S?structuredClone(S):{}),label:$('#planLabel').value.trim(),title});
+  $('#planHead').value='';$('#planLabel').value='';planSeriesPick='';
+};
+$('#planBlank').onclick=()=>{
+  const blank=r=>({id:uid(),role:r,type:r==='cover'?'cover':r==='closing'?'closing':'content',content:Object.fromEntries(Object.keys(roles[r].fields).map(k=>[k,'']))});
+  newCarousel({slides:[blank('cover'),blank('explanation'),blank('closing')]});setTab('editor');const f=$('#f_title');if(f)f.focus();
+};
+$('#planCancelAdd').onclick=()=>{planAppend=false;$('#planText').value='';planError('');setTab('editor')};
+
+/* ---------- Covers: copy to the other size ---------- */
+function copyCoverSize(){
+  const from=thCur(),t=structuredClone(from),to=from.format==='reel'?'yt':'reel',face={};
+  thFramesOf(from).forEach((f,i)=>{if((from.slots||[])[i])face[f.hint]=structuredClone(from.slots[i])});
+  t.format=to;delete t.pos;delete t.scale;if(to==='yt'&&!TH_LAYOUTS[t.layout])t.layout='face';
+  t.slots=thFramesOf(t).map(f=>face[f.hint]?{...face[f.hint],ox:0,oy:0}:{id:null,ox:0,oy:0,zoom:1,tag:''});
+  t.id=uid();t.updatedAt=Date.now();thumbs.list.unshift(t);thumbs.active=0;thSel=0;thSave();thRender();
+  toast(to==='reel'?'Copied to Reel size. The YouTube one is still in My posts.':'Copied to YouTube size. The Reel cover is still in My posts.');
+}
+$('#thCopySize').onclick=copyCoverSize;
 
 function renderPacks(){
   const up=el('button','upload-set');up.innerHTML='<span class="upload-box">'+iconSvg('<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>')+'<strong>Upload a template</strong><small>Your own slide designs from Canva or anywhere else</small></span>';up.onclick=()=>openSetup(null);
@@ -1746,7 +2242,7 @@ function renderPacks(){
     card.append(del);
     cv.width=1080;cv.height=1350;paint(cv,sampleSlide('cover',id),1,6,id);
     txt.append(el('strong',null,p.name),el('small',null,p.tagline));foot.append(txt);
-    if(id===state.pack)foot.append(el('span','pill','In use'));else if(p.custom)foot.append(el('span','pill pill-quiet','Yours'));
+    if(id===openSet())foot.append(el('span','pill','In use'));else if(p.custom)foot.append(el('span','pill pill-quiet','Yours'));
     card.append(cv,foot);card.onclick=()=>openPack(id);card.setAttribute('aria-label','Open '+p.name+' set');
     return card;
   }));
@@ -1756,15 +2252,15 @@ function openPack(id){
   $('#detailTitle').textContent=packs[id].name;$('#detailDescription').textContent=packs[id].description;
   $('#tplCustomActs').classList.toggle('hidden',!packs[id].custom);
   $('#tplHide').classList.toggle('hidden',!!packs[id].custom);
-  const inUse=id===state.pack;$('#usePack').disabled=inUse;$('#usePack').textContent=inUse?'In use':'Use this set';
+  const inUse=id===openSet();$('#usePack').disabled=inUse;$('#usePack').textContent=inUse?'In use':'Use this set';
   $('#roleCards').replaceChildren(...roleOrder.map((r,i)=>{
     const card=el('article','role-card'),cv=el('canvas');cv.width=1080;cv.height=1350;paint(cv,sampleSlide(r,id),i+1,6,id);
-    card.append(cv,el('strong',null,(i+1)+'. '+(r==='cover'?'Cover':r==='closing'?'Closing':'Content · '+shortRole[r])),el('p',null,roles[r].purpose));return card;
+    card.append(cv,el('strong',null,(i+1)+'. '+shortRole[r]),el('p',null,roles[r].purpose));return card;
   }));
   $('#templates').scrollTop=0;
 }
 $('#backPacks').onclick=()=>{$('#packDetail').classList.add('hidden');$('#packGallery').classList.remove('hidden');renderPacks()};
-$('#usePack').onclick=()=>{state.pack=detailPack;state.headlineFont='';state.bodyFont='';save();setTab('editor');toast('Now using '+packs[detailPack].name)};
+$('#usePack').onclick=()=>{if(editKind==='cover'&&['journal','cutout'].includes(detailPack)){thCur().set=detailPack;thSave();setTab('thumbs');toast('Now using '+packs[detailPack].name);return}state.pack=detailPack;state.headlineFont='';state.bodyFont='';save();setTab('editor');toast('Now using '+packs[detailPack].name)};
 
 /* ---------- Preview ---------- */
 function showPreview(kind='all'){
@@ -2016,7 +2512,7 @@ function fmtRow(ta,F){
   const btn=(label,title,on,fn,cls)=>{const b=el('button','fmt-btn'+(cls?' '+cls:''),label);b.type='button';b.title=title;b.setAttribute('aria-label',title);if(on!=null)b.setAttribute('aria-pressed',String(!!on));b.addEventListener('mousedown',e=>e.preventDefault());b.onclick=fn;return b};
   const it=r&&(()=>{const v=ta.value;let a=r.start,b=r.end;while(a<b&&/\s/.test(v[a]))a++;while(b>a&&/\s/.test(v[b-1]))b--;return (v[a-1]==='*'&&v[b]==='*')||(v[a]==='*'&&v[b-1]==='*')})();
   const sz=Math.round(fmtSizeOf(F)*100);
-  row.append(btn('B','Bold (Cmd/Ctrl + B)',r&&allHave(list,r,'b'),()=>fmtToggle(F,'b'),'fb'),btn('I','Italic (Cmd/Ctrl + I)',it,()=>toggleItalic(ta),'fi'),btn('U','Underline (Cmd/Ctrl + U)',r&&allHave(list,r,'u'),()=>fmtToggle(F,'u'),'fu'),
+  row.append(btn('Highlight','Highlight this word (Cmd/Ctrl + I)',it,()=>toggleItalic(ta),'fh'),btn('B','Bold (Cmd/Ctrl + B)',r&&allHave(list,r,'b'),()=>fmtToggle(F,'b'),'fb'),btn('U','Underline (Cmd/Ctrl + U)',r&&allHave(list,r,'u'),()=>fmtToggle(F,'u'),'fu'),
     el('span','ink-sep'),btn('A−','Smaller',null,()=>fmtSize(F,-.1)),el('span','fmt-size',sz+'%'),btn('A+','Bigger',null,()=>fmtSize(F,.1)));
   return row;
 }
@@ -2270,6 +2766,251 @@ $('#impGo').onclick=()=>{
   toast(slides.length+(slides.length===1?' slide':' slides')+' created','Undo',()=>{Object.assign(state,prev);save();renderEditor()});
 };
 
+/* ---------- Paste a plan ("Slide 1 · Cover" style copy becomes slides) ---------- */
+const planLayouts=[
+  ['cover',['cover','cover slide','hook']],
+  ['explanation',['point']],
+  ['progression',['idea in practice','idea and in practice','idea practice']],
+  ['transition',['big statement','statement']],
+  ['detail',['point image','point and image','point with image']],
+  ['closing',['where i d start','where id start','where i would start','closing','closing slide','close']]
+];
+const planLayoutOf=v=>{const n=norm(v),hit=planLayouts.find(([,w])=>w.includes(n));return hit?hit[0]:null};
+const planWords=v=>String(v||'').replace(/\*/g,'').trim().split(/\s+/).filter(Boolean).length;
+const PLAN_LONG=14;
+const PLAN_SECTION=/^(what it means|in practice|what it looks like|why it matters)\s*:?\s*/i;
+const PLAN_NOTE=/^(receipts?|voice|visuals?|visual plan|notes?|caption|hashtags?|alt text|framework|studio|pillar|supports)\b[^:.]{0,24}(:|$)/i;
+let plan={versions:[],v:0,forced:{}};
+
+/* Copied pages arrive as HTML; keep bold, italics, lists, headings and dividers as simple markdown */
+function planFromHtml(html){
+  const doc=new DOMParser().parseFromString(html,'text/html'),lines=[];
+  let runs=[],prefix='';
+  const flush=()=>{
+    const merged=[];
+    for(const r of runs){const l=merged[merged.length-1];if(l&&l.b===r.b&&l.i===r.i)l.t+=r.t;else merged.push({...r})}
+    const text=merged.map(r=>{const m=r.t.match(/^(\s*)([\s\S]*?)(\s*)$/),w=(r.b?'**':'')+(r.i?'*':'');return m[2]?m[1]+w+m[2]+w+m[3]:r.t}).join('').replace(/\s+/g,' ').trim();
+    if(text){lines.push(prefix+text);prefix=''}
+    runs=[];
+  };
+  const BLOCK=/^(P|DIV|LI|UL|OL|H[1-6]|BLOCKQUOTE|ASIDE|SECTION|ARTICLE|PRE|DETAILS|SUMMARY|FIGURE|LABEL)$/;
+  const walk=(node,b,i)=>{
+    for(const n of node.childNodes){
+      if(n.nodeType===3){const t=n.nodeValue.replace(/\*/g,'').replace(/\u00a0/g,' ');if(t)runs.push({t,b,i});continue}
+      if(n.nodeType!==1||/^(STYLE|SCRIPT|META|TABLE|INPUT|IMG|SVG|HEAD)$/i.test(n.tagName))continue;
+      if(n.tagName==='BR'){flush();continue}
+      if(n.tagName==='HR'){flush();lines.push('---');continue}
+      const st=n.style||{},fw=st.fontWeight;
+      const nb=fw?(fw==='bold'||+fw>=600):b||/^(B|STRONG)$/.test(n.tagName),ni=st.fontStyle?st.fontStyle==='italic':i||/^(I|EM)$/.test(n.tagName);
+      if(BLOCK.test(n.tagName)){
+        flush();
+        if(n.tagName==='LI')prefix=n.parentNode&&n.parentNode.tagName==='OL'?([...n.parentNode.children].indexOf(n)+(+n.parentNode.getAttribute('start')||1))+'. ':'- ';
+        if(/^H[1-6]$/.test(n.tagName)){prefix='#'.repeat(+n.tagName[1])+' ';walk(n,false,ni)}else walk(n,nb,ni);
+        flush();prefix='';
+      }else walk(n,nb,ni);
+    }
+  };
+  walk(doc.body,false,false);flush();
+  return lines.join('\n');
+}
+/* One line of markdown -> studio text (*italic*) plus bold ranges */
+function planInline(md){
+  const src=String(md).replace(/!?\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/<\/?[a-z][^>]*>/gi,'').replace(/(^|[\s("“])_([^_\n]+)_(?=$|[\s.,!?;:)"”])/g,'$1*$2*');
+  let text='',b=false,i=false,from=0,bolded=0,italic=0,total=0;const marks=[];
+  for(let k=0;k<src.length;k++){
+    if(src[k]==='\\'&&/[\\*_\[\]()#~`.+\-!>|]/.test(src[k+1]||'')){k++;if(src[k]!=='*'){text+=src[k];total++;if(b)bolded++;if(i)italic++}continue}
+    if(src[k]==='*'&&src[k+1]==='*'){k++;if(b&&text.length>from)marks.push({start:from,end:text.length,b:true});b=!b;from=text.length;continue}
+    if(src[k]==='*'){text+='*';i=!i;continue}
+    text+=src[k];if(/\S/.test(src[k])){total++;if(b)bolded++;if(i)italic++}
+  }
+  if(b&&text.length>from)marks.push({start:from,end:text.length,b:true});
+  if(i)text+='*';
+  const plain=text.replace(/\*/g,'').trim();
+  return {text,marks,plain,allItalic:total>0&&italic===total,allBold:total>0&&bolded===total};
+}
+function planLine(raw){
+  let t=raw.trim(),kind='p',num='';
+  if(/^([-*_])(\s*\1){2,}$/.test(t))return {kind:'hr'};
+  if(/^\|/.test(t))return {kind:'table'};
+  t=t.replace(/^>\s*/,'');
+  let m;
+  if((m=t.match(/^#{1,6}\s+(.*)$/))){kind='h';t=m[1]}
+  else if((m=t.match(/^[-*+•]\s+(.*)$/))){kind='li';t=m[1]}
+  else if((m=t.match(/^(\d{1,2})[.)]\s+(.*)$/))){kind='li';num=m[1]+'. ';t=m[2]}
+  t=t.replace(/^\[[ xX]?\]\s+/,'');
+  return {kind,num,md:t,...planInline(t)};
+}
+/* "Slide 3 · Idea + in practice", "Slide 1 (cover)", "Slide 2 — Point", "Slide 6" */
+function planMarker(line){
+  const m=line.plain&&line.plain.match(/^slide\s*#?\s*(\d{1,2})\s*(?:$|[·•|:(.\u2013\u2014-])/i);
+  if(!m)return null;
+  let label=line.plain,extra='';
+  const bold=line.md.match(/^\*\*([^*]*slide[^*]*)\*\*\s*(\S.*)$/i);
+  if(bold){label=planInline(bold[1]).plain;extra=bold[2]}
+  label=label.replace(/^slide\s*#?\s*\d{1,2}\s*/i,'').replace(/^[·•|:.\u2013\u2014-]+\s*/,'').trim();
+  let layout=planLayoutOf(label.replace(/[()]/g,' ')),topic=layout?'':label;
+  if(!layout){
+    const parts=label.split(/\s*[·•|()\u2013\u2014]\s*|\s+-\s+|:\s+/).map(x=>x.trim()).filter(Boolean);
+    const at=parts.findIndex(p=>planLayoutOf(p));
+    if(at>-1){layout=planLayoutOf(parts[at]);topic=parts.filter((_,k)=>k!==at).join(' · ')}
+  }
+  return {n:+m[1],layout,topic,extra,strong:line.kind==='h'||line.allBold||!!bold};
+}
+function parsePlan(source){
+  const versions=[];let ver=null,cur=null,notes=false,pack='';
+  const start=x=>{
+    if(!ver||x.n===1&&ver.slides.length){ver={slides:[],skipped:[]};versions.push(ver)}
+    cur={layout:x.layout,topic:x.topic,numbered:false,blocks:[]};
+    const n=cur.topic.match(/^\d{1,2}[.)]\s+(.+)$/);if(n){cur.topic=n[1];cur.numbered=true}
+    ver.slides.push(cur);
+    if(x.extra)cur.blocks.push(planLine(x.extra));
+  };
+  for(const raw of String(source).replace(/\r\n?/g,'\n').split('\n')){
+    if(!raw.trim())continue;
+    const line=planLine(raw);
+    if(line.kind==='table'){continue}
+    if(line.kind==='hr'){if(cur&&(cur.blocks.length||cur.topic))cur=null;continue}
+    if(!line.plain)continue;
+    if(/^studio\b/i.test(line.plain)||/\bstudio:/i.test(line.plain)){const s=line.plain.slice(line.plain.toLowerCase().indexOf('studio')).toLowerCase(),hit=Object.entries(packs).find(([,p])=>s.includes(p.name.toLowerCase()));if(hit)pack=pack||hit[0]}
+    const mk=planMarker(line);
+    if(mk&&(!notes||mk.strong)){notes=false;start(mk);continue}
+    /* "## 01. Topic" headings between numbered slides */
+    const nh=line.kind==='h'&&ver&&ver.slides.length&&line.plain.match(/^\d{1,2}[.)]\s+(.+)$/);
+    if(nh){notes=false;start({n:0,layout:null,topic:line.plain,extra:''});continue}
+    if(PLAN_NOTE.test(line.plain)){
+      const inline=/:\s*\S/.test(line.plain)&&line.kind!=='h';
+      if(!inline){notes=true;cur=null}else if(cur)ver.skipped.push(line.plain);
+      continue;
+    }
+    if(line.kind==='h'&&!(cur&&!cur.blocks.length)){cur=null;notes=false;continue}
+    if(!cur)continue;
+    if(/^\[(insert|image|screenshot|photo|visual)\b/i.test(line.plain)){ver.skipped.push(line.plain);continue}
+    cur.blocks.push(line);
+  }
+  versions.forEach(v=>v.slides=v.slides.filter(s=>s.blocks.length||s.topic));
+  return {versions:versions.filter(v=>v.slides.length),pack};
+}
+/* join blocks into one field, carrying bold along */
+function planJoin(blocks,sep='\n\n'){
+  let text='',marks=[];
+  blocks.forEach((b,i)=>{
+    if(i)text+=b.kind==='li'&&blocks[i-1].kind==='li'?'\n':sep;
+    const lead=b.kind==='li'?(b.num||'• '):'',at=text.length+lead.length;
+    text+=lead+b.text;marks.push(...b.marks.map(m=>({...m,start:m.start+at,end:m.end+at})));
+  });
+  return {text,marks};
+}
+function planSlide(p,i,n,forced){
+  let blocks=p.blocks.slice(),eyebrow='',title='',rest;
+  const c={},marks={};
+  const isLabel=b=>PLAN_SECTION.test(b.plain);
+  const sections=blocks.some(isLabel);
+  const list=blocks.length>1&&blocks.every(b=>b.kind==='li'||(blocks.length>2&&planWords(b.plain)<=9));
+  let role=forced||p.layout||(i===0?'cover':sections?'progression':i===n-1&&n>1?'closing':!p.topic&&blocks.length===1&&planWords(blocks[0].plain)<=PLAN_LONG?'transition':'explanation');
+  if(blocks.length>1&&/^\(.+\)$/.test(blocks[0].plain))eyebrow=blocks.shift().plain.slice(1,-1);
+  const first=blocks[0],long=first&&planWords(first.plain)>PLAN_LONG;
+  if(p.topic&&(p.numbered||blocks.length<2||list||long||isLabel(first))){title=p.topic;rest=blocks}
+  else{
+    if(p.topic)eyebrow=p.topic;
+    rest=blocks.slice(1);title=first?(first.allItalic?first.plain:first.text):'';
+    if(long&&role==='closing'){title='Where I’d start';rest=blocks}
+    else if(long&&role!=='cover'){const m=first.md.match(/^(.+?[.!?])\s+(\S.*)$/);if(m&&planWords(planInline(m[1]).plain)<=PLAN_LONG){title=planInline(m[1]).text;rest=[{...first,md:m[2],...planInline(m[2])},...rest]}}
+  }
+  const put=(k,bs,sep)=>{const j=planJoin(bs,sep);c[k]=j.text;if(j.marks.length)marks[k]=j.marks};
+  const short=rest.length>2&&rest.every(b=>planWords(b.plain)<=9);
+  let style=null;
+  if(role==='cover')c.sub=rest.map(b=>b.plain).join(' ');
+  else if(role==='closing'){
+    const last=rest[rest.length-1];
+    if(last&&last.kind!=='li'&&(last.allItalic||last.allBold&&rest.length>1)){c.sub=last.plain;rest=rest.slice(0,-1)}
+    const asList=rest.length>1&&rest.length<=6&&rest.every(b=>b.kind==='li'||short);
+    if(asList)c.items=rest.map(b=>b.text).join('\n');
+    else if(rest.length){style='text';put('body',rest)}
+  }else if(role==='progression'){
+    const parts=[];let pre=[];
+    for(const b of rest){
+      const known=b.plain.match(PLAN_SECTION),any=!known&&b.md.match(/^\*{0,2}([^:.!?*]{1,28}):\*{0,2}\s*(.*)$/);
+      const alone=!known&&!any&&b.allBold&&planWords(b.plain)<=5;
+      if(known||any||alone){
+        const label=known?known[1]:any?any[1].trim():b.plain;
+        const text=known?planInline(b.md.replace(/^\*{0,3}\s*/,'').slice(known[1].length).replace(/^\s*[:*\s]+/,'')):planInline(any?any[2]:'');
+        parts.push({label,blocks:text.plain?[{...b,kind:'p',md:text.text,...text}]:[]});
+      }else (parts.length?parts[parts.length-1].blocks:pre).push(b);
+    }
+    if(!parts.length){c.first='';put('first',pre.slice(0,1));put('second',pre.slice(1))}
+    else{
+      parts[0].blocks.unshift(...pre);
+      c.firstLabel=parts[0].label;put('first',parts[0].blocks);
+      if(parts[1]){c.secondLabel=parts[1].label;put('second',[...parts[1].blocks,...parts.slice(2).flatMap(x=>[{...planLine(x.label+':')},...x.blocks])])}
+    }
+  }else put('body',rest,short?'\n':'\n\n');
+  c.title=title;c.eyebrow=eyebrow;
+  const content={};for(const k of Object.keys(roles[role].fields))content[k]=c[k]||'';
+  const slide={id:uid(),role,type:role==='cover'?'cover':role==='closing'?'closing':'content',content};
+  if(style)slide.closingStyle=style;
+  for(const k of Object.keys(marks))if(!content[k])delete marks[k];
+  if(Object.keys(marks).length)slide.marks=marks;
+  return {slide,guessed:!forced&&!p.layout};
+}
+const planVersion=()=>plan.versions[plan.v];
+const planSlides=()=>planVersion().slides.map((p,i,a)=>planSlide(p,i,a.length,plan.forced[i]));
+function planError(msg){const e=$('#planError');e.textContent=msg;e.classList.toggle('hidden',!msg)}
+function planStep(two){$('#planStep1').classList.toggle('hidden',two);$('#planStep2').classList.toggle('hidden',!two)}
+function readPlan(){
+  const text=$('#planText').value;
+  if(!text.trim()){planError('Paste your plan first.');return}
+  const got=parsePlan(text);
+  if(!got.versions.length){planError('I couldn’t find any slides. Start each one with “Slide 1”, “Slide 2” and so on, on its own line.');return}
+  planError('');plan={versions:got.versions,v:0,forced:{}};
+  $('#planVerWrap').classList.toggle('hidden',got.versions.length<2);
+  $('#planVer').replaceChildren(...got.versions.map((v,i)=>{const o=el('option',null,'Version '+(i+1)+' · '+v.slides.length+(v.slides.length===1?' slide':' slides')+' · '+snippet(planSlide(v.slides[0],0,v.slides.length).slide).slice(0,50));o.value=i;return o}));
+  $('#planPack').replaceChildren(...Object.entries(packs).filter(([id])=>id===state.pack||id===got.pack||!hiddenSets.includes(id)).map(([id,p])=>{const o=el('option',null,p.name);o.value=id;return o}));
+  $('#planPack').value=planAppend?state.pack:got.pack||state.pack;$('#planPackWrap').classList.toggle('hidden',planAppend);
+  planStep(true);renderPlan();scrollTo(0,0);$('#planCount').focus({preventScroll:true});
+}
+function planRoom(){return planAppend?Math.max(0,MAX_SLIDES-state.slides.length):MAX_SLIDES}
+function renderPlan(){
+  const made=planSlides(),n=made.length,use=Math.min(n,planRoom()),guesses=made.filter(m=>m.guessed).length;
+  $('#planCount').textContent='Your plan made '+n+(n===1?' slide':' slides');
+  $('#planSummary').textContent=(guesses?(guesses===n?'None of them name a layout':guesses+(guesses===1?' doesn’t name a layout':' don’t name a layout'))+', so I picked one. ':'')+'Change any layout that looks wrong.'+(n>use?' Instagram allows 20 slides per carousel, so only the first '+use+' will be used.':'');
+  const pk=$('#planPack').value,look=planAppend?state:{};
+  $('#planPreview').replaceChildren(...made.map(({slide,guessed},i)=>{
+    const li=el('li'),sel=el('select'),cv=el('canvas');cv.width=540;cv.height=675;
+    const fr=measureFit(()=>withFonts(look,()=>drawThumb(cv,slide,i,n,pk))),crowded=Object.keys(fr).some(k=>k in roles[slide.role].fields);
+    cv.setAttribute('role','img');cv.setAttribute('aria-label','Slide '+(i+1)+': '+snippet(slide));
+    sel.setAttribute('aria-label','Layout for slide '+(i+1));
+    sel.append(...roleOrder.map(r=>{const o=el('option',null,shortRole[r]);o.value=r;return o}));sel.value=slide.role;
+    sel.onchange=()=>{plan.forced[i]=sel.value;renderPlan();const s=$('#planPreview').children[i].querySelector('select');if(s)s.focus()};
+    li.append(cv,sel);if(crowded)li.append(el('small','warn','Crowded. Trim it in Edit.'));else if(guessed)li.append(el('small',null,'Layout picked for you'));
+    return li;
+  }));
+  const sk=planVersion().skipped,d=$('#planSkipped');d.classList.toggle('hidden',!sk.length);
+  d.querySelector('summary').textContent=sk.length+(sk.length===1?' note left out of the slides':' notes left out of the slides');
+  d.querySelector('ul').replaceChildren(...sk.map(s=>el('li',null,s)));
+  $('#planGo').textContent=planAppend?'Add to carousel':'Open in Edit';$('#planGo').disabled=!use;
+}
+$('#planBack').onclick=()=>{plan={versions:[],v:0,forced:{}};planStep(false);renderPlanStart();$('#planText').focus()};
+$('#planRead').onclick=readPlan;
+$('#planVer').onchange=e=>{plan.v=+e.target.value;plan.forced={};renderPlan()};
+$('#planPack').onchange=renderPlan;
+$('#planText').addEventListener('paste',e=>{
+  const d=e.clipboardData,html=d&&d.getData('text/html');if(!html)return;
+  const rich=planFromHtml(html),plain=d.getData('text/plain')||'',count=t=>parsePlan(t).versions.reduce((n,v)=>n+v.slides.length,0);
+  if(!rich||count(plain)>count(rich))return;
+  e.preventDefault();const t=e.target,a=t.selectionStart;t.setRangeText(rich,a,t.selectionEnd,'end');planError('');
+});
+$('#planGo').onclick=()=>{
+  const pack=$('#planPack').value,slides=planSlides().map(m=>m.slide).slice(0,planRoom());if(!slides.length)return;
+  const n=slides.length,reset=()=>{plan={versions:[],v:0,forced:{}};planStep(false);planAppend=false;$('#planText').value=''},word=n+(n===1?' slide':' slides');
+  if(planAppend){
+    const prev={slides:state.slides,active:state.active};state.active=state.slides.length;state.slides=state.slides.concat(slides);save();reset();setTab('editor');
+    toast(word+' added','Undo',()=>{Object.assign(state,prev);save();renderEditor()});return;
+  }
+  const text=$('#planText').value;newCarousel({slides,pack,name:snippet(slides[0]).slice(0,70)});const madeId=state.id,others=Object.keys(lib.carousels).filter(id=>id!==madeId);
+  reset();setTab('editor');
+  toast(word+' ready to edit','Undo',()=>{if(others.length&&lib.carousels[madeId]){const next=others.map(id=>lib.carousels[id]).filter(Boolean).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0))[0];openCarousel(next.id);delete lib.carousels[madeId];persistLib()}$('#planText').value=text;setTab('plan')});
+};
+
 /* ---------- My carousels (library) ---------- */
 function openCarousel(id){
   if(!lib.carousels[id])return;
@@ -2289,45 +3030,15 @@ function timeAgo(t){
   return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});
 }
 const iconSvg=d=>`<svg class="i" viewBox="0 0 24 24">${d}</svg>`;
-function renderLib(){
-  const menu=$('#libMenu'),list=Object.values(lib.carousels).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
-  const head=el('div','lib-head'),nb=el('button','btn sm');
-  nb.innerHTML=iconSvg('<path d="M12 5v14M5 12h14"/>')+'New carousel';nb.onclick=()=>{newCarousel();toast('New carousel started')};
-  head.append(el('p','kicker','My carousels'),nb);
-  menu.replaceChildren(head,...list.map(c=>{
-    const row=el('div','lib-item'+(c.id===state.id?' active':'')),tc=el('canvas'),txt=el('div'),acts=el('div','lib-acts');
-    row.tabIndex=0;row.setAttribute('role','button');
-    tc.width=80;tc.height=100;
-    const first=c.slides&&c.slides[0];if(first)drawThumb(tc,first,0,c.slides.length,packs[c.pack]?c.pack:'journal');
-    txt.append(el('strong',null,c.name||'Untitled carousel'),el('small',null,(c.slides||[]).length+' slides · '+timeAgo(c.updatedAt||Date.now())));
-    const dup=el('button','icon-btn'),del=el('button','icon-btn danger');
-    dup.innerHTML=iconSvg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>');dup.title='Duplicate';dup.setAttribute('aria-label','Duplicate '+c.name);
-    del.innerHTML=iconSvg('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>');del.title='Delete';del.setAttribute('aria-label','Delete '+c.name);
-    del.disabled=list.length<=1;
-    dup.onclick=e=>{e.stopPropagation();const copy=structuredClone(c);copy.id=uid();copy.name=(c.name||'Untitled carousel')+' copy';copy.updatedAt=Date.now();delete copy.customFonts;lib.carousels[copy.id]=copy;openCarousel(copy.id);toast('Carousel duplicated')};
-    del.onclick=e=>{
-      e.stopPropagation();if(list.length<=1)return;
-      const gone=lib.carousels[c.id],wasOpen=c.id===state.id;delete lib.carousels[c.id];
-      if(c.id===state.id){const next=Object.values(lib.carousels).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0))[0];state=normalize(next);state.customFonts=lib.customFonts;renderEditor()}
-      save();renderLib();
-      toast('“'+(gone.name||'Untitled carousel')+'” deleted','Undo',()=>{lib.carousels[gone.id]=gone;if(wasOpen)openCarousel(gone.id);else{save();renderLib()}});
-    };
-    acts.append(dup,del);
-    row.onclick=()=>openCarousel(c.id);
-    row.onkeydown=e=>{if(e.key==='Enter'&&e.target===row)openCarousel(c.id)};
-    row.append(tc,txt,acts);return row;
-  }));
-}
-function closeLib(){$('#libMenu').classList.add('hidden');$('#libOpen').setAttribute('aria-expanded','false')}
-$('#libOpen').onclick=e=>{e.stopPropagation();const m=$('#libMenu');if(m.classList.contains('hidden')){save();renderLib();m.classList.remove('hidden');$('#libOpen').setAttribute('aria-expanded','true')}else closeLib()};
+function renderLib(){if(!$('#posts').classList.contains('hidden'))renderPosts()}
+function closeLib(){}
 
 /* ---------- Export menu ---------- */
 function closeExport(){$('#exportMenu').classList.add('hidden');$('#downloadAll').setAttribute('aria-expanded','false')}
-$('#downloadAll').onclick=e=>{e.stopPropagation();const m=$('#exportMenu'),open=m.classList.toggle('hidden');$('#downloadAll').setAttribute('aria-expanded',String(!open))};
+$('#downloadAll').onclick=e=>{e.stopPropagation();if(document.body.dataset.tab==='thumbs'){exportCover();return}const m=$('#exportMenu'),open=m.classList.toggle('hidden');$('#downloadAll').setAttribute('aria-expanded',String(!open))};
 $('#exportZip').onclick=()=>{closeExport();exportZip()};
 $('#exportPdf').onclick=()=>{closeExport();exportPdf()};
 document.addEventListener('click',e=>{
-  if(!e.target.closest('.lib-wrap'))closeLib();
   if(!e.target.closest('.export-wrap'))closeExport();
 });
 
@@ -2834,7 +3545,7 @@ function renderImg(){
 $('#imgAdd').onclick=()=>$('#imgFile').click();
 $('#imgFile').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
-  try{const id=await storeSlideImage(f),s=current(),def=imageDefaults(packs[state.pack],s.role);s.img={id,...def};save();renderEditor();openSec('ed-image');toast('Image added. Drag it on the slide to move it.')}
+  try{const id=await storeSlideImage(f),s=current(),def=imageDefaults(packs[state.pack],s.role);s.img={id,...def};save();renderEditor();openSec('ed-image2');toast('Image added. Drag it on the slide to move it.')}
   catch{toast('Could not load that image')}
 };
 $('#imgRemove').onclick=()=>{const s=current(),was=s.img;delete s.img;save();renderEditor();toast('Image removed','Undo',()=>{s.img=was;save();renderEditor()})};
@@ -2877,7 +3588,7 @@ $('#imgCenter').onclick=()=>{const s=current();if(!s.img)return;s.img.cx=540;sav
     cancelAnimationFrame(raf);raf=requestAnimationFrame(renderCanvas);
   });
   const end=()=>{if(!drag)return;const d=drag;drag=null;GUIDES=[];
-    if(!d.moved){if(d.kind==='text'){openSec('ed-text');const ta=document.getElementById('f_'+d.key);if(ta){ta.focus();ta.scrollIntoView({block:'center',behavior:'smooth'})}}return}
+    if(!d.moved){if(d.kind==='text'){openSec('v3-text');const ta=document.getElementById('f_'+d.key);if(ta){ta.focus();ta.scrollIntoView({block:'center',behavior:'smooth'})}}return}
     save();renderCanvas();refreshActiveThumb();renderPosReset()};
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 })();
@@ -2924,7 +3635,10 @@ let thumbs={list:[],active:0},thSel=0,thTarget=0,thReady=false;
 try{const v=JSON.parse(localStorage.getItem(TH_KEY));if(v&&Array.isArray(v.list)&&v.list.length)thumbs=v}catch{}
 if(!thumbs.list.length)thumbs={list:[{id:uid(),...structuredClone(TH_SAMPLE)}],active:0};
 const thCur=()=>thumbs.list[Math.min(thumbs.active,thumbs.list.length-1)];
-function thSave(){try{localStorage.setItem(TH_KEY,JSON.stringify(thumbs))}catch{toast('Browser storage is full. Delete an old thumbnail to keep saving.')}}
+const thSeen=new Map();
+function thSave(){const c=thCur();if(c){const sig=JSON.stringify({...c,updatedAt:0});if(thSeen.has(c.id)&&thSeen.get(c.id)!==sig)c.updatedAt=Date.now();thSeen.set(c.id,sig)}
+  const s=$('#saveStatus');s.textContent='Saving…';s.classList.add('busy');clearTimeout(saveTimer);saveTimer=setTimeout(()=>{s.textContent='Saved';s.classList.remove('busy')},400);
+  try{localStorage.setItem(TH_KEY,JSON.stringify(thumbs))}catch{toast('Browser storage is full. Delete an old thumbnail to keep saving.')}}
 function thSlot(t,i){t.slots=t.slots||[];if(!t.slots[i])t.slots[i]={id:null,ox:0,oy:0,zoom:1,tag:''};return t.slots[i]}
 
 const TH_SWATCHES=[['#EFE8DD','Warm Linen'],['#FFFCF7','Paper'],['#E3AE9A','Muted Clay'],['#897C35','Olive Field'],['#003937','Deep Forest'],['#1F1F1D','Ink']];
@@ -3024,7 +3738,7 @@ function paintThumb(cv,t,k=1,screen=false){
   if(screen&&g&&thShowGrid){c.save();
     const band=(y0,y1)=>{c.fillStyle='rgba(250,156,132,.30)';c.fillRect(0,y0,TW,y1-y0);c.strokeStyle='rgba(170,60,40,.55)';c.setLineDash([16,12]);c.lineWidth=3;c.beginPath();c.moveTo(0,y0===0?y1:y0);c.lineTo(TW,y0===0?y1:y0);c.stroke()};
     band(0,g[0]);band(g[1],TH);
-    c.setLineDash([]);c.fillStyle='#8a3b2a';c.font=fontStr('600',30,'Bricolage Grotesque');c.textAlign='center';c.textBaseline='middle';
+    c.setLineDash([]);c.fillStyle=lum(L.bg)<.3?'#FFE3DA':'#8a3b2a';c.font=fontStr('600',30,'Bricolage Grotesque');c.textAlign='center';c.textBaseline='middle';
     c.fillText('Hidden on your profile grid',TW/2,g[0]/2);c.fillText('Hidden on your profile grid',TW/2,TH-(TH-g[1])/2);c.restore()}
 }
 let thShowGrid=true;
@@ -3043,26 +3757,27 @@ function thDraw(){
     // profile grid tile: centre 3:4 crop; Reels tab: full 9:16
     s1.width=130*k;s1.height=Math.round(130*4/3)*k;s1.style.width='130px';s1.getContext('2d').drawImage(off,0,D.grid[0],D.w,D.grid[1]-D.grid[0],0,0,s1.width,s1.height);
     s2.width=110*k;s2.height=Math.round(110*16/9)*k;s2.style.width='110px';s2.getContext('2d').drawImage(off,0,0,s2.width,s2.height);
-    $('#thCap1').textContent='Profile grid tile';$('#thCap2').textContent='Reels tab';
+    $('#thCap1').textContent='Your profile grid';$('#thCap2').textContent='Reels tab';
   }else{
-    [[s1,360],[s2,168]].forEach(([cv,w])=>{cv.width=w*k;cv.height=Math.round(w*9/16)*k;cv.style.width=w+'px';cv.getContext('2d').drawImage(off,0,0,cv.width,cv.height)});
-    $('#thCap1').textContent='Phone feed, about this size';$('#thCap2').textContent='Up next list';
+    [[s1,204],[s2,120]].forEach(([cv,w])=>{cv.width=w*k;cv.height=Math.round(w*9/16)*k;cv.style.width=w+'px';cv.getContext('2d').drawImage(off,0,0,cv.width,cv.height)});
+    $('#thCap1').textContent='Phone feed';$('#thCap2').textContent='Up next list';
   }
-  const act=$('#thRail').querySelector('.th-item.active canvas');if(act){const sz=thRailSize(t);act.width=sz[0];act.height=sz[1];act.getContext('2d').drawImage(off,0,0,act.width,act.height)}
 }
 function thSegs(){
   const t=thCur();
   document.querySelectorAll('#thSet button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===(t.set||'journal'))));
   document.querySelectorAll('#thBg button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='dark')===!!t.dark)));
   thBgPanel();
-  document.querySelectorAll('#thLayout button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.v===t.layout));const s=b.querySelector('span');if(!s.dataset.yt)s.dataset.yt=s.textContent;s.textContent=t.format==='reel'?TH_REEL[b.dataset.v].desc:s.dataset.yt});
-  document.querySelectorAll('#thFormat button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===(t.format==='reel'?'reel':'yt'))));
+  const kind=t.format==='reel'?'reel':'yt',[ww,wh]=kind==='reel'?[35,62]:[64,40];
+  $('#thLayout').replaceChildren(...coverTiles[kind].map(([v,name,svg])=>{const b=tile(name,wire(ww,wh,svg),t.layout===v,null);b.dataset.v=v;return b}));
+  $('#thCopySize').textContent=kind==='reel'?'Copy to YouTube size':'Copy to Reel size';
+  thTitleBar();$('#thLookStatus').textContent=t.set==='cutout'?'Bold take':'Explainer';$('#thBgStatus').textContent={template:'Template',color:'Color',photo:'Photo'}[(t.bg||{}).mode||'template'];
+  const have=(t.slots||[]).slice(0,thFramesOf(t).length).filter(s=>s&&s.id).length;$('#thImgStatus').textContent=have?(have===1?'Added':have+' added'):'None';
   $('#thGridRow').classList.toggle('hidden',t.format!=='reel');
-  document.querySelectorAll('#thLayout .th-reelonly').forEach(b=>b.classList.toggle('hidden',t.format!=='reel'));$('#thGridToggle').checked=thShowGrid;
-  $('#thDownload').textContent='Download '+(t.format==='reel'?'Reel cover · 1080 × 1920':'thumbnail · 1280 × 720');
-  $('#thHint').textContent=t.format==='reel'?'Click a frame to add a photo. Keep text and faces out of the shaded bands.':'Click a frame to add a photo';
+  $('#thGridToggle').checked=thShowGrid;
+  $('#thHint').textContent=t.format==='reel'?'Click the frame to add your photo. Keep text and faces out of the shaded bands.':'Click the frame to add your photo.';
   $('#thBottomField').classList.toggle('hidden',t.layout!=='stack');
-  $('#thTitleHint').textContent=t.set==='cutout'?'Press Enter before the words you want in the second tone. *Asterisks* make words italic.':'Put *asterisks* around a word to give it the italic highlight block.';
+  $('#thTitleHint').textContent=t.set==='cutout'?'Press Enter before the words you want in the second tone. Select a word and click Highlight for italics.':'Select a word, then click Highlight to make it stand out.';
 }
 function thImages(){
   const t=thCur(),box=$('#thImgs');box.innerHTML='';
@@ -3083,16 +3798,9 @@ function thImages(){
   });
 }
 $('#thPosReset').onclick=()=>{const t=thCur(),was=t.pos;delete t.pos;thSave();thDraw();thRail();toast('Text moved back to the layout','Undo',()=>{t.pos=was;thSave();thDraw();thRail()})};
-const thRailSize=t=>t.format==='reel'?[180,320]:[320,180];
-function thRail(){
-  const r=$('#thRail');r.innerHTML='';
-  thumbs.list.forEach((t,i)=>{
-    const b=el('button','th-item'+(i===thumbs.active?' active':'')+(t.format==='reel'?' reel':'')),cv=el('canvas'),sz=thRailSize(t);cv.width=sz[0];cv.height=sz[1];
-    const off=document.createElement('canvas');paintThumb(off,t,1);cv.getContext('2d').drawImage(off,0,0,sz[0],sz[1]);
-    const lab=el('span',null,String(t.title||'Untitled').replace(/\*/g,'').replace(/\n/g,' ').slice(0,46));
-    b.append(cv,lab);b.onclick=()=>{thumbs.active=i;thSel=0;thSave();thRender()};r.append(b);
-  });
-}
+/* the cover's name is its headline */
+function thTitleBar(){$('#thName').textContent=coverName(thCur())}
+function thRail(){thTitleBar()}
 function thFields(){
   const t=thCur();$('#thLabel').value=t.label||'';$('#thTitle').value=t.title||'';$('#thBottom').value=t.bottom||'';
 }
@@ -3159,32 +3867,25 @@ function thInk(){
   const any=Object.values(t.marks||{}).some(a=>a&&a.length);$('#thInkReset').classList.toggle('hidden',!any);
 }
 $('#thInkReset').onclick=()=>{const t=thCur(),was=t.marks;t.marks={};thSave();thDraw();thInk();toast('Text colors reset','Undo',()=>{t.marks=was;thSave();thDraw();thInk()})};
-$('#thFormat').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=thCur(),nf=b.dataset.v==='reel'?'reel':'yt';if(t.format!==nf)delete t.pos;t.format=nf;
-  if(nf==='yt'&&(t.layout==='home'||t.layout==='canvas')){t.layout='face';t.slots=thFramesOf(t).map(()=>({id:null,ox:0,oy:0,zoom:1,tag:''}))}
-  thSel=0;thSave();thRender()};
 $('#thGridToggle').onchange=e=>{thShowGrid=e.target.checked;thDraw()};
 ['thLabel','thTitle','thBottom'].forEach(id=>{$('#'+id).oninput=e=>{const k={thLabel:'label',thTitle:'title',thBottom:'bottom'}[id],T=thCur();adjustMarks(T,k,T[k]||'',e.target.value);T[k]=e.target.value;thSave();thDraw();clearTimeout(thRail.t);thRail.t=setTimeout(thRail,400)}});
 $('#thFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const id=await storeSlideImage(f),sl=thSlot(thCur(),thTarget);thSel=thTarget;Object.assign(sl,{id,ox:0,oy:0,zoom:1});thSave();thRender();toast('Image added. Drag it inside the frame to reposition.')}
   catch{toast('Could not load that image')}};
-$('#thNew').onclick=()=>{const t=thCur();thumbs.list.unshift({id:uid(),format:t.format,set:t.set,layout:t.layout,dark:t.dark,headFont:t.headFont,bodyFont:t.bodyFont,bg:t.bg?{...t.bg}:undefined,label:t.label,title:'New thumbnail *headline*',bottom:'',slots:[]});thumbs.active=0;thSel=0;thSave();thRender()};
 /* Series starters: same layout every time, so only the words and photos change */
 const TH_SERIES={
   talking:{format:'reel',set:'journal',layout:'home',dark:true,grid:false,headFont:'Bricolage Grotesque',label:'',title:'Your *headline* here'},
   voiceover:{format:'reel',set:'journal',layout:'canvas',dark:true,grid:false,headFont:'Bricolage Grotesque',label:'',title:'Your *headline* here'},
   notioning:{format:'reel',set:'journal',layout:'split',dark:false,label:'Notioning · ep 8',title:'Your *headline* here'}
 };
-$('#thSeries').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  const t={id:uid(),...structuredClone(TH_SERIES[b.dataset.v]),bottom:'',slots:[]};
-  thumbs.list.unshift(t);thumbs.active=0;thSel=0;thSave();thRender()};
-$('#thDelete').onclick=()=>{if(thumbs.list.length<2){toast('Keep at least one thumbnail');return}
-  const i=thumbs.active,was=thumbs.list[i];thumbs.list.splice(i,1);thumbs.active=Math.max(0,i-1);thSave();thRender();
-  toast('Thumbnail deleted','Undo',()=>{thumbs.list.splice(i,0,was);thumbs.active=i;thSave();thRender()})};
-$('#thDuplicate').onclick=()=>{const t=structuredClone(thCur());t.id=uid();thumbs.list.splice(thumbs.active,0,t);thSave();thRender();toast('Duplicated. Try a second version.')};
-$('#thDownload').onclick=async()=>{await loadWebFonts();const t=thCur(),cv=document.createElement('canvas');paintThumb(cv,t,1,false);
+$('#thDelete').onclick=()=>{if(thumbs.list.length<2){toast('This is your only cover, so it stays. Edit it or make another first.');return}
+  const i=thumbs.active,was=thumbs.list[i];thumbs.list.splice(i,1);thumbs.active=0;thSave();setTab('posts');
+  toast('Cover deleted','Undo',()=>{thumbs.list.splice(i,0,was);openCover(was.id)})};
+$('#thDuplicate').onclick=()=>{const t=structuredClone(thCur());t.id=uid();t.updatedAt=Date.now();thumbs.list.splice(thumbs.active,0,t);thSave();thRender();toast('Duplicated. You’re editing the copy.')};
+async function exportCover(){const b=$('#downloadAll');if(b.disabled)return;b.disabled=true;try{await loadWebFonts();const t=thCur(),cv=document.createElement('canvas');paintThumb(cv,t,1,false);
   const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
   const name=(String(t.title||'thumbnail').replace(/\*/g,'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'thumbnail').slice(0,60);
-  const reel=t.format==='reel';if(await download(blob,name+(reel?'-reel-cover.jpg':'-thumbnail.jpg')))toast(reel?'Reel cover downloaded (1080 × 1920)':'Thumbnail downloaded (1280 × 720)')};
+  const reel=t.format==='reel';if(await download(blob,name+(reel?'-reel-cover.jpg':'-thumbnail.jpg')))toast(reel?'Reel cover downloaded (1080 × 1920)':'Thumbnail downloaded (1280 × 720)')}finally{b.disabled=false}}
 /* drag inside a frame to reposition the photo; click an empty frame to add one */
 (function(){
   const cv=$('#thCanvas');let d=null;
@@ -3218,6 +3919,7 @@ $('#thDownload').onclick=async()=>{await loadWebFonts();const t=thCur(),cv=docum
   cv.addEventListener('pointermove',e=>{if(d||td)return;const p=pt(e);cv.style.cursor=tHit(p)?'move':hit(p)>=0?'grab':'default'});
 })();
 
+setTab('plan');
 </script>
 </body>
 </html>

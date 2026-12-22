@@ -6,7 +6,7 @@ No sign-up, no install. It's a single HTML file, and everything you make stays i
 
 **[Open the studio →](https://workwithjelly.github.io/Carousel-and-Thumbnail-Studio/)**
 
-![The carousel editor](docs/editor.png)
+![Editing a carousel in the studio](docs/editor.png)
 
 ## Made with it
 
@@ -25,9 +25,53 @@ No sign-up, no install. It's a single HTML file, and everything you make stays i
 
 ## Why I built it
 
-Every time I opened a design app to make a carousel, I'd end up adding things just because the options were there. I wanted the opposite: a few strong templates, text and images only, and nothing to fiddle with. So I built a deliberately narrow tool. Pick a template, write, export.
+Every time I opened a design app to make a carousel, I'd end up adding things just because the options were there. I wanted the opposite: a few strong templates, text and images only, and nothing to fiddle with. So I built a deliberately narrow tool. Paste your words, pick a layout, export.
 
 It also keeps my carousels, thumbnails and Reel covers looking like they belong together, which is the whole point of a visual identity.
+
+## How it works
+
+**Plan → Edit → Export.** Plan is where the words go in. Edit is where they get their look.
+
+1. **Plan.** Choose what you're making: a carousel, a Reel cover or a YouTube thumbnail. For a carousel, paste your slide copy from Notion, a doc or anywhere else. For a cover, type a headline.
+
+   ![Pasting a carousel plan](docs/plan.png)
+
+2. **Check.** Your copy becomes slides. Change any layout that looks wrong.
+
+   ![Checking every slide on one screen](docs/check.png)
+
+3. **Edit.** One editor for every format, with the same controls in the same order: layout, text, fonts, image, background.
+
+   ![Editing a thumbnail in the same editor](docs/cover-editor.png)
+
+4. **Export.** PNGs, a PDF or a JPG at the right size.
+
+### Writing a plan
+
+Start each slide with its number and, if you like, the layout name:
+
+```
+Slide 1 · Cover
+4 signs your team has outgrown its *shared drive*
+and what to do about each one
+
+Slide 2 · Idea + in practice
+Give every file *one home*.
+What it means: The same proposal lives in three places.
+In practice: Pick one place for each type of file, and link to it everywhere else.
+
+Slide 3 · Where I'd start
+Start with *one folder*.
+Pick the one your team opens most
+Agree on a naming format
+Give it an owner
+```
+
+- **Layout names:** Cover, Point, Idea + in practice, Big statement, Point + image, Where I'd start. Leave the name out and the studio picks one for you.
+- **Italics and bold** come along when you paste from Notion or a doc. An italic word becomes the highlight.
+- **Notes stay off the slides:** sections like "Caption", "Voice" or "Receipts to grab" are skipped.
+- **Two drafts on one page?** You choose which one to use.
 
 ## What it makes
 
@@ -48,18 +92,19 @@ Fonts and colors can be changed in both, so pick by what you're saying, not by t
 ## Everything it can do
 
 ### Make carousels
+- **Paste a plan** and get the whole carousel, or start blank. Use Add slide → Paste more slides to add to one you've started.
 - **Two built-in template sets** (Explainer and Bold take), each with a cover, four content layouts (Point, Idea + in practice, Big statement, Point + image) and a Where I'd start closing slide (as a list or as text).
 - **Up to 20 slides** per carousel. Drag to reorder, duplicate, or delete.
 - **Move anything:** drag text and images on the slide (and text on thumbnails and Reel covers). Guides appear when something lines up with the center, the margins or another piece (hold Option/Alt to move freely).
-- **Format selected text:** highlight words for color, bold, italic, underline and size, or use Cmd/Ctrl + B, I, U.
-- **My carousels:** keep several carousels and switch between them.
+- **Highlight a word:** select it and click Highlight. The same pop-up has bold, underline, size and color. Shortcuts: Cmd/Ctrl + I to highlight, B for bold, U for underline.
+- **My posts:** every carousel, Reel cover and thumbnail you've made, in one place. Open, duplicate or delete them.
 - **Preview** the whole carousel, all slides at once or one at a time.
 - **Check profile grid crop:** see which edges of your cover Instagram's profile grid will hide.
 - **Fit warnings:** the studio tells you when a slide has too much text and roughly how many words to cut.
 
 ### Bring your own templates
 - **Upload your own designs** from Canva or anywhere else: one image per slide (1080 × 1350 PNG or JPG), with your placeholder text left in.
-- **Draw a box over each piece of text** and say what it is (headline, label, body…). The studio reads the colour, size and alignment from your design.
+- **Draw a box over each piece of text** and say what it is (headline, label, body…). The studio reads the color, size and alignment from your design.
 - **Save a template file** (.json) to back it up or share it, and drop it back in any time.
 - Hide any template set you don't use from your gallery.
 
@@ -70,20 +115,22 @@ Fonts and colors can be changed in both, so pick by what you're saying, not by t
 
 ### Thumbnails and Reel covers
 - **YouTube thumbnails** (1280 × 720) and **Reel covers** (1080 × 1920) in the same two looks.
-- **Three layouts** built around a small framed photo: Headline + face, Text above + below, and Face + screenshot.
+- **Three layouts** built around a small framed photo: Headline + face, Text above + below, and Face + screenshot. Reel covers also have Talking Reel and Voiceover Reel.
+- **Copy to the other size:** turn a Reel cover into a YouTube thumbnail, or the other way around, in one click.
+- **Start from a series** to keep the same look on every Reel cover in it.
 - **Click a frame to add a photo**, drag to reposition it, and zoom to crop tighter. Add an optional small tag above each frame.
 - **"How it reads small"** previews your thumbnail at phone size, and Reel covers show what your profile grid will crop.
-- Keep a list of thumbnails, and duplicate one to try a second headline.
+- Duplicate one to try a second headline.
 
 ### Style it your way
-- **Backgrounds:** the template's own, a brand colour, or your own photo with a fade and light or dark text.
+- **Backgrounds:** the template's own, a brand color, or your own photo with a fade and light or dark text.
 - **Fonts:** choose from the built-in list or upload your own (TTF, OTF, WOFF). Uploaded fonts work everywhere in the studio.
 - **Text size:** make the headline or the other text smaller or bigger, per slide or for the whole carousel.
-- **Colour individual words:** highlight words in any text field, then pick a colour.
-- **Your name on slides:** add it at the top of the Editor panel to show it on every slide, or leave it empty to hide it.
+- **Color individual words:** highlight words in any text field, then pick a color.
+- **Your name on slides:** add it at the bottom of the Text section to show it on every slide, or leave it empty to hide it.
 
 ### Writing shortcuts
-- Put `*asterisks*` around a word to make it italic Garamond. In Explainer, it also gets a solid highlight block.
+- `*Asterisks*` around a word do the same thing as the Highlight button: italic Garamond, plus a solid block in Explainer.
 - In Bold take, press Enter before the words you want in the second tone.
 
 ### Export
@@ -93,14 +140,14 @@ Fonts and colors can be changed in both, so pick by what you're saying, not by t
 
 ## Make it yours
 
-Want your own colours, fonts and layouts? You don't need to code. Download `index.html` and `CUSTOMIZE.md` from this repo, attach both to a chat with Claude (or another AI assistant that can write code), and paste the prompt below, filled in with your details.
+Want your own colors, fonts and layouts? You don't need to code. Download `index.html` and `CUSTOMIZE.md` from this repo, attach both to a chat with Claude (or another AI assistant that can write code), and paste the prompt below, filled in with your details.
 
 ```
 I'm attaching index.html (a carousel and thumbnail studio) and CUSTOMIZE.md (a guide to its code). Read CUSTOMIZE.md first and follow its design rules.
 
-Please customise the studio for my brand:
+Please customize the studio for my brand:
 - My name or brand (shown on slides): [your name]
-- Colours: [background], [text], [accent] (hex codes if you have them)
+- Colors: [background], [text], [accent] (hex codes if you have them)
 - Headline font: [a Google Font] · Body font: [a Google Font]
 - The feel I want: [e.g. calm and editorial / bold and playful]
 - Reference images: [attach 2–3 carousels or thumbnails you love]
