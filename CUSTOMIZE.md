@@ -12,6 +12,12 @@ The whole studio is one file: HTML, CSS and JavaScript together. Slides are draw
 - **`.logo`** in the top bar is the studio's icon.
 - **Layout tiles** are small drawings: `roleWire` for slides and `coverTiles` for covers. Add one when you add a layout.
 
+### Editing tools
+- **`stepper()`**: the − number + control. **`sizeBox()`** and **`styleRow()`** put it beside each text field, and **`applyStyleAll()`** is the Apply to all slides button.
+- **Undo:** `save()` and `thSave()` call `remember()`, which keeps the last 100 steps per post while the studio is open. Any change that ends in one of those two saves can be undone.
+- **`studioKeys()`** holds the keyboard shortcuts, and the `copy`, `cut` and `paste` listeners sit right after it.
+- **`snapBox()`** does the snapping. Its `reach` is how close a piece must be, in screen pixels.
+
 ### Pasting a plan
 - **`planFromHtml()`** turns copied rich text into simple text, keeping bold and italics. **`parsePlan()`** splits it into slides. **`planSlide()`** decides the layout and puts each line in the right field.
 - **`planLayouts`**: the layout names a plan can use. Add your own wording here.
@@ -38,6 +44,7 @@ The whole studio is one file: HTML, CSS and JavaScript together. Slides are draw
 - **`paint()`**: draws the background, texture and image, then hands off to the set's painter.
 - **`paintJournal()`** (Explainer) and **`paintCutout()`** (Bold take): one block per slide type. Each text field is placed with an x, y, width, height, size and line spacing, on a 1080 × 1350 canvas.
 - **`rich()`**: the text engine every layout uses. It handles `*italic*` words, colored words, letter spacing, condensed width, the highlight block (sized to the whole word, with lines around it making room), and shrinking text until it fits its box. Options worth knowing: `size`, `min`, `lead` (line spacing), `track` (letter spacing in em), `stretch: 'condensed'`, `upper`, `hl` (highlight block colors), `anchor: 'bottom'`.
+- **Text styles:** a slide's or cover's `styles` holds what someone picked, per field: `{title:{size, lead, track}}`. Anything not picked keeps the layout's value from the painter. `rich()` reads it through `RICH_STYLE`, and `RICH_INFO` reports what was drawn so the number boxes can show it. (`scale` is the older slider format; it's still read so old posts look the same.)
 - **`brandMark()`**: draws "Your name on slides" at the top.
 - **`texture()`**: draws grid, grain, paper and dot textures.
 
