@@ -1076,28 +1076,40 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
 @media (max-width:520px){body[data-tab="editor"] .brand-name,body[data-tab="thumbs"] .brand-name{display:none}.nav-btn{padding:0 7px;font-size:14px}.top-actions .export-wrap>.btn{padding:0 13px;font-size:14px}}
 @media (max-width:760px){.topbar{height:auto}.tabs.steps{grid-column:1/-1;grid-row:2;justify-self:stretch}.tabs.steps button{flex:1}.brand-name{font-size:14px}}
 
-/* font size: a number beside each text box */
-.stepper{display:inline-flex;align-items:center;height:32px;flex:none;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);box-shadow:var(--raise)}
-.stepper button{width:30px;height:30px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--forest);font-size:18px;line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.stepper button:hover{background:#ECE6DA}
-.stepper input,.field .stepper input[type=text],.ink-pop .stepper input{width:44px;height:30px;padding:0;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;text-align:center;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-.stepper input:focus,.field .stepper input[type=text]:focus{outline:2px solid var(--forest);outline-offset:-1px;background:#FFFDF8}
-.field-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;margin-bottom:6px}
-.field-top label{margin:0;min-width:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.field-top label span{margin-left:6px}
-.size-box{display:inline-flex;align-items:center;gap:8px;flex:none}
-.size-box .link-btn.off{visibility:hidden}
-.field-foot{display:flex;justify-content:space-between;gap:12px;margin-top:4px}.field-foot .hint{margin:0!important}
-.field-foot .wc{margin-left:auto;flex:none;font-size:12.5px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}.field-foot .wc.over{color:#A8452E}
-.field .size-cap{display:block;color:#A8452E;font-weight:500}
-.style-row{display:none;flex-wrap:wrap;gap:8px 12px;margin-top:8px}
-.styling .style-row{display:flex}.styling .style-row.hidden{display:none}
-.style-cell{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--forest-80)}
-.style-row .stepper button{width:26px}.field .style-row .stepper input[type=text]{width:40px}
-.style-all{flex:1 1 100%}
-.ink-pop .stepper{height:28px;box-shadow:none}.ink-pop .stepper button{height:26px;width:26px}.ink-pop .stepper input[type=text]{height:26px;width:40px;font-size:13px}
-@media (pointer:coarse){.stepper{height:40px}.stepper button{width:38px;height:38px}.stepper input,.field .stepper input[type=text]{height:38px;font-size:16px}}
+/* numbers with − and + */
+.stepper{display:inline-flex;align-items:center;height:30px;flex:none;border-radius:7px}
+.stepper button{width:24px;height:28px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:17px;line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.stepper button:hover{background:rgba(70,54,32,.10);color:var(--forest)}
+.stepper input,.field .stepper input[type=text],.ink-pop .stepper input{width:36px;height:28px;padding:0;border:0;border-radius:6px;background:transparent;box-shadow:none;text-align:center;font-family:var(--sans);font-size:14px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.stepper input:hover{background:rgba(70,54,32,.07)!important}
+.stepper input:focus,.field .stepper input[type=text]:focus{outline:2px solid var(--forest);outline-offset:-1px;background:#FFFDF8!important;box-shadow:none}
+/* the words lead; everything about them stays quiet until you work on that text */
+.panel .psec-b .field:has(.style-bar){margin-bottom:20px}
+.field:has(.style-bar)>label{display:block;font-size:13.5px;font-weight:400;color:var(--muted);margin-bottom:6px}
+.field.styling:has(.style-bar)>label{font-weight:600;color:var(--forest)}
+.field:has(.style-bar)>textarea{field-sizing:content;min-height:44px;max-height:320px;resize:none;border-color:var(--line-strong);background:transparent;box-shadow:none}
+.field:has(.style-bar)>textarea:hover{border-color:var(--edge)}
+.field.styling:has(.style-bar)>textarea{border-color:var(--edge);background:var(--field)}
+.field:has(.style-bar)>textarea:focus{border-color:var(--forest);background:var(--field)}
+.field-foot,.field:has(.style-bar)>.hint{display:none}
+.styling .field-foot{display:flex;justify-content:space-between;gap:16px;margin-top:6px}.field.styling>.hint{display:block;margin-top:6px}
+.field-foot .hint{margin:0!important}
+.field-foot .wc{margin-left:auto;flex:none;font-size:13px;line-height:1.45;color:var(--muted);font-variant-numeric:tabular-nums}.field-foot .wc.over{color:#A8452E}
+.panel .brand-field>label{font-size:13.5px;color:var(--muted)}.panel .brand-field>#brandName{border-color:var(--line-strong);background:transparent;box-shadow:none}.panel .brand-field>#brandName:focus{border-color:var(--forest);background:var(--field)}
+.style-bar{display:none}
+.styling .style-bar{display:block;margin-top:12px}.styling .style-bar.hidden{display:none}
+.style-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 0 9px;border-radius:10px;background:#ECE6DA}
+.style-cell{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.style-cell+.style-cell{border-left:1px solid #DCD3C3}
+.style-cell>span:last-child{font-size:12px;line-height:1.3;color:var(--muted);white-space:nowrap}
+.style-acts{display:flex;justify-content:space-between;gap:12px;margin-top:6px;padding:0 2px}
+.style-acts .link-btn{font-size:13px;font-weight:400;color:var(--forest-80);text-decoration-color:var(--line-strong)}
+.style-acts .link-btn:hover,.style-acts .link-btn:focus-visible{color:var(--forest);text-decoration-color:currentColor}
+.style-acts .off{visibility:hidden}.style-reset{margin-left:auto}
+.field .size-cap,.field.styling>.size-cap{display:block;margin-top:8px;color:#A8452E;font-weight:500}
+.ink-pop .stepper{height:28px}.ink-pop .stepper button{height:26px;width:24px}.ink-pop .stepper input[type=text]{height:26px;width:38px;font-size:13px}
+@media (pointer:coarse){.stepper{height:42px}.stepper button{width:32px;height:42px}.stepper input,.field .stepper input[type=text]{height:40px;font-size:16px}.style-acts .link-btn{min-height:40px}}
 .hist .icon-btn:disabled{opacity:.35}
-@media (min-width:761px) and (max-width:1160px){.style-row{gap:8px;justify-content:space-between}.style-cell{gap:4px;font-size:12.5px}.style-row .stepper button{width:22px}.field .style-row .stepper input[type=text]{width:33px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -1210,7 +1222,7 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
 </div></details>
 <details class="psec" data-sec="v3-text" open><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
-<div><p class="ink-help">Drag text on the slide to move it. It snaps into line, or hold Option/Alt to move it freely. Arrow keys nudge it. <button id="posReset" class="link-btn hidden">Reset text positions</button></p>
+<div><p class="ink-help"><span title="It snaps into line. Hold Option/Alt to move it freely, or use the arrow keys to nudge it.">Drag text on the slide to move it.</span> <button id="posReset" class="link-btn hidden">Reset positions</button></p>
       <div id="textFields"></div>
 </div>
 <div class="field brand-field"><label for="brandName">Your name on slides</label><input id="brandName" type="text" maxlength="40" placeholder="Leave empty to hide it"></div>
@@ -1301,7 +1313,7 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
 </div></details>
 <details class="psec" data-sec="v3-th-text" open><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
-<div><p class="ink-help">Drag text on the cover to move it. It snaps into line, or hold Option/Alt to move it freely. Arrow keys nudge it. <button id="thPosReset" class="link-btn hidden">Reset text positions</button></p>
+<div><p class="ink-help"><span title="It snaps into line. Hold Option/Alt to move it freely, or use the arrow keys to nudge it.">Drag text on the cover to move it.</span> <button id="thPosReset" class="link-btn hidden">Reset positions</button></p>
       <div class="field"><label for="thTitle">Headline</label><textarea id="thTitle" rows="2"></textarea><span id="thTitleHint" class="hint"></span></div>
       <div id="thBottomField" class="field hidden"><label for="thBottom">Bottom line</label><textarea id="thBottom" rows="2"></textarea></div>
 <div class="field"><label for="thLabel">Small label (optional)</label><textarea id="thLabel" rows="1" maxlength="40" placeholder="Series or episode"></textarea></div>
@@ -1485,11 +1497,11 @@ const roleOrder = ['cover','explanation','progression','transition','detail','cl
 
 /* ---------- Slide roles (unchanged content model) ---------- */
 const roles = {
-  cover:{name:'Cover',purpose:'Topic + payoff. Headline up to ~12 words, supporting line up to ~12.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word, then click Highlight to make it stand out.'],sub:['Supporting line','Optional smaller text beneath the headline.']},sample:{eyebrow:'NOTION / SYSTEMS',title:'WHY YOUR\nNOTION GETS\nMESSY AGAIN',sub:'Even after a complete rebuild.'}},
-  explanation:{name:'Point',purpose:'One idea, explained. The headline is the point (~10 words). Body: 2–3 sentences, about 30–45 words.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word, then click Highlight to make it stand out.'],body:['Body text','A short paragraph beneath the headline.']},sample:{eyebrow:'THE PATTERN',title:'The workspace grows faster than the decisions behind it.',body:'A new database feels useful in the moment. A few months later, the team has two places for the same work and no clear reason to use either one.'}},
-  progression:{name:'Idea + in practice',purpose:'The idea, what it means, and what it looks like in real life. Headline ~10 words. Each section 1–3 sentences, about 20–35 words.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word, then click Highlight to make it stand out.'],firstLabel:['Section 1 label','Usually “What it means”.'],first:['Section 1 text','Text for the first section.'],secondLabel:['Section 2 label','Usually “In practice”.'],second:['Section 2 text','Text for the second section.']},sample:{eyebrow:'WHAT USUALLY HAPPENS',title:'It starts small.',firstLabel:'WEEK 1',first:'The new template looks clean. Everyone knows where things go.',secondLabel:'MONTH 3',second:'Tasks appear in two places. A page called “Misc” quietly becomes the default.'}},
+  cover:{name:'Cover',purpose:'Topic + payoff. Headline up to ~12 words, supporting line up to ~12.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word to highlight it.'],sub:['Supporting line','Optional smaller text beneath the headline.']},sample:{eyebrow:'NOTION / SYSTEMS',title:'WHY YOUR\nNOTION GETS\nMESSY AGAIN',sub:'Even after a complete rebuild.'}},
+  explanation:{name:'Point',purpose:'One idea, explained. The headline is the point (~10 words). Body: 2–3 sentences, about 30–45 words.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word to highlight it.'],body:['Body text','A short paragraph beneath the headline.']},sample:{eyebrow:'THE PATTERN',title:'The workspace grows faster than the decisions behind it.',body:'A new database feels useful in the moment. A few months later, the team has two places for the same work and no clear reason to use either one.'}},
+  progression:{name:'Idea + in practice',purpose:'The idea, what it means, and what it looks like in real life. Headline ~10 words. Each section 1–3 sentences, about 20–35 words.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word to highlight it.'],firstLabel:['Section 1 label','Usually “What it means”.'],first:['Section 1 text','Text for the first section.'],secondLabel:['Section 2 label','Usually “In practice”.'],second:['Section 2 text','Text for the second section.']},sample:{eyebrow:'WHAT USUALLY HAPPENS',title:'It starts small.',firstLabel:'WEEK 1',first:'The new template looks clean. Everyone knows where things go.',secondLabel:'MONTH 3',second:'Tasks appear in two places. A page called “Misc” quietly becomes the default.'}},
   transition:{name:'Big statement',purpose:'One line people remember. Headline up to ~8 words, optional line up to ~20.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Keep it short enough to read at a glance.'],body:['Supporting line','Optional smaller text beneath the headline.']},sample:{eyebrow:'BEFORE YOU REBUILD',title:'MAKE THE\nDECISIONS\nFIRST.',body:'The design gets easier once the job of the workspace is clear.'}},
-  detail:{name:'Point + image',purpose:'A point with a picture or screenshot as proof. Headline ~10 words, caption 1–2 sentences, up to ~30 words.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word, then click Highlight to make it stand out.'],body:['Body text','A short paragraph beneath the headline.']},sample:{eyebrow:'01 / THE PURPOSE',title:'What does your Notion need to do?',body:'Be specific. “Organize our business” is too broad. “Track client projects from proposal to delivery” tells you what information to keep and what to leave out.'}},
+  detail:{name:'Point + image',purpose:'A point with a picture or screenshot as proof. Headline ~10 words, caption 1–2 sentences, up to ~30 words.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word to highlight it.'],body:['Body text','A short paragraph beneath the headline.']},sample:{eyebrow:'01 / THE PURPOSE',title:'What does your Notion need to do?',body:'Be specific. “Organize our business” is too broad. “Track client projects from proposal to delivery” tells you what information to keep and what to leave out.'}},
   closing:{name:'Where I’d start',purpose:'The next step. Headline ~10 words, up to 3 short list items, one closing line.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','The next step, in one line.'],items:['List items','One item per line. Up to six.'],body:['Body text','A few sentences: where to start and why.'],sub:['Supporting line','Optional smaller line at the bottom, like a save prompt.']},sample:{eyebrow:'BEFORE YOU BUILD',title:'Three decisions\nto make first',items:'What the workspace is for\nHow work actually moves\nWho will keep it current',sub:'Save this before your next rebuild.'}}
 };
 const shortRole = {cover:'Cover',explanation:'Point',progression:'Idea + in practice',transition:'Big statement',detail:'Point + image',closing:'Where I’d start'};
@@ -1716,30 +1728,39 @@ function bumps(ctx,key){
   const B=ctx.boxes(),a=B[key],T=10;if(!(ctx.post().styles||{})[key]||!a)return '';
   return Object.keys(B).find(k=>k!==key&&ctx.name(k)&&Math.min(a.x1,B[k].x1)-Math.max(a.x0,B[k].x0)>T&&Math.min(a.y1,B[k].y1)-Math.max(a.y0,B[k].y0)>T)||'';
 }
-function sizeBox(ctx,key,label){
-  const w=el('span','size-box'),auto=el('button','link-btn','Reset');auto.type='button';auto.title='Go back to the layout\u2019s own size and spacing';auto.setAttribute('aria-label','Reset '+label.toLowerCase()+' size and spacing');
-  auto.onclick=()=>resetStyle(ctx,key);
-  const s=stepper(label+' size',{get:()=>sizeOf(ctx,key),set:v=>setStyle(ctx,key,{size:v}),step:sizeStep,min:SIZE_MIN,max:SIZE_MAX});
-  s.input.title='Font size';w.append(auto,s);
-  w.sync=()=>{const p=ctx.post(),i=ctx.info()[key];w.classList.toggle('hidden',!i);if(!i)return;s.sync();
-    auto.classList.toggle('off',!isStyled(p,key));
+/* the quiet strip under the text you're working on: size, line and letter spacing, then two small links */
+function styleBar(ctx,key,label,all){
+  const w=el('div','size-box style-bar'),grid=el('div','style-grid'),acts=el('div','style-acts'),cell=(name,s)=>{const c=el('div','style-cell');c.append(s,el('span',null,name));c.title=s.getAttribute('aria-label');grid.append(c);return s};
+  const size=cell('Size',stepper(label+' size',{get:()=>sizeOf(ctx,key),set:v=>setStyle(ctx,key,{size:v}),step:sizeStep,min:SIZE_MIN,max:SIZE_MAX}));size.classList.add('is-size');
+  const line=cell('Lines',stepper(label+' line spacing',{get:()=>(ctx.info()[key]||{}).lead||1,set:v=>setStyle(ctx,key,{lead:v}),step:.05,min:.5,max:2.4,dec:2}));
+  const lets=cell('Letters',stepper(label+' letter spacing',{get:()=>trackOf(ctx,key)*100,set:v=>setStyle(ctx,key,{track:v/100}),step:1,min:-10,max:20}));
+  if(all){const b=el('button','link-btn style-all','Apply to all slides');b.type='button';b.title='Give this text the same size and spacing on every slide';b.onclick=()=>applyStyleAll(key,label);acts.append(b)}
+  const reset=el('button','link-btn style-reset','Reset');reset.type='button';reset.title='Go back to the layout’s own size and spacing';reset.setAttribute('aria-label','Reset '+label.toLowerCase()+' size and spacing');reset.onclick=()=>resetStyle(ctx,key);acts.append(reset);
+  w.append(grid,acts);
+  w.sync=()=>{const p=ctx.post(),i=ctx.info()[key];w.classList.toggle('hidden',!i);if(!i)return;[size,line,lets].forEach(x=>x.sync());
+    reset.classList.toggle('off',!isStyled(p,key));acts.classList.toggle('hidden',!all&&!isStyled(p,key));
     const f=w.closest('.field');if(!f)return;let n=f.querySelector('.size-cap');
     const hit=bumps(ctx,key),msg=hit?'This runs into the '+ctx.name(hit).replace(/ \(.*/,'').toLowerCase()+'. Make one smaller, or drag it out of the way.':i.capped?'That’s the biggest it goes here. Use fewer words to go bigger.':'';
     if(msg){if(!n){n=el('span','hint size-cap');f.append(n)}if(n.textContent!==msg)n.textContent=msg}else if(n)n.remove()};
   return w;
 }
 function syncSizes(scope){document.querySelectorAll(scope+' .size-box').forEach(b=>b.sync&&b.sync())}
-/* line and letter spacing for the same field, and one button to match every other slide. Opens when you work on that text. */
-function styleRow(ctx,key,label,all){
-  const w=el('div','size-box style-row'),cell=(name,s)=>{const c=el('span','style-cell');c.append(el('span',null,name),s);return c};
-  const line=stepper(label+' line spacing',{get:()=>(ctx.info()[key]||{}).lead||1,set:v=>setStyle(ctx,key,{lead:v}),step:.05,min:.5,max:2.4,dec:2});
-  const lets=stepper(label+' letter spacing',{get:()=>trackOf(ctx,key)*100,set:v=>setStyle(ctx,key,{track:v/100}),step:1,min:-10,max:20});
-  w.append(cell('Lines',line),cell('Letters',lets));
-  if(all){const b=el('button','btn sm style-all','Apply to all slides');b.type='button';b.title='Give this text the same size and spacing on every slide';b.onclick=()=>applyStyleAll(key,label);w.append(b)}
-  w.sync=()=>{w.classList.toggle('hidden',!ctx.info()[key]);line.sync();lets.sync()};
-  return w;
+/* One text is active at a time, and only that one shows its controls. While a click is under way the panel holds still,
+   so the text box never moves from under the pointer. */
+let pressing=false;addEventListener('pointerdown',()=>{pressing=true},true);for(const ev of ['pointerup','pointercancel'])addEventListener(ev,()=>{setTimeout(()=>{pressing=false})},true);
+function activate(field){
+  const go=()=>{if(!field.isConnected||field.classList.contains('styling'))return;const panel=field.closest('.panel'),y=field.getBoundingClientRect().top,all=[...field.parentElement.children],was=all.map(f=>f.getBoundingClientRect().top);
+    field.parentElement.querySelectorAll('.field.styling').forEach(f=>f.classList.remove('styling'));field.classList.add('styling');
+    if(panel)panel.scrollTop+=field.getBoundingClientRect().top-y;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)all.forEach((f,i)=>{const d=was[i]-f.getBoundingClientRect().top;if(Math.abs(d)>1)f.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:180,easing:'ease-out'})});
+    placeInkPop();setTimeout(placeInkPop,200)};
+  if(pressing)addEventListener('pointerup',()=>setTimeout(go),{once:true});else go();
 }
-function openOnUse(field){const open=()=>field.classList.add('styling');field.addEventListener('focusin',open);field.querySelector('.size-box').addEventListener('pointerdown',open)}
+/* text boxes grow with their words (newer browsers do this in CSS) */
+const GROWS=CSS.supports('field-sizing','content');
+function grow(ta){if(GROWS||!ta.offsetParent)return;ta.style.height='auto';ta.style.height=ta.scrollHeight+2+'px'}
+const growAll=()=>document.querySelectorAll('#textFields textarea,#thumbs .panel textarea').forEach(grow);
+document.addEventListener('input',e=>{if(e.target.matches('textarea'))grow(e.target)});addEventListener('resize',growAll);
 const scaleOf=s=>{s=s||{};const n=(v,d)=>(v===undefined||v===null||isNaN(+v))?d:+v;
   return {head:n(s.head,1),text:n(s.text,1),headLead:n(s.headLead,1),textLead:n(s.textLead,1),headTrack:n(s.headTrack,0),textTrack:n(s.textTrack,0)}};
 const isDefaultScale=v=>v.head===1&&v.text===1&&v.headLead===1&&v.textLead===1&&v.headTrack===0&&v.textTrack===0;
@@ -2104,7 +2125,7 @@ const snippet=s=>(s.content.title||s.content.eyebrow||'').replace(/\*/g,'').repl
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function renderCanvas(){
   const r=measureFit(()=>paint($('#canvas'),current(),state.active+1,state.slides.length));
-  CANVAS_BOXES={...RICH_BOXES};CANVAS_INFO={...RICH_INFO};syncSizes('#editor');
+  CANVAS_BOXES={...RICH_BOXES};CANVAS_INFO={...RICH_INFO};syncSizes('#editor');growAll();
   drawPick($('#canvas'),pickBox());
   if(GUIDES.length){const c=$('#canvas').getContext('2d');c.save();c.strokeStyle='#E0604A';c.lineWidth=4;c.setLineDash([10,7]);
     GUIDES.forEach(g=>{c.beginPath();if(g.v!=null){c.moveTo(g.v,0);c.lineTo(g.v,1350)}else{c.moveTo(0,g.h);c.lineTo(1080,g.h)}c.stroke()});c.restore()}
@@ -2178,7 +2199,7 @@ function renderPanel(){
     fmtKeys(ta,FMT_EDITOR);
     ta.oninput=()=>{adjustMarks(s,key,s.content[key]||'',ta.value);s.content[key]=ta.value;updWc();captureSelection(key,ta);save();renderCanvas();refreshActiveThumb()};
     if(unusedFields.has(key)){box.classList.add('unused');em.textContent='Your template’s design for this slide doesn’t show this field.'}
-    const top=el('div','field-top'),foot=el('div','field-foot');top.append(l,sizeBox(CTX_SLIDE,key,label));if(em.textContent)foot.append(em);if(wc)foot.append(wc);box.append(top,ta);if(foot.childNodes.length)box.append(foot);box.append(styleRow(CTX_SLIDE,key,label,true));openOnUse(box);if(key===styling||key==='title')box.classList.add('styling');box.addEventListener('focusin',()=>{styling=key});updWc();return box;
+    const foot=el('div','field-foot');if(em.textContent)foot.append(em);if(wc)foot.append(wc);box.append(l,ta);if(foot.childNodes.length)box.append(foot);box.append(styleBar(CTX_SLIDE,key,label,true));if(key===(styling in roles[s.role].fields?styling:'title'))box.classList.add('styling');box.addEventListener('focusin',()=>{styling=key;activate(box)});updWc();return box;
   }));
   renderPalette();renderPosReset();
   const fontList=[...baseFonts,...state.customFonts];
@@ -3937,7 +3958,7 @@ async function thPreload(){const ids=thumbs.list.flatMap(t=>(t.slots||[]).map(s=
 
 /* ---------- UI ---------- */
 function thDraw(){
-  const t=thCur(),reel=t.format==='reel',D=thDims(t);paintThumb($('#thCanvas'),t,1,true);TH_BOXES={...RICH_BOXES};TH_INFO={...RICH_INFO};syncSizes('#thumbs');
+  const t=thCur(),reel=t.format==='reel',D=thDims(t);paintThumb($('#thCanvas'),t,1,true);TH_BOXES={...RICH_BOXES};TH_INFO={...RICH_INFO};syncSizes('#thumbs');growAll();
   drawPick($('#thCanvas'),picked&&picked.on===t.id?TH_BOXES[picked.key]:null);
   if(TH_GUIDES.length){const c=$('#thCanvas').getContext('2d');c.save();c.strokeStyle='#E0604A';c.lineWidth=4;c.setLineDash([10,7]);TH_GUIDES.forEach(g=>{c.beginPath();if(g.v!=null){c.moveTo(g.v,0);c.lineTo(g.v,D.h)}else{c.moveTo(0,g.h);c.lineTo(D.w,g.h)}c.stroke()});c.restore()}
   $('#thPosReset').classList.toggle('hidden',!(t.pos&&Object.keys(t.pos).length));
@@ -3968,7 +3989,7 @@ function thSegs(){
   $('#thGridToggle').checked=thShowGrid;
   $('#thHint').textContent=t.format==='reel'?'Click the frame to add your photo. Keep text and faces out of the shaded bands.':'Click the frame to add your photo.';
   $('#thBottomField').classList.toggle('hidden',t.layout!=='stack');
-  $('#thTitleHint').textContent=t.set==='cutout'?'Press Enter before the words you want in the second tone. Select a word and click Highlight for italics.':'Select a word, then click Highlight to make it stand out.';
+  $('#thTitleHint').textContent=t.set==='cutout'?'Press Enter before the words you want in the second tone. Select a word and click Highlight for italics.':'Select a word to highlight it.';
 }
 function thImages(){
   const t=thCur(),box=$('#thImgs');box.innerHTML='';
@@ -4043,7 +4064,7 @@ $('#thFontUpload').onchange=async e=>{for(const file of e.target.files){if(!/\.(
   e.target.value='';thRender()};
 /* selected text colour — highlight words in a text field, then pick a colour */
 let thPick=null;
-Object.entries({thTitle:['title','Headline'],thBottom:['bottom','Bottom line'],thLabel:['label','Small label']}).forEach(([id,[key,name]])=>{const l=document.querySelector(`label[for="${id}"]`),top=el('div','field-top');l.replaceWith(top);top.append(l,sizeBox(CTX_COVER,key,name));const f=top.closest('.field');f.append(styleRow(CTX_COVER,key,name));openOnUse(f);if(key==='title')f.classList.add('styling')});
+Object.entries({thTitle:['title','Headline'],thBottom:['bottom','Bottom line'],thLabel:['label','Small label']}).forEach(([id,[key,name]])=>{const f=document.getElementById(id).closest('.field');f.append(styleBar(CTX_COVER,key,name));f.addEventListener('focusin',()=>activate(f));if(key==='title')f.classList.add('styling')});
 const FMT_THUMB={ctx:CTX_COVER,text:k=>String(thCur()[k]||''),range:()=>thPick,get:k=>(thCur().marks||{})[k]||[],set:(k,l)=>{const t=thCur();t.marks=t.marks||{};t.marks[k]=l;thSave();thDraw();thInk();refreshInkPop()}};
 const TH_FIELDS={thLabel:'label',thTitle:'title',thBottom:'bottom'};
 Object.entries(TH_FIELDS).forEach(([id,key])=>{const ta=$('#'+id);const cap=()=>{thPick=ta.selectionStart<ta.selectionEnd?{key,start:ta.selectionStart,end:ta.selectionEnd}:null;if(thPick)showInkPop(ta,thApplyColor,FMT_THUMB);else if(inkPopFor&&inkPopFor.ta===ta)hideInkPop();thInk()};['select','keyup','mouseup'].forEach(ev=>ta.addEventListener(ev,cap));fmtKeys(ta,FMT_THUMB)});

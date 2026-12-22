@@ -13,7 +13,7 @@ The whole studio is one file: HTML, CSS and JavaScript together. Slides are draw
 - **Layout tiles** are small drawings: `roleWire` for slides and `coverTiles` for covers. Add one when you add a layout.
 
 ### Editing tools
-- **`stepper()`**: the − number + control. **`sizeBox()`** and **`styleRow()`** put it beside each text field, and **`applyStyleAll()`** is the Apply to all slides button.
+- **`stepper()`**: the − number + control. **`styleBar()`** is the strip of three under a text field; **`activate()`** makes sure only the text you're working on shows it, and **`applyStyleAll()`** is the Apply to all slides button.
 - **Undo:** `save()` and `thSave()` call `remember()`, which keeps the last 100 steps per post while the studio is open. Any change that ends in one of those two saves can be undone.
 - **`studioKeys()`** holds the keyboard shortcuts, and the `copy`, `cut` and `paste` listeners sit right after it.
 - **`snapBox()`** does the snapping. Its `reach` is how close a piece must be, in screen pixels.

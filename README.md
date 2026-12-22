@@ -125,7 +125,7 @@ Fonts and colors can be changed in both, so pick by what you're saying, not by t
 ### Style it your way
 - **Backgrounds:** the template's own, a brand color, or your own photo with a fade and light or dark text.
 - **Fonts:** choose from the built-in list or upload your own (TTF, OTF, WOFF). Uploaded fonts work everywhere in the studio.
-- **Size and spacing:** every piece of text has its own size, line spacing and letter spacing, right beside it. Type a number or use − and +. **Apply to all slides** gives that text the same style across the carousel (the cover keeps its own), and **Reset** goes back to the layout's own style.
+- **Size and spacing:** click any text to change its size, line spacing and letter spacing, right under it. Type a number or use − and +. **Apply to all slides** gives that text the same style across the carousel (the cover keeps its own), and **Reset** goes back to the layout's own style.
 - **Size a few words:** select them and change the number in the pop-up.
 - **Color individual words:** highlight words in any text field, then pick a color.
 - **Your name on slides:** add it at the bottom of the Text section to show it on every slide, or leave it empty to hide it.
