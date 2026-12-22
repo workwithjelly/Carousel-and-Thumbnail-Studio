@@ -1110,6 +1110,15 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
 .ink-pop .stepper{height:28px}.ink-pop .stepper button{height:26px;width:24px}.ink-pop .stepper input[type=text]{height:26px;width:38px;font-size:13px}
 @media (pointer:coarse){.stepper{height:42px}.stepper button{width:32px;height:42px}.stepper input,.field .stepper input[type=text]{height:40px;font-size:16px}.style-acts .link-btn{min-height:40px}}
 .hist .icon-btn:disabled{opacity:.35}
+/* four numbers, two by two */
+.style-grid{grid-template-columns:1fr 1fr;padding:4px 0}
+.style-cell{flex-direction:row-reverse;justify-content:space-between;gap:2px;padding:3px 5px 3px 12px}
+.style-cell+.style-cell{border-left:0}.style-cell:nth-child(even){border-left:1px solid #DCD3C3}
+.style-cell>span:last-child{font-size:13px}
+.step-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:14px;color:var(--forest-80)}
+.step-row .stepper{background:#ECE6DA}
+@media (pointer:coarse){.style-cell{padding:0 2px 0 10px}}
+@media (min-width:761px) and (max-width:1160px){.style-cell{padding:3px 3px 3px 9px}.style-grid .stepper button{width:21px}.style-grid .stepper input[type=text]{width:34px}}
 </style>
 </head>
 <body>
@@ -1222,7 +1231,7 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
 </div></details>
 <details class="psec" data-sec="v3-text" open><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
-<div><p class="ink-help"><span title="It snaps into line. Hold Option/Alt to move it freely, or use the arrow keys to nudge it.">Drag text on the slide to move it.</span> <button id="posReset" class="link-btn hidden">Reset positions</button></p>
+<div><p class="ink-help"><span title="It snaps into line. Hold Option/Alt to move it freely, or use the arrow keys to nudge it.">Drag text on the slide to move it. Click it to tilt it.</span> <button id="posReset" class="link-btn hidden">Reset positions</button></p>
       <div id="textFields"></div>
 </div>
 <div class="field brand-field"><label for="brandName">Your name on slides</label><input id="brandName" type="text" maxlength="40" placeholder="Leave empty to hide it"></div>
@@ -1254,7 +1263,8 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
       <div id="imgEmpty" class="img-empty"><button id="imgAdd" class="btn sm">Add image</button><span class="hint">A PNG with a transparent background works best for cut-outs.</span></div>
       <div id="imgControls" class="hidden">
         <div class="field"><label for="imgSize">Size <span id="imgSizeVal"></span></label><input id="imgSize" type="range" min="10" max="150" step="1"></div>
-        <div class="img-actions"><button id="imgCenter" class="link-btn">Center it</button><span class="hint">Drag the image on the slide to move it.</span></div>
+        <div id="imgTilt" class="step-row"><span>Tilt</span></div>
+        <div class="img-actions"><button id="imgCenter" class="link-btn">Center it</button><span class="hint">Drag it on the slide to move it. Click it for the tilt handle.</span></div>
       </div>
       <input id="imgFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
 </div>
@@ -1313,7 +1323,7 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
 </div></details>
 <details class="psec" data-sec="v3-th-text" open><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
-<div><p class="ink-help"><span title="It snaps into line. Hold Option/Alt to move it freely, or use the arrow keys to nudge it.">Drag text on the cover to move it.</span> <button id="thPosReset" class="link-btn hidden">Reset positions</button></p>
+<div><p class="ink-help"><span title="It snaps into line. Hold Option/Alt to move it freely, or use the arrow keys to nudge it.">Drag text on the cover to move it. Click it to tilt it.</span> <button id="thPosReset" class="link-btn hidden">Reset positions</button></p>
       <div class="field"><label for="thTitle">Headline</label><textarea id="thTitle" rows="2"></textarea><span id="thTitleHint" class="hint"></span></div>
       <div id="thBottomField" class="field hidden"><label for="thBottom">Bottom line</label><textarea id="thBottom" rows="2"></textarea></div>
 <div class="field"><label for="thLabel">Small label (optional)</label><textarea id="thLabel" rows="1" maxlength="40" placeholder="Series or episode"></textarea></div>
@@ -1583,19 +1593,69 @@ function richLayout(c,o,paras,size){
   return {lines:out,sp,widest:Math.max(0,...paras.flat().map(wd=>richWidth(c,o,wd,size)))};
 }
 /* o: {x,y,w,h,size,min,lead,font,weight,track,stretch,italicFont,italicWeight,italicTrack,color,align,anchor('top'|'bottom'),upper,hl:{fill,text},marks,key} */
+/* ---------- Tilt ---------- */
+/* degrees, clockwise. Text keeps it in styles[field].tilt, a slide image in img.rot, a cover photo in slots[i].rot */
+let RICH_GROUP=null;
+const rad=d=>d*Math.PI/180;
+function rotateAt(c,deg,x,y){if(!deg)return;c.translate(x,y);c.rotate(rad(deg));c.translate(-x,-y)}
+function turn(p,deg,x,y){if(!deg)return p;const a=rad(deg),dx=p.x-x,dy=p.y-y;return {x:x+dx*Math.cos(a)-dy*Math.sin(a),y:y+dx*Math.sin(a)+dy*Math.cos(a)}}
+/* a point on the canvas, seen from a tilted box */
+const toBox=(p,b)=>b&&b.tilt?turn(p,-b.tilt,b.px,b.py):p;
 /* ---------- Snapping ---------- */
 /* pull a moving box onto the nearest line; the pull is measured on screen, so it feels the same at any window size */
 function snapBox(box,vx,hy,cv,W){
   const reach=9*W/(cv.getBoundingClientRect().width||W),g=[];
   const near=(edges,lines)=>{let best=null;for(const v of edges)for(const l of lines){const d=l-v;if(Math.abs(d)<=reach&&(!best||Math.abs(d)<Math.abs(best.d)))best={d,l}}return best};
-  const x=near([box.x0,(box.x0+box.x1)/2,box.x1],vx),y=near([box.y0,(box.y0+box.y1)/2,box.y1],hy);
+  /* a tilted piece has no straight edges to line up, so only its middle snaps */
+  const mx=(box.x0+box.x1)/2,my=(box.y0+box.y1)/2,x=near(box.tilt?[mx]:[box.x0,mx,box.x1],vx),y=near(box.tilt?[my]:[box.y0,my,box.y1],hy);
   if(x)g.push({v:x.l});if(y)g.push({h:y.l});return {ax:x?x.d:0,ay:y?y.d:0,g};
 }
 /* ---------- The piece you clicked or dragged last ---------- */
 let picked=null;
 function pickBox(){const s=current();if(!picked||picked.on!==s.id)return null;if(picked.kind==='text')return CANVAS_BOXES[picked.key];
-  const im=s.img,bm=im&&photoFor(im.id);if(!im)return null;const h=bm?im.w*bm.height/bm.width:im.w;return {x0:im.cx-im.w/2,y0:im.cy-h/2,x1:im.cx+im.w/2,y1:im.cy+h/2}}
-function drawPick(cv,b){if(!b)return;const c=cv.getContext('2d'),p=10;c.save();c.strokeStyle='#FA9C84';c.lineWidth=4;c.strokeRect(b.x0-p,b.y0-p,b.x1-b.x0+2*p,b.y1-b.y0+2*p);c.restore()}
+  const im=s.img,bm=im&&photoFor(im.id);if(!im)return null;const h=bm?im.w*bm.height/bm.width:im.w;return {x0:im.cx-im.w/2,y0:im.cy-h/2,x1:im.cx+im.w/2,y1:im.cy+h/2,tilt:im.rot||0,px:im.cx,py:im.cy}}
+/* what the handle turns: its box, and how to read and set the angle */
+function tiltTarget(){
+  const cover=document.body.dataset.tab==='thumbs',p=cover?thCur():current();if(!picked||!p||picked.on!==p.id)return null;
+  if(picked.kind==='frame'){const f=thFramesOf(p)[picked.i],sl=f&&thSlot(p,picked.i);if(!sl||!sl.id)return null;
+    return {box:{x0:f.x,y0:f.y,x1:f.x+f.w,y1:f.y+f.h,tilt:sl.rot||0,px:f.x+f.w/2,py:f.y+f.h/2},bare:true,get:()=>sl.rot||0,set:v=>{sl.rot=v}}}
+  if(picked.kind==='img'){const box=pickBox();return box&&{box,get:()=>p.img.rot||0,set:v=>{p.img.rot=v}}}
+  const box=(cover?TH_BOXES:CANVAS_BOXES)[picked.key];return box&&{box,get:()=>tiltOf(p,picked.key),set:v=>putTilt(p,picked.key,v)};
+}
+const tiltOf=(p,key)=>styleOf(p,key).tilt||0;
+function putTilt(p,key,v){const n={...styleOf(p,key)};if(v)n.tilt=v;else delete n.tilt;p.styles={...p.styles};if(Object.keys(n).length)p.styles[key]=n;else delete p.styles[key];if(!Object.keys(p.styles).length)delete p.styles}
+const pxOf=cv=>cv.width/(cv.getBoundingClientRect().width||cv.width);
+/* under the piece, or above it, or inside it when there's no room */
+function handleAt(b,cv,side){
+  const s=pxOf(cv),x=(b.x0+b.x1)/2,at={below:b.y1+10+26*s,above:b.y0-10-26*s,inside:b.y1-26*s},spot=k=>({...turn({x,y:at[k]},b.tilt,b.px,b.py),side:k});
+  if(side)return spot(side);const fits=q=>q.x>14*s&&q.x<cv.width-14*s&&q.y>14*s&&q.y<cv.height-14*s;
+  return ['below','above','inside'].map(spot).find(fits)||spot('inside');
+}
+let turning=null,imgTilt=null;
+function drawPick(cv){
+  const T=tiltTarget();if(!T)return;const b=T.box,c=cv.getContext('2d'),s=pxOf(cv),p=10,h=handleAt(b,cv,turning&&turning.side),clay='#FA9C84';
+  c.save();c.strokeStyle=clay;c.lineWidth=4;
+  c.save();rotateAt(c,b.tilt,b.px,b.py);if(!T.bare)c.strokeRect(b.x0-p,b.y0-p,b.x1-b.x0+2*p,b.y1-b.y0+2*p);c.restore();
+  c.beginPath();c.arc(h.x,h.y,11*s,0,7);c.fillStyle='#FFFDF8';c.shadowColor='rgba(70,54,32,.35)';c.shadowBlur=5*s;c.fill();c.shadowColor='transparent';c.lineWidth=1.5*s;c.stroke();
+  c.strokeStyle=c.fillStyle='#003937';c.lineWidth=1.6*s;c.lineCap='round';c.beginPath();c.arc(h.x,h.y,5*s,rad(-50),rad(220));c.stroke();
+  const a=rad(-50),ax=h.x+5*s*Math.cos(a),ay=h.y+5*s*Math.sin(a);c.beginPath();c.moveTo(ax-3.6*s,ay-.6*s);c.lineTo(ax+1.4*s,ay-2.6*s);c.lineTo(ax+1*s,ay+2.6*s);c.closePath();c.fill();
+  if(turning){const txt=T.get()+'\u00b0';c.font=`600 ${13*s}px "Bricolage Grotesque", sans-serif`;c.textBaseline='middle';c.textAlign='center';const w=c.measureText(txt).width+14*s,x=h.x+w/2+16*s>cv.width?h.x-w/2-16*s:h.x+w/2+16*s;
+    c.fillStyle='#003937';c.fillRect(x-w/2,h.y-11*s,w,22*s);c.fillStyle='#FBFAF6';c.fillText(txt,x,h.y+s*.5)}
+  c.restore();
+}
+/* runs ahead of the canvas's own drag listeners */
+function tiltHandle(cv,redraw,commit){
+  const pt=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}};
+  const grab=p=>{const T=tiltTarget();if(!T)return null;const h=handleAt(T.box,cv);return Math.hypot(p.x-h.x,p.y-h.y)<=17*pxOf(cv)?{T,h}:null};
+  cv.addEventListener('pointerdown',e=>{const p=pt(e),g=grab(p);if(!g)return;const b=g.T.box;turning={side:g.h.side,x:b.px,y:b.py,from:Math.atan2(p.y-b.py,p.x-b.px),base:g.T.get()};
+    cv.setPointerCapture(e.pointerId);e.preventDefault();e.stopImmediatePropagation();redraw()},true);
+  cv.addEventListener('pointermove',e=>{const p=pt(e);if(!turning){if(grab(p)){cv.style.cursor='grab';e.stopImmediatePropagation()}return}
+    e.stopImmediatePropagation();cv.style.cursor='grabbing';const T=tiltTarget();if(!T)return;
+    let v=turning.base+(Math.atan2(p.y-turning.y,p.x-turning.x)-turning.from)*180/Math.PI;v=((v+180)%360+360)%360-180;
+    const near=Math.round(v/45)*45;v=e.shiftKey?Math.round(v/15)*15:!e.altKey&&Math.abs(v-near)<=2.5?near:Math.round(v);if(v===-180)v=180;T.set(v||0);redraw()},true);
+  const end=e=>{if(!turning)return;turning=null;e.stopImmediatePropagation();cv.style.cursor='';leaveField();commit()};
+  cv.addEventListener('pointerup',end,true);cv.addEventListener('pointercancel',end,true);
+}
 function unpick(){if(!picked)return;picked=null;document.body.dataset.tab==='thumbs'?thDraw():renderCanvas()}
 function leaveField(){const a=document.activeElement;if(a&&a.matches('textarea,input'))a.blur();hideInkPop()}
 /* ---------- Undo and redo ---------- */
@@ -1627,6 +1687,7 @@ const undo=()=>travel('back','fwd'),redo=()=>travel('fwd','back');
 /* ---------- Keyboard: undo, duplicate, nudge, delete ---------- */
 function nudge(dx,dy){
   const cover=openKind()==='cover',p=cover?thCur():current();if(!picked||picked.on!==p.id)return false;
+  if(picked.kind==='frame')return false;
   if(picked.kind==='img'){if(!p.img)return false;p.img.cx=Math.max(0,Math.min(1080,p.img.cx+dx));p.img.cy=Math.max(0,Math.min(1350,p.img.cy+dy))}
   else{const q=(p.pos||{})[picked.key]||{dx:0,dy:0};p.pos={...p.pos,[picked.key]:{dx:q.dx+dx,dy:q.dy+dy}}}
   if(cover){thSave();thDraw()}else{save();renderCanvas();refreshActiveThumb();renderPosReset()}return true;
@@ -1711,7 +1772,7 @@ const CTX_SLIDE={post:()=>current(),info:()=>CANVAS_INFO,boxes:()=>CANVAS_BOXES,
 const CTX_COVER={post:()=>thCur(),info:()=>TH_INFO,boxes:()=>TH_BOXES,name:k=>({title:'Headline',bottom:'Bottom line',label:'Small label'})[k],redraw:()=>{thSave();thDraw()}};
 const sizeOf=(ctx,key)=>(ctx.info()[key]||{}).sz||0;
 const styleOf=(p,key)=>(p.styles||{})[key]||{};
-function setStyle(ctx,key,v){const p=ctx.post(),n={...styleOf(p,key),...v};p.styles={...p.styles,[key]:n};if(SIZE_PAIR[key])p.styles[SIZE_PAIR[key]]={...n};ctx.redraw()}
+function setStyle(ctx,key,v){const p=ctx.post(),n={...styleOf(p,key),...v};p.styles={...p.styles,[key]:n};const twin=SIZE_PAIR[key];if(twin){const k=tiltOf(p,twin),m={...n};delete m.tilt;p.styles[twin]=k?{...m,tilt:k}:m}ctx.redraw()}
 const trackOf=(ctx,key)=>{const p=ctx.post(),t=styleOf(p,key).track;return t!==undefined?t:scaleOf(p.scale)[kindOf(p,key)+'Track']};
 const isStyled=(p,key)=>{const f=scaleOf(p.scale),k=kindOf(p,key);return !!(p.styles||{})[key]||f[k]!==1||f[k+'Lead']!==1||f[k+'Track']!==0};
 function resetStyle(ctx,key){
@@ -1720,13 +1781,13 @@ function resetStyle(ctx,key){
   if(f[kind]!==1||f[kind+'Lead']!==1||f[kind+'Track']!==0){
     for(const [k,v] of Object.entries(ctx.info()))if(kindOf(p,k)===kind)st[k]={size:v.sz,lead:v.lead,track:f[kind+'Track'],...st[k]};
     f[kind]=f[kind+'Lead']=1;f[kind+'Track']=0;if(isDefaultScale(f))delete p.scale;else p.scale=f}
-  delete st[key];if(SIZE_PAIR[key])delete st[SIZE_PAIR[key]];
+  const twin=SIZE_PAIR[key],keep=twin&&tiltOf(p,twin);delete st[key];if(twin){delete st[twin];if(keep)st[twin]={tilt:keep}}
   if(Object.keys(st).length)p.styles=st;else delete p.styles;ctx.redraw();
 }
 /* a picked size can push text into its neighbour: say which one */
 function bumps(ctx,key){
-  const B=ctx.boxes(),a=B[key],T=10;if(!(ctx.post().styles||{})[key]||!a)return '';
-  return Object.keys(B).find(k=>k!==key&&ctx.name(k)&&Math.min(a.x1,B[k].x1)-Math.max(a.x0,B[k].x0)>T&&Math.min(a.y1,B[k].y1)-Math.max(a.y0,B[k].y0)>T)||'';
+  const B=ctx.boxes(),a=B[key],T=10;if(!(ctx.post().styles||{})[key]||!a||a.tilt)return '';
+  return Object.keys(B).find(k=>k!==key&&ctx.name(k)&&!B[k].tilt&&Math.min(a.x1,B[k].x1)-Math.max(a.x0,B[k].x0)>T&&Math.min(a.y1,B[k].y1)-Math.max(a.y0,B[k].y0)>T)||'';
 }
 /* the quiet strip under the text you're working on: size, line and letter spacing, then two small links */
 function styleBar(ctx,key,label,all){
@@ -1734,10 +1795,11 @@ function styleBar(ctx,key,label,all){
   const size=cell('Size',stepper(label+' size',{get:()=>sizeOf(ctx,key),set:v=>setStyle(ctx,key,{size:v}),step:sizeStep,min:SIZE_MIN,max:SIZE_MAX}));size.classList.add('is-size');
   const line=cell('Lines',stepper(label+' line spacing',{get:()=>(ctx.info()[key]||{}).lead||1,set:v=>setStyle(ctx,key,{lead:v}),step:.05,min:.5,max:2.4,dec:2}));
   const lets=cell('Letters',stepper(label+' letter spacing',{get:()=>trackOf(ctx,key)*100,set:v=>setStyle(ctx,key,{track:v/100}),step:1,min:-10,max:20}));
+  const tl=cell('Tilt',stepper(label+' tilt in degrees',{get:()=>tiltOf(ctx.post(),key),set:v=>{putTilt(ctx.post(),key,v);ctx.redraw()},step:1,min:-180,max:180}));
   if(all){const b=el('button','link-btn style-all','Apply to all slides');b.type='button';b.title='Give this text the same size and spacing on every slide';b.onclick=()=>applyStyleAll(key,label);acts.append(b)}
-  const reset=el('button','link-btn style-reset','Reset');reset.type='button';reset.title='Go back to the layout’s own size and spacing';reset.setAttribute('aria-label','Reset '+label.toLowerCase()+' size and spacing');reset.onclick=()=>resetStyle(ctx,key);acts.append(reset);
+  const reset=el('button','link-btn style-reset','Reset');reset.type='button';reset.title='Go back to the layout’s own size, spacing and tilt';reset.setAttribute('aria-label','Reset '+label.toLowerCase()+' size and spacing');reset.onclick=()=>resetStyle(ctx,key);acts.append(reset);
   w.append(grid,acts);
-  w.sync=()=>{const p=ctx.post(),i=ctx.info()[key];w.classList.toggle('hidden',!i);if(!i)return;[size,line,lets].forEach(x=>x.sync());
+  w.sync=()=>{const p=ctx.post(),i=ctx.info()[key];w.classList.toggle('hidden',!i);if(!i)return;[size,line,lets,tl].forEach(x=>x.sync());
     reset.classList.toggle('off',!isStyled(p,key));acts.classList.toggle('hidden',!all&&!isStyled(p,key));
     const f=w.closest('.field');if(!f)return;let n=f.querySelector('.size-cap');
     const hit=bumps(ctx,key),msg=hit?'This runs into the '+ctx.name(hit).replace(/ \(.*/,'').toLowerCase()+'. Make one smaller, or drag it out of the way.':i.capped?'That’s the biggest it goes here. Use fewer words to go bigger.':'';
@@ -1747,14 +1809,14 @@ function styleBar(ctx,key,label,all){
 function syncSizes(scope){document.querySelectorAll(scope+' .size-box').forEach(b=>b.sync&&b.sync())}
 /* One text is active at a time, and only that one shows its controls. While a click is under way the panel holds still,
    so the text box never moves from under the pointer. */
-let pressing=false;addEventListener('pointerdown',()=>{pressing=true},true);for(const ev of ['pointerup','pointercancel'])addEventListener(ev,()=>{setTimeout(()=>{pressing=false})},true);
+let pressing=false,wanted=null;addEventListener('pointerdown',()=>{pressing=true},true);for(const ev of ['pointerup','pointercancel'])addEventListener(ev,()=>{setTimeout(()=>{pressing=false})},true);
 function activate(field){
   const go=()=>{if(!field.isConnected||field.classList.contains('styling'))return;const panel=field.closest('.panel'),y=field.getBoundingClientRect().top,all=[...field.parentElement.children],was=all.map(f=>f.getBoundingClientRect().top);
     field.parentElement.querySelectorAll('.field.styling').forEach(f=>f.classList.remove('styling'));field.classList.add('styling');
     if(panel)panel.scrollTop+=field.getBoundingClientRect().top-y;
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)all.forEach((f,i)=>{const d=was[i]-f.getBoundingClientRect().top;if(Math.abs(d)>1)f.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:180,easing:'ease-out'})});
     placeInkPop();setTimeout(placeInkPop,200)};
-  if(pressing)addEventListener('pointerup',()=>setTimeout(go),{once:true});else go();
+  wanted=field;const wait=()=>{if(wanted!==field)return;if(pressing)setTimeout(wait,20);else go()};wait();
 }
 /* text boxes grow with their words (newer browsers do this in CSS) */
 const GROWS=CSS.supports('field-sizing','content');
@@ -1800,6 +1862,8 @@ function rich(c,text,o){
   const top=o.anchor==='bottom'?o.y-height:o.y;
   c.save();c.textBaseline='alphabetic';c.textAlign='left';
   const lineX=ln=>dx+(o.align==='center'?o.x+(o.w-ln.w)/2:o.align==='right'?o.x+o.w-ln.w:o.x);
+  const tilt=o.key&&(RICH_STYLE[o.key]||{}).tilt||0,xa=Math.min(...L.lines.map(lineX)),xb=Math.max(...L.lines.map(ln=>lineX(ln)+ln.w)),PV=RICH_GROUP||{x:(xa+xb)/2,y:top+dy+height/2};
+  if(tilt&&!RICH_GROUP)rotateAt(c,tilt,PV.x,PV.y);
   // pass 1: every highlight block, before any text, so no block covers a neighbouring line
   if(o.hl)L.lines.forEach((ln,i)=>{
     const base=top+sz*asc+off[i]+dy,runs=[];let xx=lineX(ln),cur=null;
@@ -1820,7 +1884,7 @@ function rich(c,text,o){
       xx+=L.sp});
   });
   c.restore();spacing(c,'0px');if('fontStretch' in c)c.fontStretch='normal';
-  if(o.key&&bx1>bx0){const b=RICH_BOXES[o.key],nb={x0:bx0,y0:top+dy,x1:bx1,y1:top+height+dy};RICH_BOXES[o.key]=b?{x0:Math.min(b.x0,nb.x0),y0:Math.min(b.y0,nb.y0),x1:Math.max(b.x1,nb.x1),y1:Math.max(b.y1,nb.y1)}:nb}
+  if(o.key&&bx1>bx0){const b=RICH_BOXES[o.key],nb={x0:bx0,y0:top+dy,x1:bx1,y1:top+height+dy,tilt,px:PV.x,py:PV.y};RICH_BOXES[o.key]=b?{...b,x0:Math.min(b.x0,nb.x0),y0:Math.min(b.y0,nb.y0),x1:Math.max(b.x1,nb.x1),y1:Math.max(b.y1,nb.y1)}:nb}
   return {top,bottom:top+height,height,size:sz};
 }
 const BRAND_KEY='studio-brand-name';
@@ -1877,11 +1941,12 @@ function paintJournal(c,slide,role,index,total,head,body,ink,accent,look){
     if(slide.closingStyle==='text'){sansBody('body',96,Math.max(t.bottom+90,640),780,440,{size:38,min:24});}
     else{const items=listedItems(slide);let y=Math.max(t.bottom+90,640);const gap=Math.min(96,(1080-y)/Math.max(items.length,1));
     const own=(RICH_STYLE.items||{}).size,k=own?own/38:1,ld=((RICH_STYLE.items||{}).lead||1.2)/1.2;let ry=y;
+    const ip=RICH_POS.items||{};RICH_GROUP={x:540+(ip.dx||0),y:y+(ip.dy||0)+items.length*gap*k*ld/2};c.save();rotateAt(c,(RICH_STYLE.items||{}).tilt,RICH_GROUP.x,RICH_GROUP.y);
     items.forEach((entry,i)=>{const yy=ry;
       c.save();c.font=`italic 500 ${Math.round(46*k)}px "${G}", Georgia, serif`;c.fillStyle=accent;c.textBaseline='alphabetic';const IP=RICH_POS.items||{};c.fillText(ROMAN[i]||'',96+(IP.dx||0),yy+38*k+(IP.dy||0));c.restore();if(RICH_BOXES.items)RICH_BOXES.items.x0=Math.min(RICH_BOXES.items.x0,96+(IP.dx||0));
       const rr=rich(c,entry.text,{key:'items',x:186+(own?Math.max(0,Math.round(46*(k-1))):0),y:yy,w:760-(own?Math.max(0,Math.round(46*(k-1))):0),h:gap-10,size:38,min:24,lead:1.2,font:body,weight:'350',italicFont:G,track:-.01,color:ink,marks:itemMarks(marks,entry)});
       ry=k===1&&ld===1?y+(i+1)*gap:ry+Math.max(rr.height+8,gap*k*ld+Math.max(0,rr.height-(rr.size||0)*1.02));
-    });}
+    });c.restore();RICH_GROUP=null;}
     rich(c,italicAll(o.sub),{key:'sub',x:96,y:1200,w:888,h:90,size:40,min:26,lead:1.15,font:G,weight:'400',italicFont:G,color:accent,anchor:'bottom'});
   }
 }
@@ -1939,11 +2004,12 @@ function paintCutout(c,slide,role,index,total,head,body,ink,accent,look){
     if(slide.closingStyle==='text'){light('body',96,Math.max(t.bottom+80,680),800,420,40);}
     else{const items=listedItems(slide);let y=Math.max(t.bottom+80,680);const gap=Math.min(90,(1090-y)/Math.max(items.length,1));
     const own=(RICH_STYLE.items||{}).size,k=own?own/40:1,ld=((RICH_STYLE.items||{}).lead||1.2)/1.2;let ry=y;
+    const ip=RICH_POS.items||{};RICH_GROUP={x:540+(ip.dx||0),y:y+(ip.dy||0)+items.length*gap*k*ld/2};c.save();rotateAt(c,(RICH_STYLE.items||{}).tilt,RICH_GROUP.x,RICH_GROUP.y);
     items.forEach((entry,i)=>{const yy=ry;
       c.save();c.font=`italic 500 ${Math.round(46*k)}px "${G}", Georgia, serif`;c.fillStyle=voice;c.textBaseline='alphabetic';const IP=RICH_POS.items||{};c.fillText(ROMAN[i]||'',96+(IP.dx||0),yy+36*k+(IP.dy||0));c.restore();if(RICH_BOXES.items)RICH_BOXES.items.x0=Math.min(RICH_BOXES.items.x0,96+(IP.dx||0));
       const rr=rich(c,entry.text,{key:'items',x:180+(own?Math.max(0,Math.round(46*(k-1))):0),y:yy,w:780-(own?Math.max(0,Math.round(46*(k-1))):0),h:gap-10,size:40,min:24,lead:1.2,font:body,weight:'300',italicFont:G,track:-.01,color:ink,marks:itemMarks(marks,entry)});
       ry=k===1&&ld===1?y+(i+1)*gap:ry+Math.max(rr.height+8,gap*k*ld+Math.max(0,rr.height-(rr.size||0)*1.02));
-    });}
+    });c.restore();RICH_GROUP=null;}
     aside('sub',96,1200,888,90,40,{anchor:'bottom'});
   }
 }
@@ -2126,7 +2192,7 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
 function renderCanvas(){
   const r=measureFit(()=>paint($('#canvas'),current(),state.active+1,state.slides.length));
   CANVAS_BOXES={...RICH_BOXES};CANVAS_INFO={...RICH_INFO};syncSizes('#editor');growAll();
-  drawPick($('#canvas'),pickBox());
+  drawPick($('#canvas'));if(imgTilt)imgTilt.sync();
   if(GUIDES.length){const c=$('#canvas').getContext('2d');c.save();c.strokeStyle='#E0604A';c.lineWidth=4;c.setLineDash([10,7]);
     GUIDES.forEach(g=>{c.beginPath();if(g.v!=null){c.moveTo(g.v,0);c.lineTo(g.v,1350)}else{c.moveTo(0,g.h);c.lineTo(1080,g.h)}c.stroke()});c.restore()}
   showFit(r);renderGridCrop();
@@ -2188,7 +2254,6 @@ function renderPanel(){
   $('#textFields').replaceChildren(...activeFields(s).sort((a,b)=>(a[0]==='eyebrow')-(b[0]==='eyebrow')).map(([key,[label,hint]])=>{
     const box=el('div','field'),id='f_'+key,l=el('label'),ta=el('textarea'),em=el('span','hint',hint);
     l.htmlFor=id;l.append(document.createTextNode(label));
-    if(key==='items')l.append(el('span',null,'one per line'));
     const budget=(wordBudget[s.role]||{})[key],wc=budget?el('span','wc'):null;
     const updWc=()=>{if(!wc)return;const n=wordCount(ta.value);wc.textContent=n+' / ~'+budget+' words';wc.classList.toggle('over',n>budget)};
     ta.id=id;ta.value=s.content[key]||'';
@@ -2220,7 +2285,7 @@ function applyStyleAll(key,label){
   state.slides.forEach(s=>{
     const has=roles[s.role].fields,keys=[base,STYLE_TWIN[base]].filter(k=>k&&k in has).flatMap(k=>SIZE_PAIR[k]?[k,SIZE_PAIR[k]]:[k]);
     if(!keys.length)return;if(s.role==='cover'&&from.role!=='cover'){kept=true;return}
-    s.styles={...s.styles};keys.forEach(k=>s.styles[k]={...st});n++});
+    s.styles={...s.styles};keys.forEach(k=>{const tl=tiltOf(s,k);s.styles[k]=tl?{...st,tilt:tl}:{...st}});n++});
   save();renderEditor();
   toast(label.replace(/ \(.*/,'')+' matched on '+n+(n===1?' slide':' slides')+(kept?'. The cover keeps its own.':'.'),'Undo',()=>{state.slides.forEach((s,i)=>{if(was[i])s.styles=was[i];else delete s.styles});save();renderEditor()});
 }
@@ -3346,7 +3411,7 @@ function drawZones(c,zones,o,index,total,opts={}){
     const font=(opts.fonts&&(z.field==='title'?opts.fonts.head:opts.fonts.body))||z.font;
     const mk=opts.marks&&!['items','number'].includes(z.field)?opts.marks[z.field]:null;
     const st=RICH_STYLE[z.field]||{},own=st.size,lh=st.lead||z.lh||1.2;spacing(c,(st.track||0)*(own||z.size)+'px');
-    blockA(c,t,z.x,z.y,z.w,own?Math.max(z.h,RICH_H-40-z.y):z.h,own||z.size,lh,font,(z.italic?'italic ':'')+(z.weight||'400'),color,own?10:Math.max(12,Math.round(z.size*.45)),z.align||'left',mk);spacing(c,'0px');
+    c.save();rotateAt(c,st.tilt,z.x+z.w/2,z.y+z.h/2);blockA(c,t,z.x,z.y,z.w,own?Math.max(z.h,RICH_H-40-z.y):z.h,own||z.size,lh,font,(z.italic?'italic ':'')+(z.weight||'400'),color,own?10:Math.max(12,Math.round(z.size*.45)),z.align||'left',mk);c.restore();spacing(c,'0px');
     if(lastFit){noteInfo(z.field,{sz:lastFit.sz,lead:lh,capped:!!own&&lastFit.sz<own});if(own)lastFit.size=lastFit.sz}
     noteFit(z.field);
   }
@@ -3737,7 +3802,7 @@ function drawSlideImage(c,slide){
   const im=slide.img;if(!im||!im.id)return;
   const bm=photoFor(im.id);if(!bm)return;
   const w=im.w,h=w*bm.height/bm.width;
-  c.drawImage(bm,im.cx-w/2,im.cy-h/2,w,h);
+  c.save();rotateAt(c,im.rot,im.cx,im.cy);c.drawImage(bm,im.cx-w/2,im.cy-h/2,w,h);c.restore();
 }
 async function storeSlideImage(file){
   const src=await createImageBitmap(file),scale=Math.min(1,2000/Math.max(src.width,src.height));
@@ -3767,13 +3832,14 @@ $('#imgCenter').onclick=()=>{const s=current();if(!s.img)return;s.img.cx=540;sav
 (function(){
   const cv=$('#canvas');let drag=null,raf=0;
   const pt=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*1080/r.width,y:(e.clientY-r.top)*1350/r.height}};
-  const imgBox=s=>{const im=s.img;if(!im)return null;const bm=photoFor(im.id);const h=bm?im.w*bm.height/bm.width:im.w;return {x0:im.cx-im.w/2,y0:im.cy-h/2,x1:im.cx+im.w/2,y1:im.cy+h/2}};
+  const imgBox=s=>{const im=s.img;if(!im)return null;const bm=photoFor(im.id);const h=bm?im.w*bm.height/bm.width:im.w;return {x0:im.cx-im.w/2,y0:im.cy-h/2,x1:im.cx+im.w/2,y1:im.cy+h/2,tilt:im.rot||0,px:im.cx,py:im.cy}};
   const inB=(b,p,pad)=>b&&p.x>=b.x0-pad&&p.x<=b.x1+pad&&p.y>=b.y0-pad&&p.y<=b.y1+pad;
   const shown=s=>new Set(activeFields(s).map(([k])=>k));
+  const inT=(b,p,pad)=>inB(b,toBox(p,b),pad);
   const hitAt=(s,p)=>{const ok=shown(s);let best=null,ba=Infinity;
-    for(const [k,b] of Object.entries(CANVAS_BOXES)){if(!ok.has(k)||!inB(b,p,12))continue;const a=(b.x1-b.x0)*(b.y1-b.y0);if(a<ba){ba=a;best=k}}
+    for(const [k,b] of Object.entries(CANVAS_BOXES)){if(!ok.has(k)||!inT(b,p,12))continue;const a=(b.x1-b.x0)*(b.y1-b.y0);if(a<ba){ba=a;best=k}}
     if(best)return {kind:'text',key:best};
-    if(inB(imgBox(s),p,0))return {kind:'img'};return null};
+    if(inT(imgBox(s),p,0))return {kind:'img'};return null};
   /* snap the moving box to the slide centre, the side margins, and the edges/centres of the other pieces */
   const snap=(box,skip,s)=>{
     const vx=[540,96,984],hy=[675,96,1254];
@@ -3790,7 +3856,7 @@ $('#imgCenter').onclick=()=>{const s=current();if(!s.img)return;s.img.cx=540;sav
     if(!drag){cv.style.cursor=hitAt(s,p)?'move':'';return}
     let mx=p.x-drag.p.x,my=p.y-drag.p.y;if(!drag.moved&&Math.hypot(mx,my)<4)return;drag.moved=true;
     if(e.altKey)GUIDES=[];
-    const b=drag.box,sn=e.altKey?{ax:0,ay:0,g:[]}:snap({x0:b.x0+mx,y0:b.y0+my,x1:b.x1+mx,y1:b.y1+my},drag.kind==='img'?'__img':drag.key,s);
+    const b=drag.box,sn=e.altKey?{ax:0,ay:0,g:[]}:snap({x0:b.x0+mx,y0:b.y0+my,x1:b.x1+mx,y1:b.y1+my,tilt:b.tilt},drag.kind==='img'?'__img':drag.key,s);
     mx+=sn.ax;my+=sn.ay;GUIDES=sn.g;
     if(drag.kind==='img'){s.img.cx=Math.round(Math.max(0,Math.min(1080,drag.cx+mx)));s.img.cy=Math.round(Math.max(0,Math.min(1350,drag.cy+my)))}
     else{s.pos=s.pos||{};s.pos[drag.key]={dx:Math.round(drag.dx+mx),dy:Math.round(drag.dy+my)}}
@@ -3806,6 +3872,8 @@ $('#posReset').onclick=()=>{const s=current(),was=s.pos;delete s.pos;save();rend
 
 $('#undoBtn').onclick=$('#thUndo').onclick=undo;$('#redoBtn').onclick=$('#thRedo').onclick=redo;
 document.querySelectorAll('.hist button').forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
+imgTilt=stepper('Image tilt in degrees',{get:()=>(current().img||{}).rot||0,set:v=>{const s=current();if(!s.img)return;s.img.rot=v;save();renderCanvas();refreshActiveThumb()},step:1,min:-180,max:180});$('#imgTilt').append(imgTilt);
+tiltHandle($('#canvas'),renderCanvas,()=>{save();renderCanvas();refreshActiveThumb()});
 /* ---------- Boot ---------- */
 renderEditor();
 Promise.all([loadWebFonts(),preloadPhotos()]).then(()=>{renderEditor();return restoreFonts()});
@@ -3891,6 +3959,7 @@ function thImgGeom(f,bm,sl){
 function thFrames(c,t,L,screen){
   thFramesOf(t).forEach((f,i)=>{
     const sl=thSlot(t,i),bm=sl.id?photoFor(sl.id):null;
+    c.save();rotateAt(c,sl.rot,f.x+f.w/2,f.y+f.h/2);
     c.save();roundRect(c,f.x,f.y,f.w,f.h,f.r);c.clip();
     if(bm){const g=thImgGeom(f,bm,sl);c.drawImage(bm,g.x,g.y,g.dw,g.dh)}
     if(f.shade){const gr=c.createLinearGradient(0,f.y+f.h*.55,0,f.y+f.h*.82);gr.addColorStop(0,'rgba(10,30,28,0)');gr.addColorStop(1,'rgba(10,30,28,.55)');c.fillStyle=gr;c.fillRect(f.x,f.y+f.h*.55,f.w,f.h*.45)}
@@ -3899,6 +3968,7 @@ function thFrames(c,t,L,screen){
     c.restore();
     if(sl.tag){c.save();c.fillStyle=L.ink;c.globalAlpha=.75;c.font=fontStr('500',19,thBodyFont(t)||'Bricolage Grotesque');spacing(c,'1.2px');c.textBaseline='alphabetic';c.fillText(sl.tag.toUpperCase(),f.x+2,f.y-12);c.restore();spacing(c,'0px')}
     if(screen&&i===thSel){c.save();c.strokeStyle='#FA9C84';c.lineWidth=4;c.setLineDash([14,10]);roundRect(c,f.x-6,f.y-6,f.w+12,f.h+12,f.r?f.r+6:0);c.stroke();c.restore()}
+    c.restore();
   });
 }
 const thHeadFont=t=>t.headFont||(t.set==='cutout'?'Bricolage Grotesque':GARAMOND);
@@ -3959,7 +4029,7 @@ async function thPreload(){const ids=thumbs.list.flatMap(t=>(t.slots||[]).map(s=
 /* ---------- UI ---------- */
 function thDraw(){
   const t=thCur(),reel=t.format==='reel',D=thDims(t);paintThumb($('#thCanvas'),t,1,true);TH_BOXES={...RICH_BOXES};TH_INFO={...RICH_INFO};syncSizes('#thumbs');growAll();
-  drawPick($('#thCanvas'),picked&&picked.on===t.id?TH_BOXES[picked.key]:null);
+  drawPick($('#thCanvas'));
   if(TH_GUIDES.length){const c=$('#thCanvas').getContext('2d');c.save();c.strokeStyle='#E0604A';c.lineWidth=4;c.setLineDash([10,7]);TH_GUIDES.forEach(g=>{c.beginPath();if(g.v!=null){c.moveTo(g.v,0);c.lineTo(g.v,D.h)}else{c.moveTo(0,g.h);c.lineTo(D.w,g.h)}c.stroke()});c.restore()}
   $('#thPosReset').classList.toggle('hidden',!(t.pos&&Object.keys(t.pos).length));
   $('#thFrameWrap').classList.toggle('reel',reel);
@@ -4002,6 +4072,7 @@ function thImages(){
     if(sl.id){
       const z=el('div','field');z.innerHTML=`<label>Zoom <span>${Math.round((sl.zoom||1)*100)}%</span></label><input type="range" min="100" max="250" step="1" value="${Math.round((sl.zoom||1)*100)}">`;
       z.querySelector('input').oninput=e=>{sl.zoom=e.target.value/100;z.querySelector('span').textContent=e.target.value+'%';thSave();thDraw()};row.append(z);
+      const r=el('div','step-row');r.append(el('span',null,'Tilt'),stepper('Photo tilt in degrees',{get:()=>sl.rot||0,set:v=>{sl.rot=v;thSave();thDraw()},step:1,min:-180,max:180}));row.append(r);
     }
     const tag=el('div','field');tag.innerHTML='<label>Small tag above it <span class="hint">optional</span></label><input type="text" maxlength="28" placeholder="e.g. you.mov">';
     const inp=tag.querySelector('input');inp.value=sl.tag||'';inp.oninput=()=>{sl.tag=inp.value;thSave();thDraw()};row.append(tag);
@@ -4103,9 +4174,9 @@ async function exportCover(){const b=$('#downloadAll');if(b.disabled)return;b.di
 (function(){
   const cv=$('#thCanvas');let d=null;
   const pt=e=>{const r=cv.getBoundingClientRect(),D=thDims(thCur());return {x:(e.clientX-r.left)*D.w/r.width,y:(e.clientY-r.top)*D.h/r.height}};
-  const hit=p=>{const fr=thFramesOf(thCur());for(let i=fr.length-1;i>=0;i--){const f=fr[i];if(p.x>=f.x&&p.x<=f.x+f.w&&p.y>=f.y&&p.y<=f.y+f.h)return i}return -1};
+  const hit=q=>{const fr=thFramesOf(thCur());for(let i=fr.length-1;i>=0;i--){const f=fr[i],p=turn(q,-(thSlot(thCur(),i).rot||0),f.x+f.w/2,f.y+f.h/2);if(p.x>=f.x&&p.x<=f.x+f.w&&p.y>=f.y&&p.y<=f.y+f.h)return i}return -1};
   let td=null;
-  const tHit=p=>{let best=null,ba=Infinity;for(const [k,b] of Object.entries(TH_BOXES)){if(p.x<b.x0-12||p.x>b.x1+12||p.y<b.y0-12||p.y>b.y1+12)continue;const a=(b.x1-b.x0)*(b.y1-b.y0);if(a<ba){ba=a;best=k}}return best};
+  const tHit=q=>{let best=null,ba=Infinity;for(const [k,b] of Object.entries(TH_BOXES)){const p=toBox(q,b);if(p.x<b.x0-12||p.x>b.x1+12||p.y<b.y0-12||p.y>b.y1+12)continue;const a=(b.x1-b.x0)*(b.y1-b.y0);if(a<ba){ba=a;best=k}}return best};
   const tSnap=(box,skip,t)=>{const D=thDims(t),vx=[D.w/2,80,D.w-80],hy=[D.h/2,60,D.h-60];
     for(const [k,b] of Object.entries(TH_BOXES)){if(k===skip)continue;vx.push(b.x0,(b.x0+b.x1)/2,b.x1);hy.push(b.y0,(b.y0+b.y1)/2,b.y1)}
     for(const f of thFramesOf(t)){vx.push(f.x,f.x+f.w/2,f.x+f.w);hy.push(f.y,f.y+f.h/2,f.y+f.h)}
@@ -4113,7 +4184,7 @@ async function exportCover(){const b=$('#downloadAll');if(b.disabled)return;b.di
   cv.addEventListener('pointerdown',e=>{const p=pt(e),k=tHit(p);if(!k){unpick();return}const t=thCur();picked={on:t.id,kind:'text',key:k};const P=(t.pos||{})[k]||{};
     td={key:k,p,dx:P.dx||0,dy:P.dy||0,box:{...TH_BOXES[k]},moved:false};cv.setPointerCapture(e.pointerId);e.stopImmediatePropagation();e.preventDefault()});
   cv.addEventListener('pointermove',e=>{if(!td)return;const t=thCur(),p=pt(e);let mx=p.x-td.p.x,my=p.y-td.p.y;if(!td.moved&&Math.hypot(mx,my)<4)return;td.moved=true;
-    const b=td.box,sn=e.altKey?{ax:0,ay:0,g:[]}:tSnap({x0:b.x0+mx,y0:b.y0+my,x1:b.x1+mx,y1:b.y1+my},td.key,t);mx+=sn.ax;my+=sn.ay;TH_GUIDES=sn.g;
+    const b=td.box,sn=e.altKey?{ax:0,ay:0,g:[]}:tSnap({x0:b.x0+mx,y0:b.y0+my,x1:b.x1+mx,y1:b.y1+my,tilt:b.tilt},td.key,t);mx+=sn.ax;my+=sn.ay;TH_GUIDES=sn.g;
     t.pos=t.pos||{};t.pos[td.key]={dx:Math.round(td.dx+mx),dy:Math.round(td.dy+my)};thDraw();e.stopImmediatePropagation()});
   const tEnd=()=>{if(!td)return;const d=td;td=null;TH_GUIDES=[];if(d.moved)leaveField();
     if(!d.moved){const ta=$('#'+{label:'thLabel',title:'thTitle',bottom:'thBottom'}[d.key]);if(ta){ta.focus();ta.scrollIntoView({block:'center',behavior:'smooth'})}thDraw();return}
@@ -4121,14 +4192,16 @@ async function exportCover(){const b=$('#downloadAll');if(b.disabled)return;b.di
   cv.addEventListener('pointerup',tEnd);cv.addEventListener('pointercancel',tEnd);
   cv.addEventListener('pointerdown',e=>{const p=pt(e),i=hit(p);if(i<0)return;thSel=i;const t=thCur(),sl=thSlot(t,i);
     if(!sl.id){thTarget=i;thImages();thDraw();$('#thFile').click();return}
-    const f=thFramesOf(t)[i],bm=photoFor(sl.id);if(!bm)return;
+    const f=thFramesOf(t)[i],bm=photoFor(sl.id);if(!bm)return;picked={on:t.id,kind:'frame',i};
     d={sl,f,bm,p,ox:sl.ox||0,oy:sl.oy||0};cv.setPointerCapture(e.pointerId);thImages();thDraw()});
-  cv.addEventListener('pointermove',e=>{if(!d)return;const p=pt(e),g=thImgGeom(d.f,d.bm,d.sl);
+  cv.addEventListener('pointermove',e=>{if(!d)return;const p=turn(pt(e),-(d.sl.rot||0),d.p.x,d.p.y),g=thImgGeom(d.f,d.bm,d.sl);
     d.sl.ox=g.mx?Math.max(-1,Math.min(1,d.ox+(p.x-d.p.x)/g.mx)):0;d.sl.oy=g.my?Math.max(-1,Math.min(1,d.oy+(p.y-d.p.y)/g.my)):0;thDraw()});
   const end=()=>{if(d){d=null;thSave();thRail()}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   cv.addEventListener('pointermove',e=>{if(d||td)return;const p=pt(e);cv.style.cursor=tHit(p)?'move':hit(p)>=0?'grab':'default'});
 })();
 
+/* registered last, but it listens first (capture) */
+tiltHandle($('#thCanvas'),thDraw,()=>{thSave();thDraw();thImages();thRail()});
 setTab('plan');
 </script>
 </body>
