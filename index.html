@@ -1119,6 +1119,14 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
 .step-row .stepper{background:#ECE6DA}
 @media (pointer:coarse){.style-cell{padding:0 2px 0 10px}}
 @media (min-width:761px) and (max-width:1160px){.style-cell{padding:3px 3px 3px 9px}.style-grid .stepper button{width:21px}.style-grid .stepper input[type=text]{width:34px}}
+.img-tiles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.img-tile{width:56px;height:56px;padding:0;border:1px solid var(--line-strong);border-radius:8px;background:#ECE6DA;overflow:hidden;display:grid;place-items:center;color:var(--forest)}
+.img-tile canvas{width:54px;height:54px;display:block}
+.img-tile:hover{border-color:var(--edge)}.img-tile.on{border-color:var(--forest);box-shadow:0 0 0 1px var(--forest)}
+.img-tile.add{border-style:dashed;background:transparent;font-size:22px;font-weight:400}
+.img-acts{display:flex;flex-wrap:wrap;gap:6px 16px}.img-acts .link-btn{font-size:13.5px;font-weight:400}.img-acts .link-btn:last-child{margin-left:auto}.img-acts .link-btn:disabled{opacity:.4;cursor:default}
+.th-slot .step-row .stepper input[type=text],.step-row .stepper input[type=text]{width:44px;flex:none}
+.more-imgs{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.more-imgs .psub-t{margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -1255,19 +1263,11 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
       <button id="inkReset" class="link-btn hidden">Reset slide color</button>
 </details>
 </div></details>
-<details class="psec" data-sec="ed-image2"><summary><span class="psec-t">Image</span><span class="psec-s" id="imgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<details class="psec" data-sec="ed-image2"><summary><span class="psec-t">Images</span><span class="psec-s" id="imgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
 
-<div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Image on this slide</p><button id="imgRemove" class="link-btn hidden">Remove image</button></div>
-
-      <div id="imgEmpty" class="img-empty"><button id="imgAdd" class="btn sm">Add image</button><span class="hint">A PNG with a transparent background works best for cut-outs.</span></div>
-      <div id="imgControls" class="hidden">
-        <div class="field"><label for="imgSize">Size <span id="imgSizeVal"></span></label><input id="imgSize" type="range" min="10" max="150" step="1"></div>
-        <div id="imgTilt" class="step-row"><span>Tilt</span></div>
-        <div class="img-actions"><button id="imgCenter" class="link-btn">Center it</button><span class="hint">Drag it on the slide to move it. Click it for the tilt handle.</span></div>
-      </div>
-      <input id="imgFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-</div>
+      <div id="imgPanel"></div>
+      <input id="imgFile" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
 
 </div></details>
 <details class="psec" data-sec="v3-bg"><summary><span class="psec-t">Background</span><span class="psec-s" id="bgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -1346,10 +1346,12 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
       <button id="thInkReset" class="link-btn hidden">Reset colors</button>
 </details>
 </div></details>
-<details class="psec" data-sec="v3-th-image"><summary><span class="psec-t">Image</span><span class="psec-s" id="thImgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<details class="psec" data-sec="v3-th-image"><summary><span class="psec-t">Images</span><span class="psec-s" id="thImgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
 
       <div id="thImgs"></div>
+      <div id="thImgPanel" class="more-imgs"></div>
+      <input id="thImgFile" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
       <input id="thFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
 
 </div></details>
@@ -1594,7 +1596,7 @@ function richLayout(c,o,paras,size){
 }
 /* o: {x,y,w,h,size,min,lead,font,weight,track,stretch,italicFont,italicWeight,italicTrack,color,align,anchor('top'|'bottom'),upper,hl:{fill,text},marks,key} */
 /* ---------- Tilt ---------- */
-/* degrees, clockwise. Text keeps it in styles[field].tilt, a slide image in img.rot, a cover photo in slots[i].rot */
+/* degrees, clockwise. Text keeps it in styles[field].tilt, an image in imgs[i].rot, a cover photo in slots[i].rot */
 let RICH_GROUP=null;
 const rad=d=>d*Math.PI/180;
 function rotateAt(c,deg,x,y){if(!deg)return;c.translate(x,y);c.rotate(rad(deg));c.translate(-x,-y)}
@@ -1612,14 +1614,19 @@ function snapBox(box,vx,hy,cv,W){
 }
 /* ---------- The piece you clicked or dragged last ---------- */
 let picked=null;
-function pickBox(){const s=current();if(!picked||picked.on!==s.id)return null;if(picked.kind==='text')return CANVAS_BOXES[picked.key];
-  const im=s.img,bm=im&&photoFor(im.id);if(!im)return null;const h=bm?im.w*bm.height/bm.width:im.w;return {x0:im.cx-im.w/2,y0:im.cy-h/2,x1:im.cx+im.w/2,y1:im.cy+h/2,tilt:im.rot||0,px:im.cx,py:im.cy}}
+/* a slide's or cover's images, back to front. Posts from before had a single `img`; it becomes a list on the first change. */
+const imgsOf=p=>p.imgs||(p.img?[p.img]:[]);
+function ownImgs(p){if(!p.imgs){p.imgs=imgsOf(p);delete p.img}return p.imgs}
+function imgBoxOf(im){const bm=photoFor(im.id),h=bm&&bm.width?im.w*bm.height/bm.width:im.w;return {x0:im.cx-im.w/2,y0:im.cy-h/2,x1:im.cx+im.w/2,y1:im.cy+h/2,tilt:im.rot||0,px:im.cx,py:im.cy}}
+/* the front image under a point, or -1 */
+function imgAt(p,q){const L=imgsOf(p);for(let i=L.length-1;i>=0;i--){const b=imgBoxOf(L[i]),a=toBox(q,b);if(a.x>=b.x0&&a.x<=b.x1&&a.y>=b.y0&&a.y<=b.y1)return i}return -1}
+const pickedImg=p=>picked&&p&&picked.kind==='img'&&picked.on===p.id?imgsOf(p)[picked.i]:null;
 /* what the handle turns: its box, and how to read and set the angle */
 function tiltTarget(){
   const cover=document.body.dataset.tab==='thumbs',p=cover?thCur():current();if(!picked||!p||picked.on!==p.id)return null;
   if(picked.kind==='frame'){const f=thFramesOf(p)[picked.i],sl=f&&thSlot(p,picked.i);if(!sl||!sl.id)return null;
     return {box:{x0:f.x,y0:f.y,x1:f.x+f.w,y1:f.y+f.h,tilt:sl.rot||0,px:f.x+f.w/2,py:f.y+f.h/2},bare:true,get:()=>sl.rot||0,set:v=>{sl.rot=v}}}
-  if(picked.kind==='img'){const box=pickBox();return box&&{box,get:()=>p.img.rot||0,set:v=>{p.img.rot=v}}}
+  if(picked.kind==='img'){const im=pickedImg(p);return im?{box:imgBoxOf(im),get:()=>im.rot||0,set:v=>{im.rot=v}}:null}
   const box=(cover?TH_BOXES:CANVAS_BOXES)[picked.key];return box&&{box,get:()=>tiltOf(p,picked.key),set:v=>putTilt(p,picked.key,v)};
 }
 const tiltOf=(p,key)=>styleOf(p,key).tilt||0;
@@ -1631,7 +1638,7 @@ function handleAt(b,cv,side){
   if(side)return spot(side);const fits=q=>q.x>14*s&&q.x<cv.width-14*s&&q.y>14*s&&q.y<cv.height-14*s;
   return ['below','above','inside'].map(spot).find(fits)||spot('inside');
 }
-let turning=null,imgTilt=null;
+let turning=null;
 function drawPick(cv){
   const T=tiltTarget();if(!T)return;const b=T.box,c=cv.getContext('2d'),s=pxOf(cv),p=10,h=handleAt(b,cv,turning&&turning.side),clay='#FA9C84';
   c.save();c.strokeStyle=clay;c.lineWidth=4;
@@ -1688,7 +1695,7 @@ const undo=()=>travel('back','fwd'),redo=()=>travel('fwd','back');
 function nudge(dx,dy){
   const cover=openKind()==='cover',p=cover?thCur():current();if(!picked||picked.on!==p.id)return false;
   if(picked.kind==='frame')return false;
-  if(picked.kind==='img'){if(!p.img)return false;p.img.cx=Math.max(0,Math.min(1080,p.img.cx+dx));p.img.cy=Math.max(0,Math.min(1350,p.img.cy+dy))}
+  if(picked.kind==='img'){const im=pickedImg(p),K=IMG[openKind()];if(!im)return false;im.cx=Math.max(0,Math.min(K.w(),im.cx+dx));im.cy=Math.max(0,Math.min(K.h(),im.cy+dy))}
   else{const q=(p.pos||{})[picked.key]||{dx:0,dy:0};p.pos={...p.pos,[picked.key]:{dx:q.dx+dx,dy:q.dy+dy}}}
   if(cover){thSave();thDraw()}else{save();renderCanvas();refreshActiveThumb();renderPosReset()}return true;
 }
@@ -1703,7 +1710,7 @@ function studioKeys(e){
   if(e.key==='Escape'&&picked){unpick();return true}
   const s=e.shiftKey?20:4,step={arrowleft:[-s,0],arrowright:[s,0],arrowup:[0,-s],arrowdown:[0,s]}[k];
   if(step&&nudge(...step)){e.preventDefault();return true}
-  if((k==='delete'||k==='backspace')&&kind==='carousel'&&picked&&picked.kind==='img'&&picked.on===current().id&&current().img){e.preventDefault();picked=null;$('#imgRemove').click();return true}
+  if((k==='delete'||k==='backspace')&&pickedImg(IMG[kind].post())){e.preventDefault();removeImg(kind,picked.i);return true}
   return false;
 }
 /* ---------- Copy and paste: a slide, its image, a cover, or a picture from anywhere ---------- */
@@ -1712,26 +1719,29 @@ const inField=e=>{const a=document.activeElement;return !!(a&&a.closest('input:n
 const overlayOpen=()=>['#previewMode','#importModal','#tplSetup'].some(q=>$(q)&&!$(q).classList.contains('hidden'));
 function copyPiece(e,cutIt){
   const kind=openKind();if(!kind||overlayOpen()||inField(e))return;const plain=o=>Object.values(o).filter(v=>typeof v==='string'&&v.trim()).join('\n').replace(/\*/g,'');
-  if(kind==='cover'){const t=thCur();clip={kind:'cover',data:structuredClone(t),text:plain({a:t.label,b:t.title,c:t.layout==='stack'?t.bottom:''})}}
-  else{const s=current();if(picked&&picked.kind==='img'&&picked.on===s.id&&s.img)clip={kind:'image',data:structuredClone(s.img),text:'Image from the studio'};
-    else clip={kind:'slide',data:structuredClone(s),text:plain(s.content)}}
+  const im=pickedImg(IMG[kind].post());
+  if(im)clip={kind:'image',data:structuredClone(im),text:'Image from the studio'};
+  else if(kind==='cover'){const t=thCur();clip={kind:'cover',data:structuredClone(t),text:plain({a:t.label,b:t.title,c:t.layout==='stack'?t.bottom:''})}}
+  else{const s=current();clip={kind:'slide',data:structuredClone(s),text:plain(s.content)}}
   e.preventDefault();e.clipboardData.setData('text/plain',clip.text);try{e.clipboardData.setData(CLIP_TYPE,JSON.stringify(clip))}catch{}
   const word={slide:'Slide',image:'Image',cover:'Cover'}[clip.kind];
-  if(cutIt&&clip.kind==='image'){picked=null;$('#imgRemove').click();toast('Image cut. Paste it on any slide.');return}
+  if(cutIt&&clip.kind==='image'){removeImg(kind,picked.i);toast('Image cut. Paste it on any slide or cover.');return}
   if(cutIt&&clip.kind==='slide'&&state.slides.length>1){removeCurrent();toast('Slide cut. Paste it where you want it.');return}
   toast(word+' copied');
 }
 document.addEventListener('copy',e=>copyPiece(e,false));document.addEventListener('cut',e=>copyPiece(e,true));
 document.addEventListener('paste',e=>{
   const kind=openKind();if(!kind||overlayOpen())return;const d=e.clipboardData,a=document.activeElement;
-  const typing=!!(a&&a.closest('input:not([type=range]):not([type=checkbox]),textarea,select')),file=[...d.files].find(f=>/^image\/(png|jpeg|webp|gif)$/.test(f.type));
+  const typing=!!(a&&a.closest('input:not([type=range]):not([type=checkbox]),textarea,select')),files=[...d.files].filter(f=>/^image\/(png|jpeg|webp|gif)$/.test(f.type)),file=files[0];
   if(typing&&(!file||d.getData('text/plain')))return;
-  if(file){e.preventDefault();if(kind==='cover'){thTarget=thSel;addCoverImage(file)}else addSlideImage(file);return}
+  if(file){e.preventDefault();if(kind==='cover'&&files.length===1&&!thSlot(thCur(),thSel).id){thTarget=thSel;addCoverImage(file)}else addImages(kind,files);return}
   let c=null;try{c=JSON.parse(d.getData(CLIP_TYPE)||'null')}catch{}
   if(!c&&clip&&d.getData('text/plain').replace(/\r/g,'').trim()===clip.text.trim())c=clip;if(!c||!c.data)return;e.preventDefault();
   if(c.kind==='cover'){const t=structuredClone(c.data);delete t.id;addCover(t);toast('Cover pasted. You\u2019re editing the copy.');return}
-  if(kind==='cover'){toast(c.kind==='slide'?'Slides paste into a carousel':'Paste this image on a carousel slide');return}
-  if(c.kind==='image'){const s=current();s.img=structuredClone(c.data);picked={on:s.id,kind:'img'};save();renderEditor();toast('Image pasted');return}
+  if(c.kind==='image'){const K=IMG[kind],p=K.post(),im=structuredClone(c.data),L=ownImgs(p);im.cx=Math.min(im.cx,K.w());im.cy=Math.min(im.cy,K.h());
+    while(L.some(x=>Math.abs(x.cx-im.cx)<8&&Math.abs(x.cy-im.cy)<8)){im.cx+=40;im.cy+=40}
+    L.push(im);pickImg(kind,L.length-1);K.commit();renderImgs(kind);toast('Image pasted');return}
+  if(kind==='cover'){toast('Slides paste into a carousel');return}
   if(!roles[c.data.role])return;if(state.slides.length>=MAX_SLIDES){toast('Instagram allows up to 20 slides');return}
   const s=structuredClone(c.data);s.id=uid();state.slides.splice(state.active+1,0,s);state.active++;save();renderEditor();toast('Slide pasted');
 });
@@ -1961,7 +1971,7 @@ function paintCutout(c,slide,role,index,total,head,body,ink,accent,look){
   const aside=(key,x,y,w,h,size,extra={})=>{const v=String(o[key]||'').replace(/\*/g,'');return rich(c,v?'*'+v+'*':'',{key,x,y,w,h,size,min:24,lead:1.18,font:G,weight:'400',italicFont:G,color:voice,...extra})};
   brandMark(c,ink,body,dark?.85:1);
   if(role==='cover'){
-    const im=slide.img,photoTop=im&&im.cy<600;
+    const im=imgsOf(slide).find(x=>x.cy<600),photoTop=!!im;
     if(photoTop){
       const bm=photoFor(im.id),ih=bm?im.w*bm.height/bm.width:im.w,top=Math.min(760,Math.max(400,im.cy+ih/2+56));
       const t=caps('title',86,top,908,1090-top,200);
@@ -2192,7 +2202,7 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
 function renderCanvas(){
   const r=measureFit(()=>paint($('#canvas'),current(),state.active+1,state.slides.length));
   CANVAS_BOXES={...RICH_BOXES};CANVAS_INFO={...RICH_INFO};syncSizes('#editor');growAll();
-  drawPick($('#canvas'));if(imgTilt)imgTilt.sync();
+  drawPick($('#canvas'));syncImgTilt('carousel');
   if(GUIDES.length){const c=$('#canvas').getContext('2d');c.save();c.strokeStyle='#E0604A';c.lineWidth=4;c.setLineDash([10,7]);
     GUIDES.forEach(g=>{c.beginPath();if(g.v!=null){c.moveTo(g.v,0);c.lineTo(g.v,1350)}else{c.moveTo(0,g.h);c.lineTo(1080,g.h)}c.stroke()});c.restore()}
   showFit(r);renderGridCrop();
@@ -2489,6 +2499,7 @@ function copyCoverSize(){
   thFramesOf(from).forEach((f,i)=>{if((from.slots||[])[i])face[f.hint]=structuredClone(from.slots[i])});
   t.format=to;delete t.pos;delete t.scale;delete t.styles;if(to==='yt'&&!TH_LAYOUTS[t.layout])t.layout='face';
   t.slots=thFramesOf(t).map(f=>face[f.hint]?{...face[f.hint],ox:0,oy:0}:{id:null,ox:0,oy:0,zoom:1,tag:''});
+  {const a=thDims(from),b=thDims(t);imgsOf(t).forEach(m=>{m.cx=Math.round(m.cx*b.w/a.w);m.cy=Math.round(m.cy*b.h/a.h);m.w=Math.round(m.w*b.w/a.w)})}
   t.id=uid();t.updatedAt=Date.now();thumbs.list.unshift(t);thumbs.active=0;thSel=0;thSave();thRender();
   toast(to==='reel'?'Copied to Reel size. The YouTube one is still in My posts.':'Copied to YouTube size. The Reel cover is still in My posts.');
 }
@@ -2679,7 +2690,7 @@ function photoFor(id){
 }
 async function preloadPhotos(){
   const tplIds=Object.values(packs).filter(p=>p.custom).flatMap(p=>p.designs.map(d=>d.imageId));
-  const imgIds=state.slides.map(s=>s.img&&s.img.id);
+  const imgIds=state.slides.flatMap(s=>imgsOf(s).map(m=>m.id));
   const ids=[...new Set(state.slides.map(s=>s.bg&&s.bg.mode==='photo'&&s.bg.photoId).concat(tplIds,imgIds).filter(Boolean))];
   await Promise.all(ids.map(async id=>{try{const blob=await getFont(id);if(blob)photoCache.set(id,await createImageBitmap(blob))}catch{}}));
 }
@@ -3798,11 +3809,10 @@ function imageDefaults(pack,role){
   const d=(pack&&pack.imageBox)||{};
   return d[role]||d.any||{cx:540,cy:1000,w:620};
 }
-function drawSlideImage(c,slide){
-  const im=slide.img;if(!im||!im.id)return;
-  const bm=photoFor(im.id);if(!bm)return;
-  const w=im.w,h=w*bm.height/bm.width;
-  c.save();rotateAt(c,im.rot,im.cx,im.cy);c.drawImage(bm,im.cx-w/2,im.cy-h/2,w,h);c.restore();
+/* back to front; text is always drawn over them */
+function drawSlideImage(c,post){
+  for(const im of imgsOf(post)){const bm=im&&im.id&&photoFor(im.id);if(!bm)continue;const w=im.w,h=w*bm.height/bm.width;
+    c.save();rotateAt(c,im.rot,im.cx,im.cy);c.drawImage(bm,im.cx-w/2,im.cy-h/2,w,h);c.restore()}
 }
 async function storeSlideImage(file){
   const src=await createImageBitmap(file),scale=Math.min(1,2000/Math.max(src.width,src.height));
@@ -3813,42 +3823,76 @@ async function storeSlideImage(file){
   const id='img_'+uid();await storeFont(id,blob);photoCache.set(id,await createImageBitmap(blob));
   return id;
 }
-function renderImg(){
-  const s=current(),im=s.img;
-  $('#imgStatus').textContent=im?'Added':'None';
-  $('#imgEmpty').classList.toggle('hidden',!!im);$('#imgControls').classList.toggle('hidden',!im);$('#imgRemove').classList.toggle('hidden',!im);
-  if(im){const pct=Math.round(im.w/1080*100);$('#imgSize').value=pct;$('#imgSizeVal').textContent=pct+'%'}
-}
-$('#imgAdd').onclick=()=>$('#imgFile').click();
-async function addSlideImage(f){
-  try{const id=await storeSlideImage(f),s=current(),def=imageDefaults(packs[state.pack],s.role);s.img={id,...def};save();renderEditor();openSec('ed-image2');toast('Image added. Drag it on the slide to move it.')}
-  catch{toast('Could not load that image')}
-}
-$('#imgFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)addSlideImage(f)
+const IMG={
+  carousel:{post:()=>current(),w:()=>1080,h:()=>1350,root:'#imgPanel',file:'#imgFile',sec:'ed-image2',draw:()=>renderCanvas(),commit:()=>{save();renderCanvas();refreshActiveThumb();imgStatus()},
+    start:()=>imageDefaults(packs[state.pack],current().role)},
+  cover:{post:()=>thCur(),w:()=>thDims(thCur()).w,h:()=>thDims(thCur()).h,root:'#thImgPanel',file:'#thImgFile',sec:'v3-th-image',draw:()=>thDraw(),commit:()=>{thSave();thDraw();thRail();thImgCount()},
+    start:()=>{const {w,h}=thDims(thCur());return {cx:w/2,cy:h/2,w:Math.round(w*.34)}}}
 };
-$('#imgRemove').onclick=()=>{const s=current(),was=s.img;delete s.img;save();renderEditor();toast('Image removed','Undo',()=>{s.img=was;save();renderEditor()})};
-$('#imgSize').oninput=e=>{const s=current();if(!s.img)return;s.img.w=Math.round(1080*e.target.value/100);$('#imgSizeVal').textContent=e.target.value+'%';renderCanvas();save();refreshActiveThumb()};
-$('#imgCenter').onclick=()=>{const s=current();if(!s.img)return;s.img.cx=540;save();renderCanvas();refreshActiveThumb()};
+const imgSel={carousel:null,cover:null},imgTilts={};
+const syncImgTilt=kind=>{if(imgTilts[kind])imgTilts[kind].sync()};
+function thImgCount(){const t=thCur(),n=(t.slots||[]).slice(0,thFramesOf(t).length).filter(s=>s&&s.id).length+imgsOf(t).length;$('#thImgStatus').textContent=n?n+' added':'None'}
+function imgStatus(){const n=imgsOf(current()).length;$('#imgStatus').textContent=n?n+' added':'None'}
+/* which image the panel's controls belong to */
+function selImg(kind){const p=IMG[kind].post(),n=imgsOf(p).length;if(!n)return -1;if(pickedImg(p))return picked.i;const s=imgSel[kind];return s&&s.on===p.id&&s.i<n?s.i:n-1}
+function pickImg(kind,i){const p=IMG[kind].post();picked={on:p.id,kind:'img',i};imgSel[kind]={on:p.id,i}}
+async function addImages(kind,files){
+  const K=IMG[kind],p=K.post(),got=[];let bad=0;
+  for(const f of files){try{got.push(await storeSlideImage(f))}catch{bad++}}
+  if(!got.length){toast('Could not load that image');return}
+  /* each one lands a little further along, so none hides another */
+  const L=ownImgs(p),d=K.start();got.forEach(id=>{const k=L.length%6*70;L.push({id,...d,cx:Math.min(K.w()-60,d.cx+k),cy:Math.min(K.h()-60,d.cy+k)})});
+  if(K.post()!==p){kind==='cover'?thSave():save();return}
+  pickImg(kind,L.length-1);K.commit();renderImgs(kind);openSec(K.sec);
+  toast((got.length===1?'Image added':got.length+' images added')+(bad?', '+bad+' couldn\u2019t be loaded':'')+'. Drag to move.');
+}
+const addSlideImage=f=>addImages('carousel',[f]);
+function removeImg(kind,i){
+  const K=IMG[kind],p=K.post(),was=[...imgsOf(p)];ownImgs(p).splice(i,1);if(!p.imgs.length)delete p.imgs;picked=null;imgSel[kind]={on:p.id,i:Math.max(0,i-1)};K.commit();renderImgs(kind);
+  toast('Image removed','Undo',()=>{delete p.img;p.imgs=was;if(K.post()===p)pickImg(kind,i);K.commit();renderImgs(kind)});
+}
+function renderImgs(kind){
+  const K=IMG[kind],p=K.post(),L=imgsOf(p),box=$(K.root),i=selImg(kind);box.innerHTML='';imgTilts[kind]=null;if(kind==='carousel')imgStatus();
+  if(kind==='cover')box.append(el('p','psub-t','More images'));
+  const choose=()=>$(K.file).click();
+  if(!L.length){const e=el('div','img-empty'),b=el('button','btn sm','Add images');b.type='button';b.onclick=choose;
+    e.append(b,el('span','hint',kind==='cover'?'Logos, stickers or cut-outs, anywhere on the cover.':'Pick one or several. A PNG with a transparent background works best for cut-outs.'));box.append(e);return}
+  const tiles=el('div','img-tiles');
+  L.forEach((im,k)=>{const b=el('button','img-tile'+(k===i?' on':''));b.type='button';b.setAttribute('aria-label','Image '+(k+1)+' of '+L.length);b.setAttribute('aria-pressed',k===i);
+    const cv=el('canvas');cv.width=cv.height=112;const bm=photoFor(im.id);if(bm&&bm.width){const s=Math.min(104/bm.width,104/bm.height),w=bm.width*s,h=bm.height*s;cv.getContext('2d').drawImage(bm,(112-w)/2,(112-h)/2,w,h)}
+    b.append(cv);b.onclick=()=>{pickImg(kind,k);K.draw();renderImgs(kind);const n=box.querySelectorAll('.img-tile')[k];if(n)n.focus({preventScroll:true})};tiles.append(b)});
+  const plus=el('button','img-tile add','+');plus.type='button';plus.setAttribute('aria-label','Add more images');plus.title='Add more images';plus.onclick=choose;tiles.append(plus);box.append(tiles);
+  const im=L[i],pct=()=>Math.round(im.w/K.w()*100),f=el('div','field');f.innerHTML='<label>Size <span></span></label><input type="range" min="5" max="150" step="1" aria-label="Image size">';
+  const r=f.querySelector('input'),v=f.querySelector('label span');r.value=pct();v.textContent=pct()+'%';
+  r.oninput=()=>{ownImgs(p);im.w=Math.round(K.w()*r.value/100);v.textContent=r.value+'%';pickImg(kind,i);K.commit()};box.append(f);
+  const row=el('div','step-row'),tl=stepper('Image tilt in degrees',{get:()=>im.rot||0,set:d=>{im.rot=d;pickImg(kind,i);K.commit()},step:1,min:-180,max:180});row.append(el('span',null,'Tilt'),tl);box.append(row);imgTilts[kind]=tl;
+  const acts=el('div','img-acts'),link=(txt,fn,off)=>{const b=el('button','link-btn',txt);b.type='button';b.disabled=!!off;b.onclick=fn;acts.append(b)};
+  const move=d=>()=>{const A=ownImgs(p);[A[i],A[i+d]]=[A[i+d],A[i]];pickImg(kind,i+d);K.commit();renderImgs(kind)};
+  link('Center',()=>{im.cx=K.w()/2;pickImg(kind,i);K.commit()});
+  if(L.length>1){link('Forward',move(1),i===L.length-1);link('Back',move(-1),i===0)}
+  link('Remove',()=>removeImg(kind,i));box.append(acts);
+}
+const renderImg=()=>renderImgs('carousel');
+for(const kind of Object.keys(IMG))$(IMG[kind].file).onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)addImages(kind,f)};
 (function(){
   const cv=$('#canvas');let drag=null,raf=0;
   const pt=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*1080/r.width,y:(e.clientY-r.top)*1350/r.height}};
-  const imgBox=s=>{const im=s.img;if(!im)return null;const bm=photoFor(im.id);const h=bm?im.w*bm.height/bm.width:im.w;return {x0:im.cx-im.w/2,y0:im.cy-h/2,x1:im.cx+im.w/2,y1:im.cy+h/2,tilt:im.rot||0,px:im.cx,py:im.cy}};
   const inB=(b,p,pad)=>b&&p.x>=b.x0-pad&&p.x<=b.x1+pad&&p.y>=b.y0-pad&&p.y<=b.y1+pad;
   const shown=s=>new Set(activeFields(s).map(([k])=>k));
   const inT=(b,p,pad)=>inB(b,toBox(p,b),pad);
   const hitAt=(s,p)=>{const ok=shown(s);let best=null,ba=Infinity;
     for(const [k,b] of Object.entries(CANVAS_BOXES)){if(!ok.has(k)||!inT(b,p,12))continue;const a=(b.x1-b.x0)*(b.y1-b.y0);if(a<ba){ba=a;best=k}}
     if(best)return {kind:'text',key:best};
-    if(inT(imgBox(s),p,0))return {kind:'img'};return null};
+    const i=imgAt(s,p);return i<0?null:{kind:'img',i}};
   /* snap the moving box to the slide centre, the side margins, and the edges/centres of the other pieces */
   const snap=(box,skip,s)=>{
     const vx=[540,96,984],hy=[675,96,1254];
     for(const [k,b] of Object.entries(CANVAS_BOXES)){if(k===skip)continue;vx.push(b.x0,(b.x0+b.x1)/2,b.x1);hy.push(b.y0,(b.y0+b.y1)/2,b.y1)}
-    const ib=skip==='__img'?null:imgBox(s);if(ib){vx.push((ib.x0+ib.x1)/2,ib.x0,ib.x1);hy.push((ib.y0+ib.y1)/2,ib.y0,ib.y1)}
+    for(const [i,m] of imgsOf(s).entries()){if(skip===i)continue;const ib=imgBoxOf(m);vx.push((ib.x0+ib.x1)/2,ib.x0,ib.x1);hy.push((ib.y0+ib.y1)/2,ib.y0,ib.y1)}
     return snapBox(box,vx,hy,cv,1080);
   };
-  cv.addEventListener('pointerdown',e=>{const s=current(),p=pt(e),h=hitAt(s,p);if(!h){unpick();return}picked={on:s.id,kind:h.kind,key:h.key};
-    if(h.kind==='img')drag={kind:'img',p,cx:s.img.cx,cy:s.img.cy,box:imgBox(s),moved:false};
+  cv.addEventListener('pointerdown',e=>{const s=current(),p=pt(e),h=hitAt(s,p);if(!h){unpick();return}if(h.kind==='img'){pickImg('carousel',h.i);renderImg()}else picked={on:s.id,kind:h.kind,key:h.key};
+    if(h.kind==='img'){const im=imgsOf(s)[h.i];drag={kind:'img',i:h.i,im,p,cx:im.cx,cy:im.cy,box:imgBoxOf(im),moved:false}}
     else{const P=(s.pos||{})[h.key]||{};drag={kind:'text',key:h.key,p,dx:P.dx||0,dy:P.dy||0,box:{...CANVAS_BOXES[h.key]},moved:false}}
     cv.setPointerCapture(e.pointerId);e.preventDefault()});
   cv.addEventListener('pointermove',e=>{
@@ -3856,14 +3900,14 @@ $('#imgCenter').onclick=()=>{const s=current();if(!s.img)return;s.img.cx=540;sav
     if(!drag){cv.style.cursor=hitAt(s,p)?'move':'';return}
     let mx=p.x-drag.p.x,my=p.y-drag.p.y;if(!drag.moved&&Math.hypot(mx,my)<4)return;drag.moved=true;
     if(e.altKey)GUIDES=[];
-    const b=drag.box,sn=e.altKey?{ax:0,ay:0,g:[]}:snap({x0:b.x0+mx,y0:b.y0+my,x1:b.x1+mx,y1:b.y1+my,tilt:b.tilt},drag.kind==='img'?'__img':drag.key,s);
+    const b=drag.box,sn=e.altKey?{ax:0,ay:0,g:[]}:snap({x0:b.x0+mx,y0:b.y0+my,x1:b.x1+mx,y1:b.y1+my,tilt:b.tilt},drag.kind==='img'?drag.i:drag.key,s);
     mx+=sn.ax;my+=sn.ay;GUIDES=sn.g;
-    if(drag.kind==='img'){s.img.cx=Math.round(Math.max(0,Math.min(1080,drag.cx+mx)));s.img.cy=Math.round(Math.max(0,Math.min(1350,drag.cy+my)))}
+    if(drag.kind==='img'){drag.im.cx=Math.round(Math.max(0,Math.min(1080,drag.cx+mx)));drag.im.cy=Math.round(Math.max(0,Math.min(1350,drag.cy+my)))}
     else{s.pos=s.pos||{};s.pos[drag.key]={dx:Math.round(drag.dx+mx),dy:Math.round(drag.dy+my)}}
     cancelAnimationFrame(raf);raf=requestAnimationFrame(renderCanvas);
   });
   const end=()=>{if(!drag)return;const d=drag;drag=null;GUIDES=[];if(d.moved||d.kind==='img')leaveField();
-    if(!d.moved){renderCanvas();if(d.kind==='text'){openSec('v3-text');const ta=document.getElementById('f_'+d.key);if(ta){ta.focus();ta.scrollIntoView({block:'center',behavior:'smooth'})}}return}
+    if(!d.moved){renderCanvas();if(d.kind==='img')openSec('ed-image2');if(d.kind==='text'){openSec('v3-text');const ta=document.getElementById('f_'+d.key);if(ta){ta.focus();ta.scrollIntoView({block:'center',behavior:'smooth'})}}return}
     save();renderCanvas();refreshActiveThumb();renderPosReset()};
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 })();
@@ -3872,7 +3916,6 @@ $('#posReset').onclick=()=>{const s=current(),was=s.pos;delete s.pos;save();rend
 
 $('#undoBtn').onclick=$('#thUndo').onclick=undo;$('#redoBtn').onclick=$('#thRedo').onclick=redo;
 document.querySelectorAll('.hist button').forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
-imgTilt=stepper('Image tilt in degrees',{get:()=>(current().img||{}).rot||0,set:v=>{const s=current();if(!s.img)return;s.img.rot=v;save();renderCanvas();refreshActiveThumb()},step:1,min:-180,max:180});$('#imgTilt').append(imgTilt);
 tiltHandle($('#canvas'),renderCanvas,()=>{save();renderCanvas();refreshActiveThumb()});
 /* ---------- Boot ---------- */
 renderEditor();
@@ -4014,7 +4057,7 @@ function paintThumb(cv,t,k=1,screen=false){
   const {w:TW,h:TH}=thDims(t);
   if(cv.width!==TW*k)cv.width=TW*k;if(cv.height!==TH*k)cv.height=TH*k;
   const c=cv.getContext('2d');c.setTransform(k,0,0,k,0,0);
-  const L=thLook(t);thBackground(c,L,TW,TH);thFrames(c,t,L,screen);thText(c,t,L);
+  const L=thLook(t);thBackground(c,L,TW,TH);thFrames(c,t,L,screen);drawSlideImage(c,t);thText(c,t,L);
   const g=thDims(t).grid;
   if(screen&&g&&thShowGrid){c.save();
     const band=(y0,y1)=>{c.fillStyle='rgba(250,156,132,.30)';c.fillRect(0,y0,TW,y1-y0);c.strokeStyle='rgba(170,60,40,.55)';c.setLineDash([16,12]);c.lineWidth=3;c.beginPath();c.moveTo(0,y0===0?y1:y0);c.lineTo(TW,y0===0?y1:y0);c.stroke()};
@@ -4023,13 +4066,13 @@ function paintThumb(cv,t,k=1,screen=false){
     c.fillText('Hidden on your profile grid',TW/2,g[0]/2);c.fillText('Hidden on your profile grid',TW/2,TH-(TH-g[1])/2);c.restore()}
 }
 let thShowGrid=true;
-async function thPreload(){const ids=thumbs.list.flatMap(t=>(t.slots||[]).map(s=>s&&s.id).concat(t.bg&&t.bg.photoId)).filter(Boolean);
+async function thPreload(){const ids=thumbs.list.flatMap(t=>(t.slots||[]).map(s=>s&&s.id).concat(t.bg&&t.bg.photoId,imgsOf(t).map(m=>m.id))).filter(Boolean);
   await Promise.all(ids.map(async id=>{if(photoCache.get(id)&&photoCache.get(id)!=='loading')return;try{const b=await getFont(id);if(b)photoCache.set(id,await createImageBitmap(b))}catch{}}))}
 
 /* ---------- UI ---------- */
 function thDraw(){
   const t=thCur(),reel=t.format==='reel',D=thDims(t);paintThumb($('#thCanvas'),t,1,true);TH_BOXES={...RICH_BOXES};TH_INFO={...RICH_INFO};syncSizes('#thumbs');growAll();
-  drawPick($('#thCanvas'));
+  drawPick($('#thCanvas'));syncImgTilt('cover');
   if(TH_GUIDES.length){const c=$('#thCanvas').getContext('2d');c.save();c.strokeStyle='#E0604A';c.lineWidth=4;c.setLineDash([10,7]);TH_GUIDES.forEach(g=>{c.beginPath();if(g.v!=null){c.moveTo(g.v,0);c.lineTo(g.v,D.h)}else{c.moveTo(0,g.h);c.lineTo(D.w,g.h)}c.stroke()});c.restore()}
   $('#thPosReset').classList.toggle('hidden',!(t.pos&&Object.keys(t.pos).length));
   $('#thFrameWrap').classList.toggle('reel',reel);
@@ -4054,7 +4097,7 @@ function thSegs(){
   $('#thLayout').replaceChildren(...coverTiles[kind].map(([v,name,svg])=>{const b=tile(name,wire(ww,wh,svg),t.layout===v,null);b.dataset.v=v;return b}));
   $('#thCopySize').textContent=kind==='reel'?'Copy to YouTube size':'Copy to Reel size';
   thTitleBar();$('#thLookStatus').textContent=t.set==='cutout'?'Bold take':'Explainer';$('#thBgStatus').textContent={template:'Template',color:'Color',photo:'Photo'}[(t.bg||{}).mode||'template'];
-  const have=(t.slots||[]).slice(0,thFramesOf(t).length).filter(s=>s&&s.id).length;$('#thImgStatus').textContent=have?(have===1?'Added':have+' added'):'None';
+  thImgCount();
   $('#thGridRow').classList.toggle('hidden',t.format!=='reel');
   $('#thGridToggle').checked=thShowGrid;
   $('#thHint').textContent=t.format==='reel'?'Click the frame to add your photo. Keep text and faces out of the shaded bands.':'Click the frame to add your photo.';
@@ -4079,6 +4122,7 @@ function thImages(){
     row.onclick=e=>{if(e.target.closest('button,input'))return;thSel=i;thImages();thDraw()};
     box.append(row);
   });
+  renderImgs('cover');
 }
 $('#thPosReset').onclick=()=>{const t=thCur(),was=t.pos;delete t.pos;thSave();thDraw();thRail();toast('Text moved back to the layout','Undo',()=>{t.pos=was;thSave();thDraw();thRail()})};
 /* the cover's name is its headline */
@@ -4179,14 +4223,19 @@ async function exportCover(){const b=$('#downloadAll');if(b.disabled)return;b.di
   const tHit=q=>{let best=null,ba=Infinity;for(const [k,b] of Object.entries(TH_BOXES)){const p=toBox(q,b);if(p.x<b.x0-12||p.x>b.x1+12||p.y<b.y0-12||p.y>b.y1+12)continue;const a=(b.x1-b.x0)*(b.y1-b.y0);if(a<ba){ba=a;best=k}}return best};
   const tSnap=(box,skip,t)=>{const D=thDims(t),vx=[D.w/2,80,D.w-80],hy=[D.h/2,60,D.h-60];
     for(const [k,b] of Object.entries(TH_BOXES)){if(k===skip)continue;vx.push(b.x0,(b.x0+b.x1)/2,b.x1);hy.push(b.y0,(b.y0+b.y1)/2,b.y1)}
+    for(const [i,m] of imgsOf(t).entries()){if(skip===i)continue;const b=imgBoxOf(m);vx.push(b.x0,(b.x0+b.x1)/2,b.x1);hy.push(b.y0,(b.y0+b.y1)/2,b.y1)}
     for(const f of thFramesOf(t)){vx.push(f.x,f.x+f.w/2,f.x+f.w);hy.push(f.y,f.y+f.h/2,f.y+f.h)}
     return snapBox(box,vx,hy,cv,D.w)};
-  cv.addEventListener('pointerdown',e=>{const p=pt(e),k=tHit(p);if(!k){unpick();return}const t=thCur();picked={on:t.id,kind:'text',key:k};const P=(t.pos||{})[k]||{};
+  cv.addEventListener('pointerdown',e=>{const p=pt(e),k=tHit(p),t=thCur(),n=k?-1:imgAt(t,p);
+    if(n>=0){pickImg('cover',n);renderImgs('cover');const im=imgsOf(t)[n];td={im,key:n,p,cx:im.cx,cy:im.cy,box:imgBoxOf(im),moved:false};cv.setPointerCapture(e.pointerId);e.stopImmediatePropagation();e.preventDefault();thDraw();return}
+    if(!k){unpick();return}picked={on:t.id,kind:'text',key:k};const P=(t.pos||{})[k]||{};
     td={key:k,p,dx:P.dx||0,dy:P.dy||0,box:{...TH_BOXES[k]},moved:false};cv.setPointerCapture(e.pointerId);e.stopImmediatePropagation();e.preventDefault()});
   cv.addEventListener('pointermove',e=>{if(!td)return;const t=thCur(),p=pt(e);let mx=p.x-td.p.x,my=p.y-td.p.y;if(!td.moved&&Math.hypot(mx,my)<4)return;td.moved=true;
     const b=td.box,sn=e.altKey?{ax:0,ay:0,g:[]}:tSnap({x0:b.x0+mx,y0:b.y0+my,x1:b.x1+mx,y1:b.y1+my,tilt:b.tilt},td.key,t);mx+=sn.ax;my+=sn.ay;TH_GUIDES=sn.g;
+    if(td.im){const D=thDims(t);td.im.cx=Math.round(Math.max(0,Math.min(D.w,td.cx+mx)));td.im.cy=Math.round(Math.max(0,Math.min(D.h,td.cy+my)));thDraw();e.stopImmediatePropagation();return}
     t.pos=t.pos||{};t.pos[td.key]={dx:Math.round(td.dx+mx),dy:Math.round(td.dy+my)};thDraw();e.stopImmediatePropagation()});
-  const tEnd=()=>{if(!td)return;const d=td;td=null;TH_GUIDES=[];if(d.moved)leaveField();
+  const tEnd=()=>{if(!td)return;const d=td;td=null;TH_GUIDES=[];if(d.moved||d.im)leaveField();
+    if(!d.moved&&d.im){thDraw();openSec('v3-th-image');return}
     if(!d.moved){const ta=$('#'+{label:'thLabel',title:'thTitle',bottom:'thBottom'}[d.key]);if(ta){ta.focus();ta.scrollIntoView({block:'center',behavior:'smooth'})}thDraw();return}
     thSave();thDraw();thRail()};
   cv.addEventListener('pointerup',tEnd);cv.addEventListener('pointercancel',tEnd);
@@ -4197,7 +4246,7 @@ async function exportCover(){const b=$('#downloadAll');if(b.disabled)return;b.di
   cv.addEventListener('pointermove',e=>{if(!d)return;const p=turn(pt(e),-(d.sl.rot||0),d.p.x,d.p.y),g=thImgGeom(d.f,d.bm,d.sl);
     d.sl.ox=g.mx?Math.max(-1,Math.min(1,d.ox+(p.x-d.p.x)/g.mx)):0;d.sl.oy=g.my?Math.max(-1,Math.min(1,d.oy+(p.y-d.p.y)/g.my)):0;thDraw()});
   const end=()=>{if(d){d=null;thSave();thRail()}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
-  cv.addEventListener('pointermove',e=>{if(d||td)return;const p=pt(e);cv.style.cursor=tHit(p)?'move':hit(p)>=0?'grab':'default'});
+  cv.addEventListener('pointermove',e=>{if(d||td)return;const p=pt(e);cv.style.cursor=tHit(p)||imgAt(thCur(),p)>=0?'move':hit(p)>=0?'grab':'default'});
 })();
 
 /* registered last, but it listens first (capture) */

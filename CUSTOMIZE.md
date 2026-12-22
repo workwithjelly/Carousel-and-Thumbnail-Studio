@@ -16,7 +16,8 @@ The whole studio is one file: HTML, CSS and JavaScript together. Slides are draw
 - **`stepper()`**: the − number + control. **`styleBar()`** is the strip of three under a text field; **`activate()`** makes sure only the text you're working on shows it, and **`applyStyleAll()`** is the Apply to all slides button.
 - **Undo:** `save()` and `thSave()` call `remember()`, which keeps the last 100 steps per post while the studio is open. Any change that ends in one of those two saves can be undone.
 - **`studioKeys()`** holds the keyboard shortcuts, and the `copy`, `cut` and `paste` listeners sit right after it.
-- **Tilt** is in degrees: `styles[field].tilt` for text, `img.rot` for a slide image and `slots[i].rot` for a cover photo. `rotateAt()` applies it when drawing, `toBox()` undoes it when finding what you clicked, and `tiltHandle()` is the round handle.
+- **Tilt** is in degrees: `styles[field].tilt` for text, `imgs[i].rot` for an image and `slots[i].rot` for a cover photo. `rotateAt()` applies it when drawing, `toBox()` undoes it when finding what you clicked, and `tiltHandle()` is the round handle.
+- **Images** are a list, `imgs`, on each slide and cover, from back to front: `{id, cx, cy, w, rot}`. Always read them with `imgsOf()` and change them through `ownImgs()`, because older posts have a single `img` instead. `renderImgs()` draws the panel for both.
 - **`snapBox()`** does the snapping. Its `reach` is how close a piece must be, in screen pixels.
 
 ### Pasting a plan
@@ -84,7 +85,7 @@ These are what make the two built-in sets feel designed rather than templated. K
 
 Open `index.html` in a browser and check, for every slide type in every set:
 - long and short headlines (text should shrink to fit, never overlap)
-- a slide with an image and one without
+- a slide with several images, one with a single image, and one without
 - a color background and a photo background
 - the export: a ZIP of PNGs, the PDF, and a thumbnail JPG
 - a pasted plan, with and without layout names

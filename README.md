@@ -95,7 +95,8 @@ Fonts and colors can be changed in both, so pick by what you're saying, not by t
 - **Paste a plan** and get the whole carousel, or start blank. Use Add slide → Paste more slides to add to one you've started.
 - **Two built-in template sets** (Explainer and Bold take), each with a cover, four content layouts (Point, Idea + in practice, Big statement, Point + image) and a Where I'd start closing slide (as a list or as text).
 - **Up to 20 slides** per carousel. Drag to reorder, duplicate, or delete.
-- **Move anything:** drag text and images on the slide (and text on covers). Pieces snap to the center, the margins and each other, with a guide line to show it. Hold Option/Alt to move freely, or nudge with the arrow keys.
+- **Add as many images as you want** to a slide or a cover, one at a time or several at once. Click one to size, tilt, reorder or remove it.
+- **Move anything:** drag text and images on slides and covers. Pieces snap to the center, the margins and each other, with a guide line to show it. Hold Option/Alt to move freely, or nudge with the arrow keys.
 - **Tilt anything:** click a piece of text, an image or a cover photo, then turn the round handle. It straightens itself near 0, and Shift turns in steps of 15°. You can also type an exact angle.
 - **Highlight a word:** select it and click Highlight. The same pop-up has bold, underline, size and color. Shortcuts: Cmd/Ctrl + I to highlight, B for bold, U for underline.
 - **My posts:** every carousel, Reel cover and thumbnail you've made, in one place. Open, duplicate or delete them.
