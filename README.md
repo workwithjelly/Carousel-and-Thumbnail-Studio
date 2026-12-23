@@ -98,7 +98,7 @@ Fonts and colors can be changed in both, so pick by what you're saying, not by t
 - **Two built-in template sets** (Explainer and Bold take), each with a cover, a Content slide (one block of text or two sections) and a Closing slide (a list or text).
 - **Up to 20 slides** per carousel. Drag to reorder, duplicate, or delete.
 - **Add as many images as you want** to a slide or a cover, one at a time or several at once. Click one to size, tilt, reorder or remove it.
-- **One text toolbar above the canvas:** font, size, color, highlight, bold, italic, underline, spacing and tilt. Click text to style the whole box, click a word again to style only that word (Shift-click for more), and double-click to type. Cmd/Ctrl + B, I, U work too.
+- **One text toolbar above the canvas:** font, size, color, highlight, bold, italic, underline, alignment (left, center, right), indent, spacing and tilt. Click text to style the whole box, click a word again to style only that word (Shift-click for more), and double-click to type. Cmd/Ctrl + B, I, U work too.
 - **Text tab:** an outline of every piece of text on the slide, in reading order and in its own font, with a word count. Click a row to pick that text, double-click to type. Empty text the layout can show has an Add link, and New text adds your own headline or body text anywhere.
 - **Photos tab:** choose where the photo goes, then pick it from your photos. It can sit loose on the slide, or behind your words as one photo, side by side, top and bottom, or in four. Covers also have In the frame. Photos you upload stay there to reuse, and you can drop files straight onto the tab.
 - **Stickers tab:** save PNGs once, then click to add them to any slide or cover.

@@ -17,6 +17,8 @@ The whole studio is one file: HTML, CSS and JavaScript together. Slides are draw
 - **Undo:** `save()` and `thSave()` call `remember()`, which keeps the last 100 steps per post while the studio is open. Any change that ends in one of those two saves can be undone.
 - **`studioKeys()`** holds the keyboard shortcuts, and the `copy`, `cut` and `paste` listeners sit right after it.
 - **Photo placement choices** are listed in `PLACES`, and `placeArt()` draws the little slide for each one.
+- **Alignment and indent** are `styles[field].align` (`left`, `center`, `right`) and `styles[field].indent` (pixels on the slide, in steps of `INDENT`). `rich()` applies both.
+- **Selected and focused borders** in the studio use one color, `--sel`.
 - **Tilt** is in degrees: `styles[field].tilt` for text, `imgs[i].rot` for an image and `slots[i].rot` for a cover photo. `rotateAt()` applies it when drawing, `toBox()` undoes it when finding what you clicked, and `tiltHandle()` is the round handle.
 - **Images** are a list, `imgs`, on each slide and cover, from back to front: `{id, cx, cy, w, rot}`. Always read them with `imgsOf()` and change them through `ownImgs()`, because older posts have a single `img` instead. `renderImgs()` draws the panel for both.
 - **`snapBox()`** does the snapping. Its `reach` is how close a piece must be, in screen pixels.
