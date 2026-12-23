@@ -1216,6 +1216,47 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
 .pop-h{margin:20px 0 8px!important;padding-top:16px;border-top:1px solid var(--line)}
 .ctx-pop .set-card{margin-bottom:4px}
 .ctx-pop .layout-picker{margin:14px 0 0}
+/* ---------- The text toolbar ---------- */
+.ctx-bar,#thumbs .ctx-bar{max-width:780px;min-height:46px;position:relative;z-index:20;border-radius:14px;container-type:inline-size}
+.ctx-btn,.tool-btn{border-radius:9px}
+.tool{flex:1;min-width:0;display:flex;align-items:center;padding-left:8px;margin-left:4px;border-left:1px solid var(--line)}
+.tool .ctx-hint{margin-left:4px}
+.tool .hidden{display:none!important}
+.tool-set{display:flex;align-items:center;gap:2px;min-width:0;flex:1}
+.tool-set .ink-sep{height:20px;margin:0 5px;flex:none}
+.tool-btn{position:relative;width:32px;height:32px;padding:0;border:0;background:transparent;display:grid;place-items:center;font:600 15px var(--sans);color:var(--forest);cursor:pointer;flex:none}
+.tool-btn:hover,.tool-btn[aria-expanded="true"]{background:#F0EEE8}
+.tool-btn[aria-pressed="true"]{background:#E3DFD3}
+.tool-btn:disabled{opacity:.45;cursor:default}
+.tool-btn .i{width:18px;height:18px}
+.tool-btn.fb{font-weight:800}.tool-btn.fi{font:italic 500 19px "EB Garamond",Georgia,serif}.tool-btn.fu{text-decoration:underline;text-underline-offset:3px}
+.tool-font{width:136px;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 8px 0 11px;font:500 13.5px var(--sans);border:1px solid var(--line)}
+.tool-font span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tool-font .chev{width:14px;height:14px;flex:none}
+.tool .stepper{height:32px;border:1px solid var(--line);border-radius:9px;margin-left:5px}
+.tool-ink .i{width:17px;height:17px;margin-top:-6px}
+.tool-ink .bar{position:absolute;left:8px;right:8px;bottom:5px;height:4px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.tool-ink .bar.off{background:linear-gradient(to top right,#fff 44%,#C2553C 44% 56%,#fff 56%)!important}
+.tool-pop{width:270px;padding:14px 16px}.tool-pop.right{left:auto;right:0}
+.pop-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.pop-top .psub-t{margin:0!important}
+.tool-pop .psub-t{margin:0 0 10px}.tool-pop .hint{display:block;margin:10px 0 0;font-size:12px;color:#7A837C}
+.tool-pop .ink-swatches{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tool-pop .ink-swatch,.tool-pop .color-pick{width:24px;height:24px;border-radius:50%;flex:none}
+.tool-pop .ink-swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--forest)}
+.tool-pop .btn{margin-top:14px;width:100%}
+.font-list,.menu-list{display:flex;flex-direction:column;gap:2px;margin:-4px -6px}.font-list{max-height:280px;overflow:auto}
+.font-list button,.menu-list button{text-align:left;border:0;background:transparent;border-radius:8px;padding:9px 10px;font-size:16px;color:var(--forest);cursor:pointer}
+.font-list button:first-child,.menu-list button{font-size:13.5px}
+.font-list button:hover,.menu-list button:hover{background:#F0EEE8}.font-list button[aria-pressed="true"]{background:#E3DFD3}
+.menu-list .danger{color:#A8452E}
+.tool-row{display:flex;align-items:center;justify-content:space-between;font-size:13.5px;color:var(--forest);margin-bottom:8px}
+.sel-card.hidden{display:none}.sel-head strong{font:650 14px var(--sans);color:var(--forest)}.sel-head{align-items:baseline;margin-bottom:5px}.sel-head .sel-wc{margin:0}
+.sel-card>.sel-add:first-child{margin-top:0;padding-top:0;border-top:0}
+@container (max-width:775px){.has-text>.ctx-item>.ctx-btn b{display:none}}
+.has-text>.ctx-item>.ctx-btn b{display:none}
+@container (max-width:715px){.tool-font{width:104px}.tool{padding-left:5px}.tool-set .ink-sep{margin:0 2px}}
+@container (max-width:660px){.ctx-btn>span:not(.ctx-dot){display:none}.ctx-btn{padding:0 9px}}
+@container (max-width:540px){.tool-set{flex-wrap:wrap}}
+@media(max-width:760px){.ctx-bar,#thumbs .ctx-bar{container-type:normal;flex-wrap:wrap}.tool{flex-basis:100%;border-left:0;margin:0;padding:0}.tool-set{flex-wrap:wrap}.ctx-pop{max-width:calc(100vw - 40px)}.tool-pop,.tool-pop.right{z-index:80;position:fixed;left:12px;right:12px;top:auto;bottom:12px;width:auto}}
 </style>
 </head>
 <body>
@@ -1348,7 +1389,7 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
       </div>
 </div>
 
-</div></details></div></div><span class="ctx-hint">Click to style, double-click to type.</span></div>
+</div></details></div></div><div id="tool" class="tool" role="toolbar" aria-label="Text tools"></div></div>
     <div class="slide-wrap"><canvas id="sheet2" class="sheet b" width="540" height="675" aria-hidden="true"></canvas><canvas id="sheet1" class="sheet a" width="540" height="675" aria-hidden="true"></canvas>
     <div class="slide-frame"><canvas id="canvas" width="1080" height="1350" aria-label="Live preview of selected slide"></canvas><div id="gridCrop" class="grid-crop hidden" aria-hidden="true"><span></span><em>Hatched edges are hidden on your profile grid</em><span></span></div></div></div>
     <p id="fitBanner" class="fit-banner hidden" role="status"></p>
@@ -1412,7 +1453,7 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
       </div>
 </div>
 
-</div></details></div></div><span class="ctx-hint">Click to style, double-click to type.</span></div>
+</div></details></div></div><div id="thTool" class="tool" role="toolbar" aria-label="Text tools"></div></div>
     <div id="thFrameWrap" class="th-frame"><canvas id="thCanvas" width="1280" height="720" aria-label="Cover preview"></canvas></div>
     <div class="stage-foot"><span id="thHint"></span><label id="thGridRow" class="th-gridrow hidden"><input id="thGridToggle" type="checkbox" checked> Show profile grid crop</label></div>
   </main>
@@ -1630,10 +1671,10 @@ function parseRich(raw,propsAt){
   const t=String(raw||''),lines=[[]];let it=false,word=null;
   const push=(ch,idx)=>{
     const p=propsAt(idx),q=(p&&typeof p==='object')?p:{col:p};
-    const col=q.col,b=!!q.b,u=!!q.u,sc=q.sc||1;
+    const col=q.col,b=!!q.b,u=!!q.u,sc=q.sc||1,f=q.f||'',hl=q.hl||'',cm=!!q.cm;
     if(!word){word=[];word.s=idx;lines[lines.length-1].push(word)}word.e=idx+1;
     const last=word[word.length-1];
-    if(last&&last.it===it&&last.col===col&&last.b===b&&last.u===u&&last.sc===sc)last.text+=ch;else word.push({text:ch,it,col,b,u,sc});
+    if(last&&last.it===it&&last.col===col&&last.b===b&&last.u===u&&last.sc===sc&&last.f===f&&last.hl===hl&&last.cm===cm)last.text+=ch;else word.push({text:ch,it,col,b,u,sc,f,hl,cm});
   };
   for(let i=0;i<t.length;i++){
     const ch=t[i];
@@ -1645,13 +1686,13 @@ function parseRich(raw,propsAt){
   return lines;
 }
 function richSet(c,o,seg,size){
-  const italic=seg.it&&o.italicFont;
-  const fam=italic?o.italicFont:o.font;
+  const italic=seg.it&&o.italicFont&&!seg.f;
+  const fam=seg.f||(italic?o.italicFont:o.font);
   let w=italic?(o.italicWeight||o.weight):o.weight;
   if(seg.b)w=String(Math.min(800,(parseInt(w,10)||400)+300));
   size=size*(seg.sc||1);
   c.font=`${seg.it?'italic ':''}${w} ${size}px "${fam}", Georgia, serif`;
-  if('fontStretch' in c)c.fontStretch=(!italic&&o.stretch)?o.stretch:'normal';
+  if('fontStretch' in c)c.fontStretch=(!italic&&!seg.f&&o.stretch)?o.stretch:'normal';
   spacing(c,((italic?(o.italicTrack??o.track):o.track)||0)*size+'px');
 }
 function richWidth(c,o,word,size){let w=0;for(const s of word){richSet(c,o,s,size);w+=c.measureText(s.text).width}return w}
@@ -1738,8 +1779,8 @@ function tiltHandle(cv,redraw,commit){
   const end=e=>{if(!turning)return;turning=null;e.stopImmediatePropagation();cv.style.cursor='';leaveField();commit()};
   cv.addEventListener('pointerup',end,true);cv.addEventListener('pointercancel',end,true);
 }
-function unpick(){if(selKey){const k=openKind();if(k&&selKey[k]){selKey[k]=null;renderSelCard(k)}}if(!picked)return;picked=null;document.body.dataset.tab==='thumbs'?thDraw():renderCanvas()}
-function leaveField(){const a=document.activeElement;if(a&&a.matches('textarea,input'))a.blur();hideInkPop()}
+function unpick(){selection=null;thPick=null;if(selKey){const k=openKind();if(k&&selKey[k]){selKey[k]=null;renderSelCard(k)}}if(!picked)return;picked=null;document.body.dataset.tab==='thumbs'?thDraw():renderCanvas()}
+function leaveField(){const a=document.activeElement;if(a&&a.matches('textarea,input'))a.blur()}
 /* ---------- Undo and redo ---------- */
 /* One list per post, for as long as the studio is open. Quick changes in a row (typing, holding +) count as one step. */
 const HIST=new Map(),HIST_MAX=100;
@@ -1755,7 +1796,7 @@ function remember(kind){
 function histButtons(kind){const [u,r]=kind==='cover'?['#thUndo','#thRedo']:['#undoBtn','#redoBtn'];{const p=histPost(kind),h=p&&HIST.get(p.id);$(u).disabled=!h||!h.back.length;$(r).disabled=!h||!h.fwd.length}}
 function travel(from,to){
   const kind=openKind();if(!kind)return;remember(kind);const p=histPost(kind),h=HIST.get(p.id);if(!h||!h[from].length)return;
-  const was=h.now,f=document.activeElement,id=f&&f.matches('textarea')?f.id:'';h[to].push(was);h.now=h[from].pop();h.at=0;hideInkPop();picked=null;selection=null;
+  const was=h.now,f=document.activeElement,id=f&&f.matches('textarea')?f.id:'';h[to].push(was);h.now=h[from].pop();h.at=0;picked=picked&&picked.kind==='text'?picked:null;selection=null;
   const next=JSON.parse(h.now);
   if(kind==='cover'){for(const k of Object.keys(p))if(!(k in next))delete p[k];Object.assign(p,next,{updatedAt:Date.now()});thSel=0;thSave();thRender()}
   else{
@@ -1827,7 +1868,7 @@ let RICH_SCALE={head:1,text:1};
 let styling='title',RICH_STYLE={},RICH_INFO={},RICH_H=1350,CANVAS_INFO={},TH_INFO={};
 function noteInfo(key,v){const p=RICH_INFO[key];if(!p||v.sz>p.sz)RICH_INFO[key]=v}
 /* moved text: per-slide {key:{dx,dy}}; RICH_BOXES records where each text field was drawn (for dragging) */
-let RICH_WORDS={},CANVAS_WORDS={},TH_WORDS={},RICH_POS={},RICH_BOXES={},CANVAS_BOXES={},GUIDES=[],TH_BOXES={},TH_GUIDES=[];
+let RICH_SRC={},RICH_MK={},RICH_WORDS={},CANVAS_WORDS={},TH_WORDS={},RICH_POS={},RICH_BOXES={},CANVAS_BOXES={},GUIDES=[],TH_BOXES={},TH_GUIDES=[];
 /* A number with − and +: type it, tap, hold, or use the arrow keys. get() -> number, set(n) */
 function stepper(name,{get,set,step,min,max,dec=0}){
   const w=el('span','stepper'),i=el('input');w.setAttribute('role','group');w.setAttribute('aria-label',name);
@@ -1875,23 +1916,7 @@ function bumps(ctx,key){
   return Object.keys(B).find(k=>k!==key&&ctx.name(k)&&!B[k].tilt&&Math.min(a.x1,B[k].x1)-Math.max(a.x0,B[k].x0)>T&&Math.min(a.y1,B[k].y1)-Math.max(a.y0,B[k].y0)>T)||'';
 }
 /* the quiet strip under the text you're working on: size, line and letter spacing, then two small links */
-function styleBar(ctx,key,label,all){
-  const w=el('div','size-box style-bar'),grid=el('div','style-grid'),acts=el('div','style-acts'),cell=(name,s)=>{const c=el('div','style-cell');c.append(s,el('span',null,name));c.title=s.getAttribute('aria-label');grid.append(c);return s};
-  const size=cell('Size',stepper(label+' size',{get:()=>sizeOf(ctx,key),set:v=>setStyle(ctx,key,{size:v}),step:sizeStep,min:SIZE_MIN,max:SIZE_MAX}));size.classList.add('is-size');
-  const line=cell('Lines',stepper(label+' line spacing',{get:()=>(ctx.info()[key]||{}).lead||1,set:v=>setStyle(ctx,key,{lead:v}),step:.05,min:.5,max:2.4,dec:2}));
-  const lets=cell('Letters',stepper(label+' letter spacing',{get:()=>trackOf(ctx,key)*100,set:v=>setStyle(ctx,key,{track:v/100}),step:1,min:-10,max:20}));
-  const tl=cell('Tilt',stepper(label+' tilt in degrees',{get:()=>tiltOf(ctx.post(),key),set:v=>{putTilt(ctx.post(),key,v);ctx.redraw()},step:1,min:-180,max:180}));
-  if(all){const b=el('button','link-btn style-all','Apply to all slides');b.type='button';b.title='Give this text the same size, spacing and color on every slide';b.onclick=()=>applyStyleAll(key,label);acts.append(b)}
-  const reset=el('button','link-btn style-reset','Reset');reset.type='button';reset.title='Go back to the layout’s own size, spacing, tilt and color';reset.setAttribute('aria-label','Reset '+label.toLowerCase()+' size and spacing');reset.onclick=()=>resetStyle(ctx,key);acts.append(reset);
-  w.append(grid,acts);
-  w.sync=()=>{const p=ctx.post(),i=ctx.info()[key];w.classList.toggle('hidden',!i);if(!i)return;[size,line,lets,tl].forEach(x=>x.sync());
-    reset.classList.toggle('off',!isStyled(p,key));acts.classList.toggle('hidden',!all&&!isStyled(p,key));
-    const f=w.closest('.field');if(!f)return;let n=f.querySelector('.size-cap');
-    const hit=bumps(ctx,key),msg=hit?'This runs into the '+ctx.name(hit).replace(/ \(.*/,'').toLowerCase()+'. Make one smaller, or drag it out of the way.':i.capped?'That’s the biggest it goes here. Use fewer words to go bigger.':'';
-    if(msg){if(!n){n=el('span','hint size-cap');f.append(n)}if(n.textContent!==msg)n.textContent=msg}else if(n)n.remove()};
-  return w;
-}
-function syncSizes(scope){document.querySelectorAll(scope+' .size-box').forEach(b=>b.sync&&b.sync())}
+function syncSizes(scope){if(window.__libsReady)syncTool(scope==='#thumbs'?'cover':'carousel')}
 /* One text is active at a time, and only that one shows its controls. While a click is under way the panel holds still,
    so the text box never moves from under the pointer. */
 let pressing=false,wanted=null;addEventListener('pointerdown',()=>{pressing=true},true);for(const ev of ['pointerup','pointercancel'])addEventListener(ev,()=>{setTimeout(()=>{pressing=false})},true);
@@ -1900,7 +1925,7 @@ function activate(field){
     field.parentElement.querySelectorAll('.field.styling').forEach(f=>f.classList.remove('styling'));field.classList.add('styling');
     if(panel)panel.scrollTop+=field.getBoundingClientRect().top-y;
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)all.forEach((f,i)=>{const d=was[i]-f.getBoundingClientRect().top;if(Math.abs(d)>1)f.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:180,easing:'ease-out'})});
-    placeInkPop();setTimeout(placeInkPop,200)};
+  };
   wanted=field;const wait=()=>{if(wanted!==field)return;if(pressing)setTimeout(wait,20);else go()};wait();
 }
 /* text boxes grow with their words (newer browsers do this in CSS) */
@@ -1919,17 +1944,25 @@ function rich(c,text,o){
   if(st.track!==undefined){const d=st.track-(RICH_SCALE[(o.scaleAs||(o.key==='title'?'head':'text'))+'Track']||0);o={...o,track:(o.track||0)+d,italicTrack:o.italicTrack===undefined?undefined:o.italicTrack+d}}
   if(own){const oy=o.y+((o.key&&RICH_POS[o.key]||{}).dy||0);o={...o,size:own,min:10,h:Math.max(o.h,o.anchor==='bottom'?oy-40:RICH_H-40-oy)}}
   let raw=String(text||'');if(o.upper)raw=raw.toUpperCase();
+  /* some lines are drawn all in italics, by wrapping them in asterisks: move their marks along with the text */
+  const src=o.key&&o.key!=='items'?String(RICH_SRC[o.key]||''):'',wrapped=!!src&&src[0]!=='*'&&raw[0]==='*'&&raw.length===src.length+2;
+  if(wrapped)o={...o,idxOff:-1,marks:(RICH_MK[o.key]||[]).map(m=>({...m,start:m.start+1,end:m.end+1}))};
+  else if(o.marks===undefined&&src&&raw.length===src.length)o={...o,marks:RICH_MK[o.key]};
+  if(st.font)o={...o,font:st.font,stretch:undefined,...(wrapped?{italicFont:st.font}:{})};
   if(!raw.replace(/\*/g,'').trim())return {top:o.y,bottom:o.y,height:0};
   const marks=o.marks||[];
-  const propsAt=i=>{let col=o.color,b=false,u=false,sc=1;for(const m of marks)if(i>=m.start&&i<m.end){if(m.color)col=m.color;if(m.b)b=true;if(m.u)u=true;if(m.size)sc=m.size}return {col,b,u,sc}};
+  const propsAt=i=>{let col=o.color,b=false,u=false,sc=1,f='',hl='',cm=false;for(const m of marks)if(i>=m.start&&i<m.end){if(m.color){col=m.color;cm=true}if(m.b)b=true;if(m.u)u=true;if(m.size)sc=m.size;if(m.font)f=m.font;if(m.hl)hl=m.hl}return {col,b,u,sc,f,hl,cm}};
   const paras=parseRich(raw,propsAt);
   const MP=o.key&&RICH_POS[o.key],dx=MP?(MP.dx||0):0,dy=MP?(MP.dy||0):0;let bx0=Infinity,bx1=-Infinity;
   const asc=.78,desc=.24;
   /* Highlight: the block wraps the whole letters plus any punctuation touching the word, and lines around it make room */
   const HT=.75,HB=.28,GAP=.09;
-  const isHl=(word,k)=>!!o.hl&&(word[k].it||(k>0&&/^[.,!?;:'"\u2019\u201d)]+$/.test(word[k].text)&&isHl(word,k-1)));
+  const byTpl=(word,k)=>!!o.hl&&!word[k].hl&&(word[k].it||(k>0&&/^[.,!?;:'"\u2019\u201d)]+$/.test(word[k].text)&&byTpl(word,k-1)));
+  /* a color someone picked wins over the template's own block; 'none' turns the template's block off */
+  const hlOf=(word,k)=>{const s=word[k];if(s.hl)return s.hl==='none'?null:{fill:s.hl,text:s.cm||contrast(s.col,s.hl)>=3?s.col:contrast('#003937',s.hl)>=contrast('#FFFCF7',s.hl)?'#003937':'#FFFCF7'};return byTpl(word,k)?o.hl:null};
+  const isHl=(word,k)=>!!hlOf(word,k),anyHl=!!o.hl||marks.some(m=>m.hl&&m.hl!=='none');
   const offsets=(L,sz)=>{
-    if(!o.hl)return L.lines.map((_,i)=>i*sz*o.lead);
+    if(!anyHl)return L.lines.map((_,i)=>i*sz*o.lead);
     /* side room where a block meets a neighbouring word (italic f and g reach outside their own width) */
     L.lines.forEach(ln=>ln.words.forEach((wd,k)=>{wd.pre=0;if(!k)return;const p=ln.words[k-1].word,a=isHl(p,p.length-1),b=isHl(wd.word,0);if(a===b)return;
       if(b){richSet(c,o,wd.word[0],sz);wd.pre=sz*.05+Math.max(0,c.measureText(wd.word[0].text).actualBoundingBoxLeft)}else wd.pre=sz*.05;ln.w+=wd.pre}));
@@ -1941,7 +1974,7 @@ function rich(c,text,o){
   let sz=o.size,L,off;
   for(;;){L=richLayout(c,o,paras,sz);off=offsets(L,sz);if((hOf(off,sz)<=o.h&&L.widest<=o.w)||sz<=o.min)break;sz-=2}
   const height=hOf(off,sz);
-  if(o.key)noteInfo(o.key,{sz,lead:o.lead,capped:!!own&&sz<own});
+  if(o.key)noteInfo(o.key,{sz,lead:o.lead,capped:!!own&&sz<own,font:wrapped?o.italicFont||o.font:o.font,color:o.color,allItalic:wrapped});
   lastFit={size:own?sz:o.size,sz,h:o.h,used:height,words:raw.replace(/\*/g,'').split(/\s+/).filter(Boolean).length};
   if(o.key)noteFit(o.key);
   const top=o.anchor==='bottom'?o.y-height:o.y;
@@ -1950,20 +1983,21 @@ function rich(c,text,o){
   const tilt=o.key&&(RICH_STYLE[o.key]||{}).tilt||0,xa=Math.min(...L.lines.map(lineX)),xb=Math.max(...L.lines.map(ln=>lineX(ln)+ln.w)),PV=RICH_GROUP||{x:(xa+xb)/2,y:top+dy+height/2};
   if(tilt&&!RICH_GROUP)rotateAt(c,tilt,PV.x,PV.y);
   // pass 1: every highlight block, before any text, so no block covers a neighbouring line
-  if(o.hl)L.lines.forEach((ln,i)=>{
+  if(anyHl)L.lines.forEach((ln,i)=>{
     const base=top+sz*asc+off[i]+dy,runs=[];let xx=lineX(ln),cur=null;
     ln.words.forEach(wd=>{xx+=wd.pre||0;wd.word.forEach((s,k)=>{richSet(c,o,s,sz);const m=c.measureText(s.text);
-      if(isHl(wd.word,k)){const a=xx-m.actualBoundingBoxLeft,b=xx+m.actualBoundingBoxRight;if(cur){cur.a=Math.min(cur.a,a);cur.b=Math.max(cur.b,b)}else cur={a,b}}
+      const H=hlOf(wd.word,k);if(cur&&H&&cur.fill!==H.fill){runs.push(cur);cur=null}
+      if(H){const a=xx-m.actualBoundingBoxLeft,b=xx+m.actualBoundingBoxRight;if(cur){cur.a=Math.min(cur.a,a);cur.b=Math.max(cur.b,b);cur.k=Math.max(cur.k,s.sc||1)}else cur={a,b,k:s.sc||1,fill:H.fill}}
       else if(cur){runs.push(cur);cur=null}
       xx+=m.width});xx+=L.sp});
     if(cur)runs.push(cur);
-    c.fillStyle=o.hl.fill;runs.forEach(r=>c.fillRect(Math.round(r.a-sz*.09),Math.round(base-sz*HT),Math.round(r.b-r.a+sz*.18),Math.ceil(sz*(HT+HB))));
+    runs.forEach(r=>{const z=sz*r.k;c.fillStyle=r.fill;c.fillRect(Math.round(r.a-z*.09),Math.round(base-z*HT),Math.round(r.b-r.a+z*.18),Math.ceil(z*(HT+HB)))});
   });
   L.lines.forEach((ln,i)=>{
     const base=top+sz*asc+off[i]+dy,x=lineX(ln);bx0=Math.min(bx0,x);bx1=Math.max(bx1,x+ln.w);
     // pass 2: text
     let xx=x;
-    ln.words.forEach(wd=>{xx+=wd.pre||0;const wx=xx;for(const [k,s] of wd.word.entries()){richSet(c,o,s,sz);c.fillStyle=isHl(wd.word,k)?o.hl.text:s.it&&o.itColor&&s.col===o.color?o.itColor:s.col;c.fillText(s.text,xx,base);const sw=c.measureText(s.text).width;
+    ln.words.forEach(wd=>{xx+=wd.pre||0;const wx=xx;for(const [k,s] of wd.word.entries()){richSet(c,o,s,sz);const H=hlOf(wd.word,k);c.fillStyle=H?H.text:s.it&&o.itColor&&s.col===o.color?o.itColor:s.col;c.fillText(s.text,xx,base);const sw=c.measureText(s.text).width;
       if(s.u){const ss=sz*(s.sc||1);c.fillRect(xx,base+ss*.1,sw,Math.max(2,ss*.055))}xx+=sw}
       if(wd.word.length&&wd.word[wd.word.length-1].u&&wd!==ln.words[ln.words.length-1]){const nx=ln.words[ln.words.indexOf(wd)+1];if(nx&&nx.word[0]&&nx.word[0].u){const ls=wd.word[wd.word.length-1],ss=sz*(ls.sc||1);c.fillStyle=ls.col;c.fillRect(xx,base+ss*.1,L.sp,Math.max(2,ss*.055))}}
       if(o.key&&wd.word.s!=null){const io=o.idxOff||0;(RICH_WORDS[o.key]=RICH_WORDS[o.key]||[]).push({s:wd.word.s+io,e:wd.word.e+io,x0:wx,x1:xx,y0:base-sz*asc,y1:base+sz*desc})}
@@ -2255,15 +2289,17 @@ function wrap(c,text,w,font,size,weight){
   }
   return out;
 }
-function richLine(c,line,x,y,color,marks){
+function richLine(c,line,x,y,color,marks,base){
   if(!marks||!marks.length){c.fillStyle=color;c.fillText(line.text,x,y);return}
-  let at=0;
-  while(at<line.text.length){
-    const match=marks.find(m=>line.map[at]>=m.start&&line.map[at]<m.end);
-    const shade=match?match.color:color;let end=at+1;
-    while(end<line.text.length){const next=marks.find(m=>line.map[end]>=m.start&&line.map[end]<m.end);if((next?next.color:color)!==shade)break;end++}
-    c.fillStyle=shade;c.fillText(line.text.slice(at,end),x+c.measureText(line.text.slice(0,at)).width,y);at=end;
-  }
+  const at=i=>marks.find(m=>line.map[i]>=m.start&&line.map[i]<m.end)||null,plain=c.font,runs=[];
+  for(let i=0,j;i<line.text.length;i=j){const m=at(i);j=i+1;while(j<line.text.length&&at(j)===m)j++;runs.push([line.text.slice(i,j),m||{}])}
+  const set=m=>{c.font=plain;if(base&&(m.b||m.font))c.font=fontStr(m.b?(/^italic /.test(base.weight)?'italic ':'')+'800':base.weight,base.sz,m.font||base.font)};
+  const k=base?base.sz:parseFloat((plain.match(/([\d.]+)px/)||[0,32])[1]);
+  for(const pass of [0,1]){let xx=x;for(const [txt,m] of runs){set(m);const w=c.measureText(txt).width,own=m.hl&&m.hl!=='none'?m.hl:'';
+    if(!pass){if(own){c.fillStyle=own;c.fillRect(xx-k*.06,y-k*.1,w+k*.12,k*1.12)}}
+    else{c.fillStyle=m.color||(own&&contrast(color,own)<3?(contrast('#003937',own)>=contrast('#FFFCF7',own)?'#003937':'#FFFCF7'):color);c.fillText(txt,xx,y);if(m.u)c.fillRect(xx,y+k*.92,w,Math.max(2,k*.055))}
+    xx+=w}}
+  c.font=plain;
 }
 function block(c,text,x,y,w,h,size,leading,font,weight,color,min=22,marks=[]){
   let sz=size,arr;
@@ -2306,7 +2342,7 @@ function demoShots(c,pack,role){
 /* ---------- Painting ---------- */
 const EXPORT_SCALE=2;
 function paint(canvas,slide,index,total,packId=state.pack,k=1){
-  RICH_SCALE=scaleOf(slide.scale);RICH_STYLE=slide.styles||{};RICH_INFO={};RICH_H=1350;RICH_POS=slide.pos||{};RICH_BOXES={};RICH_WORDS={};
+  RICH_SCALE=scaleOf(slide.scale);RICH_STYLE=slide.styles||{};RICH_INFO={};RICH_H=1350;RICH_POS=slide.pos||{};RICH_BOXES={};RICH_WORDS={};RICH_SRC=slide.content||{};RICH_MK=slide.marks||{};
   const c=canvas.getContext('2d'),pack=packs[packId],role=slide.role,o=slide.content,marks=slide.marks||{},look=resolveLook(slide,pack),{bg,ink,accent}=look;
   if(canvas.width!==1080*k)canvas.width=1080*k;
   if(canvas.height!==1350*k)canvas.height=1350*k;
@@ -2341,7 +2377,7 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
 function renderCanvas(){
   const r=measureFit(()=>paint($('#canvas'),current(),state.active+1,state.slides.length));
   CANVAS_BOXES={...RICH_BOXES};CANVAS_INFO={...RICH_INFO};CANVAS_WORDS={...RICH_WORDS};gridMarks();syncSizes('#editor');growAll();
-  drawPick($('#canvas'));syncImgTilt('carousel');
+  drawPick($('#canvas'));drawWords('carousel');syncImgTilt('carousel');
   if(GUIDES.length){const c=$('#canvas').getContext('2d');c.save();c.strokeStyle='#E0604A';c.lineWidth=4;c.setLineDash([10,7]);
     GUIDES.forEach(g=>{c.beginPath();if(g.v!=null){c.moveTo(g.v,0);c.lineTo(g.v,1350)}else{c.moveTo(0,g.h);c.lineTo(1080,g.h)}c.stroke()});c.restore()}
   showFit(r);renderGridCrop();
@@ -2411,10 +2447,9 @@ function renderPanel(){
     ta.onselect=()=>captureSelection(key,ta);
     ta.onkeyup=()=>captureSelection(key,ta);
     ta.onmouseup=()=>captureSelection(key,ta);
-    fmtKeys(ta,FMT_EDITOR);
     ta.oninput=()=>{adjustMarks(s,key,s.content[key]||'',ta.value);s.content[key]=ta.value;updWc();captureSelection(key,ta);save();renderCanvas();refreshActiveThumb()};
     if(unusedFields.has(key)){box.classList.add('unused');em.textContent='Your template’s design for this slide doesn’t show this field.'}
-    const foot=el('div','field-foot');if(em.textContent)foot.append(em);if(wc)foot.append(wc);if(isExtra(s,key)){const rm=el('button','link-btn x-remove','Remove');rm.type='button';rm.onclick=()=>removeExtra('carousel',key);foot.append(rm)}box.append(l,ta);if(foot.childNodes.length)box.append(foot);box.append(styleBar(CTX_SLIDE,key,label,!isExtra(s,key)));if(key===(styling in roles[s.role].fields?styling:'title'))box.classList.add('styling');box.addEventListener('focusin',()=>{styling=key;activate(box)});updWc();return box;
+    const foot=el('div','field-foot');if(em.textContent)foot.append(em);if(wc)foot.append(wc);if(isExtra(s,key)){const rm=el('button','link-btn x-remove','Remove');rm.type='button';rm.onclick=()=>removeExtra('carousel',key);foot.append(rm)}box.append(l,ta);if(foot.childNodes.length)box.append(foot);if(key===(styling in roles[s.role].fields?styling:'title'))box.classList.add('styling');box.addEventListener('focusin',()=>{styling=key;activate(box)});updWc();return box;
   }));
   renderPosReset();renderSelCard('carousel');
   const fontList=[...baseFonts,...state.customFonts];
@@ -2430,7 +2465,7 @@ $('#brandName').oninput=e=>{brandName=e.target.value;try{localStorage.setItem(BR
 const STYLE_TWIN={body:'first',first:'body',second:'body'};
 function applyStyleAll(key,label){
   const from=current(),i=CANVAS_INFO[key];if(!i)return;
-  const own=styleOf(from,key).color,st={size:i.sz,lead:i.lead,track:trackOf(CTX_SLIDE,key),...(own?{color:own}:{})},was=state.slides.map(s=>s.styles&&structuredClone(s.styles));let n=0,kept=false;
+  const own=styleOf(from,key).color,ft=styleOf(from,key).font,st={size:i.sz,lead:i.lead,track:trackOf(CTX_SLIDE,key),...(own?{color:own}:{}),...(ft?{font:ft}:{})},was=state.slides.map(s=>s.styles&&structuredClone(s.styles));let n=0,kept=false;
   const base=key==='second'?'first':key==='secondLabel'?'firstLabel':key;
   state.slides.forEach(s=>{
     const has=roles[s.role].fields,keys=[base,STYLE_TWIN[base]].filter(k=>k&&k in has).flatMap(k=>SIZE_PAIR[k]?[k,SIZE_PAIR[k]]:[k]);
@@ -2550,7 +2585,7 @@ function setTab(name){
   const edit=name==='editor'||name==='thumbs';
   $('#planTab').setAttribute('aria-selected',String(name==='plan'));$('#editorTab').setAttribute('aria-selected',String(edit));
   for(const [q,k] of [['#postsTab','posts'],['#templatesTab','templates']]){if(k===name)$(q).setAttribute('aria-current','page');else $(q).removeAttribute('aria-current')}
-  document.body.dataset.tab=name;hideInkPop();closeExport();closeMenu();
+  document.body.dataset.tab=name;closeExport();closeMenu();
   if(name==='templates'){renderPacks();$('#packDetail').classList.add('hidden');$('#packGallery').classList.remove('hidden')}
   else if(name==='posts')renderPosts();
   else if(name==='plan')renderPlanStart();
@@ -2878,7 +2913,6 @@ function slideBg(s){if(!s.bg)s.bg={mode:'template'};return s.bg}
 function bgChanged(){save();renderCanvas();refreshActiveThumb();renderBg();renderInk()}
 function captureSelection(key,ta){
   selection=ta.selectionStart<ta.selectionEnd?{slideId:current().id,key,start:ta.selectionStart,end:ta.selectionEnd}:null;
-  if(selection)showInkPop(ta,applySelectedColor,FMT_EDITOR);else if(inkPopFor&&inkPopFor.ta===ta)hideInkPop();
   renderInk();
 }
 function selectedRange(){
@@ -2917,31 +2951,16 @@ function setMarkProp(list,r,prop,val){
   return res;
 }
 function allHave(list,r,prop){const txt=[];for(const m of list||[])if(m[prop])txt.push([m.start,m.end]);txt.sort((a,b)=>a[0]-b[0]);let cur=r.start;for(const [a,b] of txt){if(a>cur)break;cur=Math.max(cur,b);if(cur>=r.end)return true}return cur>=r.end}
-const FMT_EDITOR={ctx:CTX_SLIDE,text:k=>String(current().content[k]||''),range:()=>selectedRange(),get:k=>(current().marks||{})[k]||[],set:(k,l)=>{const s=current();s.marks=s.marks||{};s.marks[k]=l;save();renderCanvas();refreshActiveThumb();renderInk();refreshInkPop()}};
+const FMT_EDITOR={ctx:CTX_SLIDE,text:k=>String(current().content[k]||''),range:()=>selectedRange(),get:k=>(current().marks||{})[k]||[],set:(k,l)=>{const s=current();s.marks=s.marks||{};s.marks[k]=l;save();renderCanvas();refreshActiveThumb();renderInk()}};
 function fmtApply(F,prop,val){const r=F.range();if(!r)return;F.set(r.key,setMarkProp(F.get(r.key),r,prop,val))}
 function fmtToggle(F,prop){const r=F.range();if(!r)return;fmtApply(F,prop,allHave(F.get(r.key),r,prop)?null:true)}
 function fmtSizeOf(F){const r=F.range();if(!r)return 1;const m=F.get(r.key).find(m=>m.start<r.end&&m.end>r.start&&m.size);return m?m.size:1}
 /* words keep a share of their field's size; the field's own size is pinned first so the rest of the text doesn't move */
 function fmtSize(F,px){const r=F.range();if(!r)return;const base=sizeOf(F.ctx,r.key);if(!base)return;
   /* the whole text is selected: that is just the field's size */
-  const p=F.ctx.post(),raw=F.text(r.key);if(!raw.slice(0,r.start).replace(/[*\s]/g,'')&&!raw.slice(r.end).replace(/[*\s]/g,'')){p.marks={...p.marks,[r.key]:setMarkProp(F.get(r.key),{start:0,end:raw.length},'size',null)};setStyle(F.ctx,r.key,{size:px});refreshInkPop();return}
+  const p=F.ctx.post(),raw=F.text(r.key);if(!raw.slice(0,r.start).replace(/[*\s]/g,'')&&!raw.slice(r.end).replace(/[*\s]/g,'')){p.marks={...p.marks,[r.key]:setMarkProp(F.get(r.key),{start:0,end:raw.length},'size',null)};setStyle(F.ctx,r.key,{size:px});return}
   if(!styleOf(p,r.key).size)setStyle(F.ctx,r.key,{size:base});
   const v=Math.max(.2,Math.min(4,px/base));fmtApply(F,'size',Math.abs(px-base)<.5?null:+v.toFixed(4))}
-/* italic = *asterisks*, same as typing them; done one character at a time so colors/bold stay put */
-function toggleItalic(ta){
-  let a=ta.selectionStart,b=ta.selectionEnd;const v0=ta.value;if(a===b)return;
-  while(a<b&&/\s/.test(v0[a]))a++;while(b>a&&/\s/.test(v0[b-1]))b--;if(a===b)return;
-  const step=(pos,del,ins)=>{const v=ta.value;ta.value=v.slice(0,pos)+ins+v.slice(pos+del);ta.dispatchEvent(new Event('input',{bubbles:true}))};
-  let s,e;
-  if(v0[a-1]==='*'&&v0[b]==='*'){step(b,1,'');step(a-1,1,'');s=a-1;e=b-1}
-  else if(v0[a]==='*'&&v0[b-1]==='*'&&b-a>1){step(b-1,1,'');step(a,1,'');s=a;e=b-2}
-  else{step(b,0,'*');step(a,0,'*');s=a+1;e=b+1}
-  ta.focus();ta.setSelectionRange(s,e);ta.dispatchEvent(new Event('select'));
-}
-function fmtKeys(ta,F){ta.addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey)||e.altKey||e.shiftKey)return;const k=e.key.toLowerCase();
-  if(k==='i'){e.preventDefault();toggleItalic(ta);return}
-  if(k!=='b'&&k!=='u')return;e.preventDefault();ta.dispatchEvent(new Event('select'));fmtToggle(F,k)})}
-function applySelectedColor(color){fmtApply(FMT_EDITOR,'color',color||null)}
 const INK_BRAND=[['Deep Forest','#003937'],['Soft Clay','#FA9C84'],['Muted Clay','#E3AE9A'],['Olive Field','#897C35'],['Warm Linen','#EFE8DD'],['Paper','#FFFCF7'],['Ink','#1F1F1D']];
 const RECENT_KEY='studio-recent-colors';
 function recentColors(){try{return (JSON.parse(localStorage.getItem(RECENT_KEY))||[]).filter(h=>/^#[0-9a-f]{6}$/i.test(h)).slice(0,6)}catch{return []}}
@@ -2953,41 +2972,15 @@ function inkItems(apply,startColor){
   const items=[],swatch=(name,hex)=>{const b=el('button','ink-swatch');b.type='button';b.style.background=hex;b.dataset.hex=String(hex).toUpperCase();b.title=name+' '+hex;b.setAttribute('aria-label',name+' text color');
     b.addEventListener('mousedown',e=>e.preventDefault());b.onclick=()=>apply(hex);return b};
   INK_BRAND.forEach(([n,h])=>items.push(swatch(n,h)));
-  const rec=recentColors();if(rec.length){items.push(el('span','ink-sep'));rec.forEach(h=>items.push(swatch('Your color',h)))}
+  const rec=recentColors().filter(h=>!INK_BRAND.some(([,b])=>b===h.toUpperCase()));if(rec.length){items.push(el('span','ink-sep'));rec.forEach(h=>items.push(swatch('Your color',h)))}
   const custom=el('label','color-pick'),input=el('input');input.type='color';input.value=startColor||'#003937';input.setAttribute('aria-label','Pick any color');
   input.oninput=e=>apply(e.target.value);input.onchange=e=>rememberColor(e.target.value);custom.title='Pick any color (it’s saved to your colors)';custom.append(input);items.push(custom);
   const reset=el('button','link-btn','Default');reset.type='button';reset.title='Remove color from selected text';reset.addEventListener('mousedown',e=>e.preventDefault());reset.onclick=()=>apply(null);items.push(reset);
   return items;
 }
 let inkRefreshers=[];function inkRefreshAll(){inkRefreshers.forEach(f=>{try{f()}catch{}})}
-/* small palette that pops up right under the text field you're selecting in */
-const inkPop=(()=>{const d=document.createElement('div');d.id='inkPop';d.className='ink-pop hidden';d.setAttribute('role','toolbar');d.setAttribute('aria-label','Color for selected text');document.body.append(d);return d})();
-let inkPopFor=null;
-function fmtRow(ta,F){
-  const r=F.range(),list=r?F.get(r.key):[],row=el('div','fmt-row');
-  const btn=(label,title,on,fn,cls)=>{const b=el('button','fmt-btn'+(cls?' '+cls:''),label);b.type='button';b.title=title;b.setAttribute('aria-label',title);if(on!=null)b.setAttribute('aria-pressed',String(!!on));b.addEventListener('mousedown',e=>e.preventDefault());b.onclick=fn;return b};
-  const it=r&&(()=>{const v=ta.value;let a=r.start,b=r.end;while(a<b&&/\s/.test(v[a]))a++;while(b>a&&/\s/.test(v[b-1]))b--;return (v[a-1]==='*'&&v[b]==='*')||(v[a]==='*'&&v[b-1]==='*')})();
-  const sizer=stepper('Size of the selected words',{get:()=>Math.round(sizeOf(F.ctx,r?r.key:'')*fmtSizeOf(F)),set:v=>fmtSize(F,v),step:sizeStep,min:SIZE_MIN,max:SIZE_MAX});
-  row.append(btn('Highlight','Highlight this word (Cmd/Ctrl + I)',it,()=>toggleItalic(ta),'fh'),btn('B','Bold (Cmd/Ctrl + B)',r&&allHave(list,r,'b'),()=>fmtToggle(F,'b'),'fb'),btn('U','Underline (Cmd/Ctrl + U)',r&&allHave(list,r,'u'),()=>fmtToggle(F,'u'),'fu'),
-    el('span','ink-sep'),sizer);
-  return row;
-}
-function showInkPop(ta,apply,F){inkPopFor={ta,apply,F};const kids=[];if(F)kids.push(fmtRow(ta,F));const col=el('div','ink-colors'),sw=el('div','ink-swatches');sw.append(...inkItems(apply));col.append(el('span','ink-pop-t','Text color'),sw);kids.push(col);inkPop.replaceChildren(...kids);inkPop.classList.remove('hidden');placeInkPop()}
-function refreshInkPop(){if(!inkPopFor)return;const typing=inkPop.contains(document.activeElement)&&document.activeElement.matches('.stepper input');showInkPop(inkPopFor.ta,inkPopFor.apply,inkPopFor.F);if(typing){const i=inkPop.querySelector('.stepper input');if(i)i.focus()}}
-/* the text fields are off screen, so the menu sits under the picked words on the slide */
-function inkAnchor(){
-  const {ta,F}=inkPopFor;if(!ta.closest('.ghost-fields'))return ta.getBoundingClientRect();
-  const kind=ta.closest('#thumbs')?'cover':'carousel',r=F&&F.range(),box=r&&(kind==='carousel'?CANVAS_BOXES:TH_BOXES)[r.key],W=r?((kind==='carousel'?CANVAS_WORDS:TH_WORDS)[r.key]||[]).filter(x=>x.e>r.start&&x.s<r.end):[];
-  if(!W.length)return null;
-  return screenRect(kind,{x0:Math.min(...W.map(x=>x.x0)),x1:Math.max(...W.map(x=>x.x1)),y0:Math.min(...W.map(x=>x.y0)),y1:Math.max(...W.map(x=>x.y1)),tilt:box&&box.tilt,px:box&&box.px,py:box&&box.py})}
-function placeInkPop(){if(!inkPopFor)return;const r=inkAnchor();if(!r||r.bottom<0||r.top>innerHeight){inkPop.classList.add('hidden');return}
-  inkPop.classList.remove('hidden');const w=inkPop.offsetWidth;inkPop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';inkPop.style.top=Math.min(innerHeight-inkPop.offsetHeight-8,r.bottom+6)+'px'}
-function hideInkPop(){inkPopFor=null;inkPop.classList.add('hidden')}
-document.addEventListener('mousedown',e=>{if(!inkPopFor)return;if(inkPop.contains(e.target)||e.target===inkPopFor.ta)return;hideInkPop()});
-document.addEventListener('scroll',()=>placeInkPop(),true);addEventListener('resize',()=>placeInkPop());
-inkRefreshers.push(()=>{if(inkPopFor)showInkPop(inkPopFor.ta,inkPopFor.apply,inkPopFor.F)});
 inkRefreshers.push(()=>{if(!$('#editor').classList.contains('hidden'))renderSelCard('carousel')});
-function renderInk(){syncCardColor('carousel')}
+function renderInk(){if(window.__libsReady)syncTool('carousel')}
 function renderBg(){
   const s=current(),b=s.bg||{mode:'template'},mode=b.mode||'template';
   ctxDot('#ctxBgDot',b,packs[state.pack].colors[s.role][0]);
@@ -3569,7 +3562,7 @@ function blockA(c,text,x,y,w,h,size,leading,font,weight,color,min,align,marks){
   let sz=size,arr;
   do{arr=wrap(c,text,w,font,sz,weight);if(arr.length*sz*leading<=h)break;sz-=2}while(sz>=min);
   c.font=fontStr(weight,sz,font);c.textBaseline='top';c.textAlign='left';
-  arr.forEach((line,i)=>{const t=typeof line==='string'?{text:line,map:[]}:line,lw=c.measureText(t.text).width,lx=align==='center'?x+(w-lw)/2:align==='right'?x+w-lw:x;richLine(c,t,lx,y+i*sz*leading,color,marks||[])});
+  arr.forEach((line,i)=>{const t=typeof line==='string'?{text:line,map:[]}:line,lw=c.measureText(t.text).width,lx=align==='center'?x+(w-lw)/2:align==='right'?x+w-lw:x;richLine(c,t,lx,y+i*sz*leading,color,marks||[],{weight,sz,font})});
   lastFit={size,sz,h,used:arr.length*sz*leading,words:String(text||'').split(/\s+/).filter(Boolean).length};
 }
 function zoneText(z,o,index,total){
@@ -3584,11 +3577,11 @@ function drawZones(c,zones,o,index,total,opts={}){
     let t=zoneText(z,o,index,total);if(!t.trim())continue;
     if(z.upper)t=t.toUpperCase();
     const color=opts.override?(ACCENT_FIELDS.includes(z.field)?opts.override.accent:opts.override.ink):z.color,own1=(RICH_STYLE[z.field]||{}).color;
-    const font=(opts.fonts&&(z.field==='title'?opts.fonts.head:opts.fonts.body))||z.font;
+    const font=(RICH_STYLE[z.field]||{}).font||(opts.fonts&&(z.field==='title'?opts.fonts.head:opts.fonts.body))||z.font;
     const mk=opts.marks&&!['items','number'].includes(z.field)?opts.marks[z.field]:null;
     const st=RICH_STYLE[z.field]||{},own=st.size,lh=st.lead||z.lh||1.2;spacing(c,(st.track||0)*(own||z.size)+'px');
     c.save();rotateAt(c,st.tilt,z.x+z.w/2,z.y+z.h/2);blockA(c,t,z.x,z.y,z.w,own?Math.max(z.h,RICH_H-40-z.y):z.h,own||z.size,lh,font,(z.italic?'italic ':'')+(z.weight||'400'),own1||color,own?10:Math.max(12,Math.round(z.size*.45)),z.align||'left',mk);c.restore();spacing(c,'0px');
-    if(lastFit){noteInfo(z.field,{sz:lastFit.sz,lead:lh,capped:!!own&&lastFit.sz<own});if(own)lastFit.size=lastFit.sz}
+    if(lastFit){noteInfo(z.field,{sz:lastFit.sz,lead:lh,capped:!!own&&lastFit.sz<own,font,color:own1||color});if(own)lastFit.size=lastFit.sz}
     noteFit(z.field);
   }
 }
@@ -4106,7 +4099,7 @@ document.querySelectorAll('.ptabs').forEach(bar=>{const scope='#'+bar.closest('.
 function closePops(except){document.querySelectorAll('.ctx-pop').forEach(p=>{if(p===except)return;p.classList.add('hidden');const b=document.querySelector(`[data-pop="${p.id}"]`);if(b)b.setAttribute('aria-expanded','false')})}
 function openPop(id){const p=$('#'+id);if(!p)return;closePops(p);p.classList.remove('hidden');const b=document.querySelector(`[data-pop="${id}"]`);if(b)b.setAttribute('aria-expanded','true')}
 document.querySelectorAll('.ctx-btn').forEach(b=>b.addEventListener('click',()=>{const p=$('#'+b.dataset.pop);p.classList.contains('hidden')?openPop(b.dataset.pop):closePops()}));
-document.addEventListener('pointerdown',e=>{if(e.target.closest('.ctx-item,.ink-pop,.toast,input[type=file]'))return;closePops()});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.ctx-item,.toast,input[type=file]'))return;closePops()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.ctx-pop:not(.hidden)')){closePops();e.stopPropagation()}},true);
 ['#roleTiles','#thLayout'].forEach(q=>$(q).addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(closePops,120)}));
 /* the sections that now live in a tab or a pop-up are always open */
@@ -4252,7 +4245,7 @@ function thText(c,t,L){
   }
 }
 function paintThumb(cv,t,k=1,screen=false){
-  RICH_SCALE=scaleOf(t.scale);RICH_STYLE=t.styles||{};RICH_INFO={};RICH_H=thDims(t).h;RICH_POS=t.pos||{};RICH_BOXES={};RICH_WORDS={};
+  RICH_SCALE=scaleOf(t.scale);RICH_STYLE=t.styles||{};RICH_INFO={};RICH_H=thDims(t).h;RICH_POS=t.pos||{};RICH_BOXES={};RICH_WORDS={};RICH_SRC=t;RICH_MK=t.marks||{};
   const {w:TW,h:TH}=thDims(t);
   if(cv.width!==TW*k)cv.width=TW*k;if(cv.height!==TH*k)cv.height=TH*k;
   const c=cv.getContext('2d');c.setTransform(k,0,0,k,0,0);
@@ -4272,7 +4265,7 @@ async function thPreload(){const ids=thumbs.list.flatMap(t=>(t.slots||[]).map(s=
 /* ---------- UI ---------- */
 function thDraw(){
   const t=thCur(),reel=t.format==='reel',D=thDims(t);paintThumb($('#thCanvas'),t,1,true);TH_BOXES={...RICH_BOXES};TH_INFO={...RICH_INFO};TH_WORDS={...RICH_WORDS};syncSizes('#thumbs');growAll();
-  drawPick($('#thCanvas'));syncImgTilt('cover');
+  drawPick($('#thCanvas'));drawWords('cover');syncImgTilt('cover');
   if(TH_GUIDES.length){const c=$('#thCanvas').getContext('2d');c.save();c.strokeStyle='#E0604A';c.lineWidth=4;c.setLineDash([10,7]);TH_GUIDES.forEach(g=>{c.beginPath();if(g.v!=null){c.moveTo(g.v,0);c.lineTo(g.v,D.h)}else{c.moveTo(0,g.h);c.lineTo(D.w,g.h)}c.stroke()});c.restore()}
   $('#thPosReset').classList.toggle('hidden',!(t.pos&&Object.keys(t.pos).length));
   $('#thFrameWrap').classList.toggle('reel',reel);
@@ -4381,13 +4374,11 @@ $('#thFontUpload').onchange=async e=>{for(const file of e.target.files){if(!/\.(
   e.target.value='';thRender()};
 /* selected text colour — highlight words in a text field, then pick a colour */
 let thPick=null;
-Object.entries({thTitle:['title','Headline'],thBottom:['bottom','Bottom line'],thLabel:['label','Small label']}).forEach(([id,[key,name]])=>{const f=document.getElementById(id).closest('.field');f.append(styleBar(CTX_COVER,key,name));f.addEventListener('focusin',()=>activate(f));if(key==='title')f.classList.add('styling')});
-const FMT_THUMB={ctx:CTX_COVER,text:k=>String(thCur()[k]||''),range:()=>thPick,get:k=>(thCur().marks||{})[k]||[],set:(k,l)=>{const t=thCur();t.marks=t.marks||{};t.marks[k]=l;thSave();thDraw();thInk();refreshInkPop()}};
+const FMT_THUMB={ctx:CTX_COVER,text:k=>String(thCur()[k]||''),range:()=>thPick,get:k=>(thCur().marks||{})[k]||[],set:(k,l)=>{const t=thCur();t.marks=t.marks||{};t.marks[k]=l;thSave();thDraw();thInk()}};
 const TH_FIELDS={thLabel:'label',thTitle:'title',thBottom:'bottom'};
-Object.entries(TH_FIELDS).forEach(([id,key])=>{const ta=$('#'+id);const cap=()=>{thPick=ta.selectionStart<ta.selectionEnd?{key,start:ta.selectionStart,end:ta.selectionEnd}:null;if(thPick)showInkPop(ta,thApplyColor,FMT_THUMB);else if(inkPopFor&&inkPopFor.ta===ta)hideInkPop();thInk()};['select','keyup','mouseup'].forEach(ev=>ta.addEventListener(ev,cap));fmtKeys(ta,FMT_THUMB)});
-function thApplyColor(hex){fmtApply(FMT_THUMB,'color',hex||null)}
+Object.entries(TH_FIELDS).forEach(([id,key])=>{const ta=$('#'+id);const cap=()=>thCapture(key,ta);['select','keyup','mouseup'].forEach(ev=>ta.addEventListener(ev,cap))});
 inkRefreshers.push(()=>{if(!$('#thumbs').classList.contains('hidden'))renderSelCard('cover')});
-function thInk(){syncCardColor('cover')}
+function thInk(){if(window.__libsReady)syncTool('cover')}
 $('#thGridToggle').onchange=e=>{thShowGrid=e.target.checked;thDraw()};
 ['thLabel','thTitle','thBottom'].forEach(id=>{$('#'+id).oninput=e=>{const k={thLabel:'label',thTitle:'title',thBottom:'bottom'}[id],T=thCur();adjustMarks(T,k,T[k]||'',e.target.value);T[k]=e.target.value;thSave();thDraw();clearTimeout(thRail.t);thRail.t=setTimeout(thRail,400)}});
 $('#thFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)addCoverImage(f)};
@@ -4458,78 +4449,161 @@ function screenRect(kind,b){const cv=kind==='carousel'?$('#canvas'):$('#thCanvas
 function wordAt(words,box,q){const p=box?toBox(q,box):q;let best=null,bd=Infinity;
   for(const w of words||[]){if(p.y<w.y0-6||p.y>w.y1+6)continue;const d=p.x<w.x0?w.x0-p.x:p.x>w.x1?p.x-w.x1:0;if(d<bd){bd=d;best=w}}
   return bd<=40?best:null}
-function thCapture(key,ta){thPick=ta.selectionStart<ta.selectionEnd?{key,start:ta.selectionStart,end:ta.selectionEnd}:null;if(thPick)showInkPop(ta,thApplyColor,FMT_THUMB);else if(inkPopFor&&inkPopFor.ta===ta)hideInkPop();thInk()}
-/* a click on a word selects it in its text box (Shift-click adds the next words), and the style pop-up opens right under it */
+function thCapture(key,ta){thPick=ta.selectionStart<ta.selectionEnd?{key,start:ta.selectionStart,end:ta.selectionEnd}:null;thInk()}
+/* First click picks the whole text box. Click a word in it again to pick just that word; Shift-click adds the words up to there. */
+let pickFresh=true;
+const FMT=kind=>kind==='carousel'?FMT_EDITOR:FMT_THUMB,ctxOf=kind=>kind==='carousel'?CTX_SLIDE:CTX_COVER;
+const wordRange=kind=>{const r=FMT(kind).range();return r&&r.key===selKey[kind]?r:null};
+function setRange(kind,key,a,b){const ta=fieldTa(kind,key);if(ta)ta.setSelectionRange(a,b);
+  const r=a<b?{key,start:a,end:b}:null;if(kind==='carousel')selection=r&&{...r,slideId:current().id};else thPick=r;
+  kind==='carousel'?renderCanvas():thDraw()}
 function pickWord(kind,key,p,shift){
-  const box=(kind==='carousel'?CANVAS_BOXES:TH_BOXES)[key],w=wordAt((kind==='carousel'?CANVAS_WORDS:TH_WORDS)[key],box,p),ta=fieldTa(kind,key);if(!ta)return;
-  setPane(scopeOf(kind),'text');pickText(kind,key);
-  const had=document.activeElement===ta&&ta.selectionStart<ta.selectionEnd?[ta.selectionStart,ta.selectionEnd]:null;
-  ta.focus({preventScroll:true});
-  if(!w)return;let a=w.s,b=w.e;if(shift&&had){a=Math.min(a,had[0]);b=Math.max(b,had[1])}
-  ta.setSelectionRange(a,b);kind==='carousel'?captureSelection(key,ta):thCapture(key,ta);
-}
+  setPane(scopeOf(kind),'text');const a=document.activeElement;if(a&&a!==document.body)a.blur();
+  const box=(kind==='carousel'?CANVAS_BOXES:TH_BOXES)[key],w=wordAt((kind==='carousel'?CANVAS_WORDS:TH_WORDS)[key],box,p),had=wordRange(kind);
+  if(!w||(pickFresh&&!shift)){setRange(kind,key,0,0);renderSelCard(kind);return}
+  shift&&had?setRange(kind,key,Math.min(w.s,had.start),Math.max(w.e,had.end)):setRange(kind,key,w.s,w.e);renderSelCard(kind)}
+/* an outline around the words the toolbar will change, so their real colors stay visible; only in the editor, never in an export */
+function drawWords(kind){
+  if(!window.__libsReady)return;const r=wordRange(kind);if(!r)return;const box=(kind==='carousel'?CANVAS_BOXES:TH_BOXES)[r.key],c=(kind==='carousel'?$('#canvas'):$('#thCanvas')).getContext('2d');
+  c.save();if(box)rotateAt(c,box.tilt,box.px,box.py);const rows=new Map();
+  ((kind==='carousel'?CANVAS_WORDS:TH_WORDS)[r.key]||[]).filter(w=>w.e>r.start&&w.s<r.end).forEach(w=>{const q=rows.get(w.y0);if(q){q.x0=Math.min(q.x0,w.x0);q.x1=Math.max(q.x1,w.x1)}else rows.set(w.y0,{...w})});
+  c.setLineDash([9,6]);c.lineWidth=3.5;rows.forEach(w=>{const a=[w.x0-9,w.y0-3,w.x1-w.x0+18,w.y1-w.y0+6];c.strokeStyle='#FFFCF7';c.lineDashOffset=7;c.strokeRect(...a);c.strokeStyle='#003937';c.lineDashOffset=0;c.strokeRect(...a)});c.restore()}
 /* double-click: type right on the slide, in a small box over the words */
 let inlineBox=null;
 function closeInline(){if(!inlineBox)return;const d=inlineBox;inlineBox=null;d.remove()}
-function inlineEdit(kind,key){closeInline();hideInkPop();const ta=fieldTa(kind,key),box=(kind==='carousel'?CANVAS_BOXES:TH_BOXES)[key];if(!ta||!box)return;
+function inlineEdit(kind,key,caret){closeInline();const ta=fieldTa(kind,key),box=(kind==='carousel'?CANVAS_BOXES:TH_BOXES)[key];if(!ta||!box)return;
   const R=screenRect(kind,box),d=el('div','inline-edit'),ed=el('textarea');ed.value=ta.value;ed.setAttribute('aria-label','Edit this text');ed.spellcheck=true;
-  d.append(ed,el('small',null,'Changes show on the slide as you type. Press Esc when you’re done.'));document.body.append(d);
+  d.append(ed,el('small',null,'Select words here to style only those. Press Esc when you’re done.'));document.body.append(d);
   const w=Math.max(300,Math.min(560,R.width+28));d.style.width=w+'px';d.style.left=Math.max(8,Math.min(innerWidth-w-8,R.left-14))+'px';d.style.top=Math.max(8,Math.min(innerHeight-180,R.top-12))+'px';
-  const a=ta.selectionStart,b=ta.selectionEnd;ed.focus();a<b?ed.setSelectionRange(a,b):ed.select();
-  ed.oninput=()=>{ta.value=ed.value;ta.dispatchEvent(new Event('input',{bubbles:true}))};
+  ed.focus();caret==null?ed.select():ed.setSelectionRange(caret,caret);
+  const mirror=()=>{if(inlineBox!==d)return;const all=ed.selectionStart===0&&ed.selectionEnd===ed.value.length;setRange(kind,key,all?0:ed.selectionStart,all?0:ed.selectionEnd)};
+  ed.oninput=()=>{ta.value=ed.value;ta.dispatchEvent(new Event('input',{bubbles:true}));mirror()};for(const ev of ['select','keyup','mouseup'])ed.addEventListener(ev,mirror);
   ed.onkeydown=e=>{if(e.key==='Escape'||(e.key==='Enter'&&(e.metaKey||e.ctrlKey))){e.preventDefault();e.stopPropagation();closeInline()}};
-  inlineBox=d}
-document.addEventListener('pointerdown',e=>{if(inlineBox&&!inlineBox.contains(e.target))closeInline()},true);
+  inlineBox=d;setRange(kind,key,0,0)}
+document.addEventListener('pointerdown',e=>{if(inlineBox&&!inlineBox.contains(e.target)&&!e.target.closest('.tool'))closeInline()},true);
 [['carousel','#canvas'],['cover','#thCanvas']].forEach(([kind,q])=>{const cv=$(q);cv.addEventListener('dblclick',e=>{
   const r=cv.getBoundingClientRect(),D=dimsOf(kind),p={x:(e.clientX-r.left)*D.w/r.width,y:(e.clientY-r.top)*D.h/r.height},boxes=kind==='carousel'?CANVAS_BOXES:TH_BOXES;
   const ok=kind==='carousel'?new Set(activeFields(current()).map(([k])=>k)):null;let best=null,ba=Infinity;
   for(const [k,b] of Object.entries(boxes)){if(ok&&!ok.has(k))continue;const z=toBox(p,b);if(z.x<b.x0-12||z.x>b.x1+12||z.y<b.y0-12||z.y>b.y1+12)continue;const a=(b.x1-b.x0)*(b.y1-b.y0);if(a<ba){ba=a;best=k}}
-  if(best){e.preventDefault();inlineEdit(kind,best)}})});
+  if(best){e.preventDefault();const w=wordAt((kind==='carousel'?CANVAS_WORDS:TH_WORDS)[best],boxes[best],p);inlineEdit(kind,best,w?w.e:String(fieldTa(kind,best).value).length)}})});
 
 /* the Text tab shows the text you picked on the slide: its size, spacing and tilt, plus anything empty you can add */
 var selKey={carousel:null,cover:null},selOn={carousel:null,cover:null};
-function pickText(kind,key){selKey[kind]=key;selOn[kind]=IMG[kind].post().id;renderSelCard(kind)}
+function pickText(kind,key){const id=IMG[kind].post().id;pickFresh=selKey[kind]!==key||selOn[kind]!==id;if(pickFresh){if(kind==='carousel')selection=null;else thPick=null}selKey[kind]=key;selOn[kind]=id;renderSelCard(kind)}
 const textName=(kind,key)=>(kind==='carousel'?(roles[current().role].fields[key]?.[0]||(extraLabel(current(),key)||[''])[0]):CTX_COVER.name(key))||'Text';
 function textKeys(kind){const p=IMG[kind].post();return kind==='carousel'?activeFields(p).map(([k])=>k):['title','label',...(p.layout==='stack'?['bottom']:[]),...extrasOf(p).map(x=>x.key)]}
 const textOf=(kind,key)=>{const p=IMG[kind].post();return String((kind==='carousel'?p.content[key]:p[key])||'')};
 function renderSelCard(kind){
   const card=$(kind==='carousel'?'#selCard':'#thSelCard');if(!card||!selKey||!window.__libsReady)return;const p=IMG[kind].post(),keys=textKeys(kind);let key=selKey[kind];
-  if(key&&(selOn[kind]!==p.id||!keys.includes(key)||!textOf(kind,key).replace(/\*/g,'').trim()))key=selKey[kind]=null;
+  if(key&&!inlineBox&&(selOn[kind]!==p.id||!keys.includes(key)||!textOf(kind,key).replace(/\*/g,'').trim()))key=selKey[kind]=null;
   const kids=[],short=k=>textName(kind,k).replace(/ \(.*/,'');
-  if(key){const head=el('div','sel-head'),tt=el('div','sel-title'),edit=el('button','btn sm','Edit text');tt.append(el('span','sel-k','Selected'),el('strong',null,short(key)));
-    edit.type='button';edit.onclick=()=>inlineEdit(kind,key);head.append(tt,edit);kids.push(head);
-    const budget=kind==='carousel'?(wordBudget[p.role]||{})[key]:null;if(budget){const n=wordCount(textOf(kind,key));kids.push(el('p','sel-wc'+(n>budget?' over':''),n+' / ~'+budget+' words'))}
-    kids.push(colorRow(kind,key),styleBar(kind==='carousel'?CTX_SLIDE:CTX_COVER,key,short(key),kind==='carousel'&&!isExtra(p,key)));
-    if(isExtra(p,key)){const rm=el('button','link-btn x-remove','Remove this text');rm.type='button';rm.onclick=()=>removeExtra(kind,key);kids.push(rm)}}
-  else kids.push(el('p','sel-empty','Click any text on the slide to pick it. Click a word to style it, double-click to type.'));
+  if(key){const r=wordRange(kind),budget=kind==='carousel'?(wordBudget[p.role]||{})[key]:null,n=wordCount(textOf(kind,key)),said=r?textOf(kind,key).slice(r.start,r.end).replace(/\*/g,'').replace(/\s+/g,' ').trim():'';
+    const top=el('div','sel-head');top.append(el('strong',null,short(key)));if(budget)top.append(el('span','sel-wc'+(n>budget?' over':''),n+' / ~'+budget+' words'));
+    kids.push(top,el('p','sel-empty',said?'Styling only “'+(said.length>30?said.slice(0,30)+'…':said)+'”.':'Click a word again to style only that word.'))}
   const empty=keys.filter(k=>!textOf(kind,k).replace(/\*/g,'').trim()&&!isExtra(p,k));
   if(empty.length){/* only offer what this layout actually shows: draw a copy with sample words and see which appear */
     const cv=document.createElement('canvas'),q=kind==='carousel'?{...p,content:{...p.content}}:{...p};empty.forEach(k=>{if(kind==='carousel')q.content[k]='Sample words';else q[k]='Sample words'});
     if(kind==='carousel')paint(cv,q,1,1);else paintThumb(cv,q,.25);const shown=new Set(Object.keys(RICH_BOXES));for(let i=empty.length-1;i>=0;i--)if(!shown.has(empty[i]))empty.splice(i,1)}
   if(empty.length){const row=el('div','sel-add');row.append(el('span','sel-k','Add to this '+(kind==='carousel'?'slide':'cover')));
     empty.forEach(k=>{const b=el('button','chip','+ '+short(k));b.type='button';b.onclick=()=>fillEmpty(kind,k);row.append(b)});kids.push(row)}
-  card.replaceChildren(...kids);syncSizes(scopeOf(kind));syncCardColor(kind);
+  card.replaceChildren(...kids);card.classList.toggle('hidden',!kids.length);syncTool(kind);
 }
-/* one click colors the whole text box; words you colored on their own follow it */
-function setTextColor(kind,key,hex){
-  const ctx=kind==='carousel'?CTX_SLIDE:CTX_COVER,p=ctx.post(),st={...styleOf(p,key)};if(hex)st.color=hex;else{delete st.color;if(kind==='carousel'&&p.textColor)delete p.textColor}
-  p.styles={...p.styles,[key]:st};if(!Object.keys(st).length)delete p.styles[key];if(!Object.keys(p.styles).length)delete p.styles;
-  if(p.marks&&p.marks[key])p.marks[key]=p.marks[key].map(m=>{const n={...m};delete n.color;return n}).filter(m=>markProps(m).length);
-  if(kind==='carousel')selection=null;else thPick=null;const ta=fieldTa(kind,key);if(ta)ta.setSelectionRange(ta.value.length,ta.value.length);
-  hideInkPop();ctx.redraw();syncCardColor(kind);
-  const bar=document.querySelector((kind==='carousel'?'#selCard':'#thSelCard')+' .style-bar');if(bar&&bar.sync)bar.sync()}
-function syncCardColor(kind){
-  const row=document.querySelector((kind==='carousel'?'#selCard':'#thSelCard')+' .sel-color');if(!row)return;
-  const p=IMG[kind].post(),key=row.dataset.key,c=(styleOf(p,key).color||'').toUpperCase();
-  row.querySelectorAll('.ink-swatch').forEach(b=>b.setAttribute('aria-pressed',String(!!c&&b.dataset.hex===c)));
-  const bg=kind==='carousel'?resolveLook(p,packs[state.pack]).bg:thLook(p).bg,photo=(p.bg||{}).mode==='photo',cols=[c,...((p.marks||{})[key]||[]).map(m=>m.color)].filter(Boolean);
-  const low=!photo&&cols.some(x=>contrast(x,bg)<3),w=row.parentElement.querySelector('.sel-warn');w.classList.toggle('hidden',!low)}
-function colorRow(kind,key){
-  const wrap=el('div','sel-colors'),row=el('div','sel-color');row.dataset.key=key;row.setAttribute('role','group');row.setAttribute('aria-label','Color of this text');
-  row.append(...inkItems(hex=>setTextColor(kind,key,hex),styleOf(IMG[kind].post(),key).color));
-  const df=row.querySelector('.link-btn');if(df)df.title='Go back to the template’s color';
-  const top=el('div','sel-ctop');top.append(el('span','sel-k','Color'));if(df)top.append(df);
-  wrap.append(top,row,el('p','sel-warn hidden','Hard to read on this background.'));return wrap}
+/* =====================================================================
+   THE TEXT TOOLBAR — one fixed place above the canvas for every text tool.
+   It changes the words you picked, or the whole text box when no word is picked.
+   ===================================================================== */
+const TOOL={carousel:null,cover:null};
+const TI={ink:'<svg class="i" viewBox="0 0 24 24"><path d="M6 16 12 4l6 12M8.2 12h7.6"/></svg>',
+  hl:'<svg class="i" viewBox="0 0 24 24"><path d="m9 14-4 4h5l1.5-1.5M9 14l7.5-8.5 3 3L11.5 16.5 9 14z"/></svg>',
+  space:'<svg class="i" viewBox="0 0 24 24"><path d="M7 5V4h10v1M12 4v9M10 13h4M4 18.5h16M6.5 16 4 18.5 6.5 21M17.5 16l2.5 2.5-2.5 2.5"/></svg>',
+  more:'<svg class="i" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></g></svg>'};
+/* what the toolbar acts on right now */
+function target(kind){const key=selKey[kind];if(!key)return null;const text=textOf(kind,key),r=wordRange(kind);
+  const all=!r||(!text.slice(0,r.start).replace(/[*\s]/g,'')&&!text.slice(r.end).replace(/[*\s]/g,''));return all?{key,start:0,end:text.length,all:true}:{...r,all:false}}
+const markAt=(kind,q,prop)=>{const m=FMT(kind).get(q.key).find(m=>m.start<q.end&&m.end>q.start&&m[prop]);return m?m[prop]:null};
+function markSet(kind,q,prop,val){FMT(kind).set(q.key,setMarkProp(FMT(kind).get(q.key),q,prop,val))}
+/* a style for the whole box; the same style on single words gives way to it */
+function boxStyle(kind,q,prop,val){
+  const ctx=ctxOf(kind),p=ctx.post();if(p.marks&&p.marks[q.key])p.marks[q.key]=setMarkProp(p.marks[q.key],q,prop,null);
+  if(prop==='color'){const st={...styleOf(p,q.key)};if(val)st.color=val;else{delete st.color;if(p.textColor)delete p.textColor}p.styles={...p.styles,[q.key]:st}}
+  else setStyle(ctx,q.key,{[prop]:val||undefined});
+  for(const k of Object.keys(p.styles||{})){const s=p.styles[k];for(const x of Object.keys(s))if(s[x]===undefined)delete s[x];if(!Object.keys(s).length)delete p.styles[k]}
+  if(p.styles&&!Object.keys(p.styles).length)delete p.styles;ctx.redraw()}
+const applyProp=(kind,prop,val)=>{const q=target(kind);if(!q)return;q.all?boxStyle(kind,q,prop,val):markSet(kind,q,prop,val);syncTool(kind)};
+function toggleMark(kind,prop){const q=target(kind);if(q)markSet(kind,q,prop,allHave(FMT(kind).get(q.key),q,prop)?null:true)}
+/* italics are written as *asterisks*. Read them letter by letter, change the picked letters, write them back, and carry every mark along. */
+function letters(text){let it=false;const out=[];for(let i=0;i<text.length;i++){if(text[i]==='*'){it=!it;continue}out.push({ch:text[i],i,it})}return out}
+function isItalic(kind,q){const L=letters(textOf(kind,q.key)).filter(x=>x.i>=q.start&&x.i<q.end&&/\S/.test(x.ch));return L.length>0&&L.every(x=>x.it)}
+function setItalic(kind,q,on){
+  const old=textOf(kind,q.key),L=letters(old);L.forEach(x=>{if(x.i>=q.start&&x.i<q.end)x.it=on});
+  L.forEach((x,n)=>{if(!/\s/.test(x.ch))return;let a=n,b=n;while(a>=0&&/[^\S\n]/.test(L[a].ch))a--;while(b<L.length&&/[^\S\n]/.test(L[b].ch))b++;x.it=x.ch!=='\n'&&a>=0&&b<L.length&&L[a].ch!=='\n'&&L[b].ch!=='\n'&&L[a].it&&L[b].it});
+  let s='',open=false;const at=[];for(const x of L){if(x.it!==open){s+='*';open=x.it}at.push(s.length);s+=x.ch}if(open)s+='*';
+  const from=i=>{const n=L.findIndex(x=>x.i>=i);return n<0?s.length:at[n]},to=i=>{let n=-1;L.forEach((x,k)=>{if(x.i<i)n=k});return n<0?0:at[n]+1};
+  const p=IMG[kind].post(),ta=fieldTa(kind,q.key),all=q.all;
+  if(p.marks&&p.marks[q.key])p.marks[q.key]=p.marks[q.key].map(m=>({...m,start:from(m.start),end:to(m.end)})).filter(m=>m.start<m.end);
+  if(kind==='carousel')p.content[q.key]=s;else p[q.key]=s;ta.value=s;
+  const nq={key:q.key,start:all?0:from(q.start),end:all?s.length:to(q.end),all},ed=inlineBox&&inlineBox.querySelector('textarea');
+  if(ed){ed.value=s;all?ed.setSelectionRange(s.length,s.length):ed.setSelectionRange(nq.start,nq.end)}
+  setRange(kind,q.key,all?0:nq.start,all?0:nq.end);ctxOf(kind).redraw();return nq}
+function toggleItalicTool(kind){const q=target(kind);if(!q||(ctxOf(kind).info()[q.key]||{}).allItalic)return;const on=!isItalic(kind,q),n=setItalic(kind,q,on);const h=markAt(kind,n,'hl');markSet(kind,n,'hl',h&&h!=='none'?h:on?'none':null);syncTool(kind)}
+/* the template's own highlight: an italic word, with a color block where the set uses one */
+function templateHighlight(kind){const q=target(kind);if(!q)return;const n=isItalic(kind,q)?q:setItalic(kind,q,true);markSet(kind,n,'hl',null);syncTool(kind)}
+function noHighlight(kind){const q=target(kind);if(q)markSet(kind,q,'hl',letters(textOf(kind,q.key)).some(x=>x.it&&x.i>=q.start&&x.i<q.end)?'none':null);syncTool(kind)}
+function toolSize(kind){const q=target(kind);if(!q)return 0;return Math.round(sizeOf(ctxOf(kind),q.key)*(q.all?1:markAt(kind,q,'size')||1))}
+function setToolSize(kind,px){const q=target(kind);if(!q)return;q.all?setStyle(ctxOf(kind),q.key,{size:px}):fmtSize(FMT(kind),px)}
+
+function buildTool(kind){
+  const host=$(kind==='carousel'?'#tool':'#thTool'),ctx=ctxOf(kind),id=s=>(kind==='carousel'?'tb':'thTb')+s,key=()=>selKey[kind]||'';
+  host.addEventListener('mousedown',e=>{if(!e.target.closest('input'))e.preventDefault()});
+  const btn=(html,title,fn,cls)=>{const b=el('button','tool-btn'+(cls?' '+cls:''));b.type='button';b.innerHTML=html;b.title=title;b.setAttribute('aria-label',title);if(fn)b.onclick=fn;return b};
+  const drop=(name,b,fill,right)=>{const w=el('div','ctx-item'),p=el('div','ctx-pop tool-pop'+(right?' right':'')+' hidden');p.id=id(name);b.dataset.pop=p.id;b.setAttribute('aria-expanded','false');
+    b.onclick=()=>{if(p.classList.contains('hidden')){fill(p);openPop(p.id)}else closePops()};w.append(b,p);w.pop=p;w.fill=()=>{if(!p.classList.contains('hidden'))fill(p)};return w};
+  const T={},sep=()=>el('span','ink-sep');
+  T.font=btn('<span></span><svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>','Font',null,'tool-font');
+  const fontW=drop('Font',T.font,p=>{const q=target(kind);if(!q)return;const now=q.all?styleOf(ctx.post(),q.key).font:markAt(kind,q,'font'),list=el('div','font-list');
+    const one=(label,v,fam)=>{const b=el('button',null,label);b.type='button';if(fam)b.style.fontFamily='"'+fam+'", Georgia, serif';b.setAttribute('aria-pressed',String((now||'')===v));b.onclick=()=>{applyProp(kind,'font',v||null);loadWebFonts().then(()=>ctx.redraw());closePops()};return b};
+    list.append(one('Same as the '+(kind==='carousel'?'carousel':'cover'),''),...[...baseFonts,...state.customFonts].map(f=>one(f.name,f.id,f.id)));
+    p.replaceChildren(list,el('p','hint',q.all?'Changes this text box. The Fonts below change every '+(kind==='carousel'?'slide.':'text on the cover.'):'Changes only the words you picked.'))});
+  T.size=stepper('Text size',{get:()=>toolSize(kind),set:v=>setToolSize(kind,v),step:sizeStep,min:SIZE_MIN,max:SIZE_MAX});
+  T.ink=btn(TI.ink+'<i class="bar"></i>','Text color',null,'tool-ink');
+  const inkW=drop('Ink',T.ink,p=>{const row=el('div','ink-swatches');row.append(...inkItems(h=>applyProp(kind,'color',h),T.colorNow));mark(row,T.ownColor);T.low=el('p','sel-warn hidden','Hard to read on this background.');p.replaceChildren(el('p','psub-t','Text color'),row,T.low);lift(p);warn()});
+  T.hl=btn(TI.hl+'<i class="bar"></i>','Highlight',null,'tool-ink');
+  const hlW=drop('Hl',T.hl,p=>{const row=el('div','ink-swatches');row.append(...inkItems(h=>{const q=target(kind);if(h&&q)markSet(kind,q,'hl',h);else noHighlight(kind);syncTool(kind)},T.ownHl||'#FA9C84'));
+    const none=row.querySelector('.link-btn');none.textContent='None';none.title='Remove the highlight';mark(row,T.ownHl);
+    const tp=el('button','btn sm','Use the template’s highlight');tp.type='button';tp.onclick=()=>templateHighlight(kind);if((ctx.info()[key()]||{}).allItalic||key()==='items'&&0)tp.classList.add('hidden');
+    p.replaceChildren(el('p','psub-t','Highlight'),row,tp);lift(p)},true);
+  T.b=btn('B','Bold (Cmd/Ctrl + B)',()=>toggleMark(kind,'b'),'fb');T.i=btn('I','Italic (Cmd/Ctrl + I)',()=>toggleItalicTool(kind),'fi');T.u=btn('U','Underline (Cmd/Ctrl + U)',()=>toggleMark(kind,'u'),'fu');
+  T.space=btn(TI.space,'Spacing and tilt');
+  const row=(n,s)=>{const r=el('div','tool-row');r.append(el('span',null,n),s);return r};
+  T.steps=[stepper('Letter spacing',{get:()=>key()?trackOf(ctx,key())*100:0,set:v=>setStyle(ctx,key(),{track:v/100}),step:1,min:-10,max:20}),
+    stepper('Line spacing',{get:()=>(ctx.info()[key()]||{}).lead||1,set:v=>setStyle(ctx,key(),{lead:v}),step:.05,min:.5,max:2.4,dec:2}),
+    stepper('Tilt in degrees',{get:()=>key()?tiltOf(ctx.post(),key()):0,set:v=>{putTilt(ctx.post(),key(),v);ctx.redraw()},step:1,min:-180,max:180})];
+  const spW=drop('Space',T.space,p=>{if(!p.firstChild)p.append(row('Letter spacing',T.steps[0]),row('Line spacing',T.steps[1]),row('Tilt',T.steps[2]),el('p','hint','For the whole text box.'));T.steps.forEach(s=>s.sync(true))},true);
+  const more=btn(TI.more,'More');
+  const moreW=drop('More',more,p=>{const k=key(),post=ctx.post(),own=isExtra(post,k),L=[],add=(t,fn,c)=>{const b=el('button',c||null,t);b.type='button';b.onclick=()=>{closePops();fn()};L.push(b)};
+    if(kind==='carousel'&&!own)add('Use this style on all slides',()=>applyStyleAll(k,textName(kind,k)));
+    add('Reset this text’s style',()=>{const was=structuredClone([post.styles||null,post.marks||null]);if(post.marks)delete post.marks[k];if(isStyled(post,k))resetStyle(ctx,k);else ctx.redraw();syncTool(kind);toast('Style reset','Undo',()=>{const [s,m]=was;s?post.styles=s:delete post.styles;m?post.marks=m:delete post.marks;ctx.redraw();syncTool(kind)})});
+    if(own)add('Remove this text',()=>removeExtra(kind,k),'danger');const m=el('div','menu-list');m.append(...L);p.replaceChildren(m)},true);
+  /* Default / None sits beside the title, so the colors stay on one line */
+  function lift(p){const top=el('div','pop-top'),b=p.querySelector('.ink-swatches .link-btn');p.prepend(top);top.append(p.querySelector('.psub-t'),b)}
+  function mark(row,c){row.querySelectorAll('.ink-swatch').forEach(b=>b.setAttribute('aria-pressed',String(!!c&&b.dataset.hex===c.toUpperCase())))}
+  function warn(){if(!T.low)return;const p=ctx.post(),bg=T.ownHl||(kind==='carousel'?resolveLook(p,packs[state.pack]).bg:thLook(p).bg),photo=(p.bg||{}).mode==='photo'&&!T.ownHl;T.low.classList.toggle('hidden',photo||!T.ownColor||contrast(T.ownColor,bg)>=3)}
+  const tools=el('div','tool-set');tools.append(fontW,T.size,sep(),inkW,hlW,T.b,T.i,T.u,sep(),spW,moreW);
+  const hint=el('span','ctx-hint','Click text to style it, double-click to type.');host.append(tools,hint);
+  T.sync=()=>{
+    const q=target(kind);tools.classList.toggle('hidden',!q);hint.classList.toggle('hidden',!!q);host.parentElement.classList.toggle('has-text',!!q);
+    if(!q){if(host.querySelector('.ctx-pop:not(.hidden)'))closePops();return}
+    const info=ctx.info()[q.key]||{},p=ctx.post(),list=FMT(kind).get(q.key),st=styleOf(p,q.key);
+    T.font.firstChild.textContent=fontName((!q.all&&markAt(kind,q,'font'))||info.font||'');T.size.sync();
+    T.ownColor=(!q.all&&markAt(kind,q,'color'))||st.color||'';T.colorNow=T.ownColor||info.color||'#003937';const h=markAt(kind,q,'hl');T.ownHl=h&&h!=='none'?h:'';
+    T.ink.querySelector('.bar').style.background=T.colorNow;const hb=T.hl.querySelector('.bar');hb.style.background=T.ownHl||'';hb.classList.toggle('off',!T.ownHl);
+    const it=!!info.allItalic||isItalic(kind,q);T.b.setAttribute('aria-pressed',String(allHave(list,q,'b')));T.u.setAttribute('aria-pressed',String(allHave(list,q,'u')));T.i.setAttribute('aria-pressed',String(it));T.i.disabled=!!info.allItalic;
+    T.steps.forEach(s=>s.sync());for(const [w,c] of [[inkW,T.ownColor],[hlW,T.ownHl]])if(!w.pop.classList.contains('hidden'))mark(w.pop,c);warn()};
+  TOOL[kind]=T;T.sync()}
+function syncTool(kind){const T=TOOL[kind];if(T)T.sync()}
+/* Cmd/Ctrl + B, I, U: on the picked text, or while typing on the slide */
+addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey)||e.altKey||e.shiftKey)return;const k=e.key.toLowerCase();if(!'biu'.includes(k)||overlayOpen())return;const kind=openKind();if(!kind||!target(kind))return;
+  const box=e.target.closest('input,textarea,select');if(box&&!box.closest('.inline-edit,.ghost-fields'))return;e.preventDefault();k==='i'?toggleItalicTool(kind):toggleMark(kind,k);syncTool(kind)},true);
 function fillEmpty(kind,key){const ta=fieldTa(kind,key);if(!ta)return;ta.value=textName(kind,key).replace(/ \(.*/,'');ta.dispatchEvent(new Event('input',{bubbles:true}));
   picked={on:IMG[kind].post().id,kind:'text',key};pickText(kind,key);kind==='carousel'?renderCanvas():thDraw();requestAnimationFrame(()=>inlineEdit(kind,key))}
 let selTimer=0;document.addEventListener('input',e=>{if(!e.target.closest||!e.target.closest('.ghost-fields'))return;const kind=e.target.closest('#thumbs')?'cover':'carousel';clearTimeout(selTimer);selTimer=setTimeout(()=>renderSelCard(kind),250)});
@@ -4555,7 +4629,7 @@ function removeExtra(kind,key){
   p.extra=extrasOf(p).filter(x=>x.key!==key);if(!p.extra.length)delete p.extra;
   if(kind==='carousel')delete p.content[key];else delete p[key];
   for(const k of ['marks','pos','styles'])if(p[k])delete p[k][key];
-  if(picked&&picked.key===key)picked=null;hideInkPop();
+  if(picked&&picked.key===key)picked=null;
   const back=()=>{p.extra=was.extra;if(kind==='carousel')p.content[key]=was.text;else p[key]=was.text;if(was.marks)(p.marks=p.marks||{})[key]=was.marks;if(was.pos)(p.pos=p.pos||{})[key]=was.pos;if(was.style)(p.styles=p.styles||{})[key]=was.style;kind==='carousel'?(save(),renderEditor()):(thSave(),thRender())};
   if(kind==='carousel'){save();renderEditor()}else{thSave();thRender()}
   toast('Text removed','Undo',back);
@@ -4565,9 +4639,9 @@ $('#thAddHead').onclick=()=>addExtra('cover','head');$('#thAddSmall').onclick=()
 function thExtraFields(){const t=thCur();$('#thExtraFields').replaceChildren(...extrasOf(t).map(x=>{
   const [label,hint]=EXTRA_LABEL[x.kind],f=el('div','field'),l=el('label',null,label),ta=el('textarea'),id='th_'+x.key;ta.id=id;l.htmlFor=id;ta.rows=2;ta.value=t[x.key]||'';
   ta.oninput=()=>{const T=thCur();adjustMarks(T,x.key,T[x.key]||'',ta.value);T[x.key]=ta.value;thSave();thDraw()};
-  const cap=()=>thCapture(x.key,ta);['select','keyup','mouseup'].forEach(ev=>ta.addEventListener(ev,cap));fmtKeys(ta,FMT_THUMB);
+  const cap=()=>thCapture(x.key,ta);['select','keyup','mouseup'].forEach(ev=>ta.addEventListener(ev,cap));
   const foot=el('div','field-foot'),rm=el('button','link-btn x-remove','Remove');rm.type='button';rm.onclick=()=>removeExtra('cover',x.key);foot.append(el('span','hint',hint),rm);
-  f.append(l,ta,foot,styleBar(CTX_COVER,x.key,label));f.addEventListener('focusin',()=>activate(f));return f}))}
+  f.append(l,ta,foot);return f}))}
 /* Delete or Backspace removes your own text box when it is picked on the slide */
 addEventListener('keydown',e=>{if(!['Delete','Backspace'].includes(e.key)||inField(e)||overlayOpen()||inlineBox)return;const kind=openKind();if(!kind||!picked||picked.kind!=='text')return;
   const p=IMG[kind].post();if(p&&picked.on===p.id&&isExtra(p,picked.key)){e.preventDefault();removeExtra(kind,picked.key)}});
@@ -4636,7 +4710,7 @@ function renderLibs(){
 libFile.onchange=async e=>{const files=[...e.target.files],kind=libFile.dataset.kind||'carousel';e.target.value='';const ids=[];
   for(const f of files){try{ids.push(await storeSlideImage(f))}catch{}}if(!ids.length){toast('Could not load that image');return}
   if(ids.length===1)usePhoto(kind,ids[0]);else{renderLibs();toast(ids.length+' photos added to Your photos. Tap one to use it.')}};
-window.__libsReady=true;renderSelCard('carousel');if(paneOf('#editor')!=='text'||paneOf('#thumbs')!=='text')renderLibs();
+window.__libsReady=true;buildTool('carousel');buildTool('cover');renderSelCard('carousel');renderSelCard('cover');if(paneOf('#editor')!=='text'||paneOf('#thumbs')!=='text')renderLibs();
 stickerFile.onchange=async e=>{const files=[...e.target.files],kind=stickerFile.dataset.kind||'carousel';e.target.value='';const ids=[];
   for(const f of files){try{const id=await storeSlideImage(f);const i=photoLib.indexOf(id);if(i>=0)photoLib.splice(i,1);libAdd(stickerLib,id);ids.push(id)}catch{}}
   if(!ids.length){toast('Could not load that sticker');return}saveLibs();renderLibs();if(ids.length===1)addImageIds(kind,ids,{w:.24,center:true});else toast(ids.length+' stickers saved. Tap one to add it.')};
