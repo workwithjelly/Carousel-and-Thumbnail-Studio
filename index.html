@@ -1201,6 +1201,21 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
 .chip:hover{border-color:var(--forest)}
 .sel-card .x-remove{margin-top:10px}
 .sel-card .style-bar{display:block;margin-top:4px}.sel-card .style-bar.hidden{display:none}
+.sel-colors{margin:2px 0 12px}.sel-ctop{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sel-color{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.sel-color .ink-swatch,.sel-color .color-pick{width:25px;height:25px;border-radius:50%;flex:none}
+.sel-color .ink-swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--forest)}
+.sel-warn{margin:8px 0 0;font-size:12px;color:#A8452E}.sel-warn.hidden{display:none}
+.font-box{margin:0 0 18px}
+.font-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.font-top .psub-t{margin:0}
+.font-up{position:relative;cursor:pointer}.font-up input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.font-up:focus-within{outline:2px solid var(--forest);outline-offset:3px}
+.font-row{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:10px;margin-bottom:8px}
+.font-row label{font-size:13px;color:#5F6B63;margin:0}
+.font-row select{width:100%;min-width:0;height:40px}
+.pop-h{margin:20px 0 8px!important;padding-top:16px;border-top:1px solid var(--line)}
+.ctx-pop .set-card{margin-bottom:4px}
+.ctx-pop .layout-picker{margin:14px 0 0}
 </style>
 </head>
 <body>
@@ -1241,7 +1256,7 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
       <p id="planError" class="imp-error hidden" role="alert"></p>
       <div id="planCarousel" class="plan-form">
         <label class="big-label" for="planText">Paste your slide copy, or the whole Notion page</label>
-        <textarea id="planText" class="big-field" rows="11" placeholder="Slide 1 · Cover&#10;Your headline, with one *italic* word&#10;A supporting line&#10;&#10;Slide 2 · Idea + in practice&#10;Your headline&#10;What it means: …&#10;In practice: …"></textarea>
+        <textarea id="planText" class="big-field" rows="11" placeholder="Slide 1 · Cover&#10;Your headline, with one *italic* word&#10;A supporting line&#10;&#10;Slide 2 · Content&#10;Your headline&#10;What it means: …&#10;In practice: …"></textarea>
         <div class="plan-acts"><button id="planRead" class="btn primary lg">Turn into slides</button><button id="importOpen" class="btn lg">Upload a spreadsheet</button><button id="planBlank" class="btn quiet lg">Start blank</button><button id="planCancelAdd" class="btn quiet lg hidden">Cancel</button></div>
       </div>
       <div id="planCover" class="plan-form hidden">
@@ -1303,7 +1318,14 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
 <div class="psec-b">
 <div id="roleTiles" class="tiles" role="group" aria-label="Slide layout"></div>
 <div id="closingPicker" class="field layout-picker hidden"><label>Closing layout</label><div id="closingStyle" class="seg" role="group" aria-label="Closing layout"><button type="button" data-v="list">List</button><button type="button" data-v="text">Text</button></div></div>
+      <div id="contentPicker" class="field layout-picker hidden"><label>Text in</label><div id="contentStyle" class="seg" role="group" aria-label="Content layout"></div></div>
       <p id="rolePurpose" class="role-purpose"></p>
+      <p class="psub-t pop-h">Template set</p>
+      <div class="set-card">
+      <div id="setSwatches" class="swatches" aria-hidden="true"></div>
+      <div class="set-info"><strong id="setName"></strong><small>For the whole carousel</small></div>
+      <button id="changeSet" class="btn sm">Change</button>
+    </div>
 </div></details></div></div><div class="ctx-item"><button type="button" class="ctx-btn" data-pop="bgPop" aria-expanded="false"><span id="ctxBgDot" class="ctx-dot"></span><span>Background</span></button><div id="bgPop" class="ctx-pop hidden"><details class="psec psec-flat" data-sec="v3-bg"><summary><span class="psec-t">Background</span><span class="psec-s" id="bgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
 
@@ -1326,7 +1348,7 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
       </div>
 </div>
 
-</div></details></div></div><span class="ctx-hint">Click a word to style it. Double-click to type.</span></div>
+</div></details></div></div><span class="ctx-hint">Click to style, double-click to type.</span></div>
     <div class="slide-wrap"><canvas id="sheet2" class="sheet b" width="540" height="675" aria-hidden="true"></canvas><canvas id="sheet1" class="sheet a" width="540" height="675" aria-hidden="true"></canvas>
     <div class="slide-frame"><canvas id="canvas" width="1080" height="1350" aria-label="Live preview of selected slide"></canvas><div id="gridCrop" class="grid-crop hidden" aria-hidden="true"><span></span><em>Hatched edges are hidden on your profile grid</em><span></span></div></div></div>
     <p id="fitBanner" class="fit-banner hidden" role="status"></p>
@@ -1338,25 +1360,10 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
 <div><p class="ink-help"><span title="It snaps into line. Hold Option/Alt to move it freely, or use the arrow keys to nudge it.">Drag text on the slide to move it.</span> <button id="posReset" class="link-btn hidden">Reset positions</button></p>
       <div id="selCard" class="sel-card"></div><div id="textFields" class="ghost-fields"></div>
 </div>
+<div class="font-box"><div class="font-top"><p class="psub-t">Fonts</p><label class="link-btn font-up" title="TTF, OTF or WOFF. Stays in this browser.">Upload a font<input id="uploadFont" type="file" accept=".ttf,.otf,.woff,.woff2" multiple></label></div>
+      <div class="font-row"><label for="headlineFont">Headline</label><select id="headlineFont"></select></div>
+      <div class="font-row"><label for="bodyFont">Body</label><select id="bodyFont"></select></div></div>
 <div class="field brand-field"><label for="brandName">Your name on slides</label><input id="brandName" type="text" maxlength="40" placeholder="Leave empty to hide it"></div>
-</div></details><details class="psec" data-sec="v3-look"><summary><span class="psec-t">Fonts and color</span><span class="psec-s" id="lookStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-<div class="psec-b">
-<div class="set-card">
-      <div id="setSwatches" class="swatches" aria-hidden="true"></div>
-      <div class="set-info"><strong id="setName"></strong><small>Template set</small></div>
-      <button id="changeSet" class="btn sm">Change</button>
-    </div>
-<details class="psub psub-fold" data-sec="ed-fonts"><summary><p class="psub-t">Fonts</p></summary>
-      <div class="field"><label for="headlineFont">Headline font</label><select id="headlineFont"></select></div>
-      <div class="field"><label for="bodyFont">Body font</label><select id="bodyFont"></select></div>
-      <div class="field"><label for="uploadFont">Upload your own</label><input id="uploadFont" type="file" accept=".ttf,.otf,.woff,.woff2" multiple><span class="hint">TTF, OTF or WOFF. Uploaded fonts stay in this browser.</span></div>
-</details><details class="psub psub-fold" data-sec="ed-ink"><summary><p class="psub-t">Selected text color</p></summary>
-      <p class="ink-help">Highlight words in a text field, then choose a color. The pop-up also has bold, italic, underline and size, or use Cmd/Ctrl + B, I, U.</p>
-      <p id="inkSelection" class="ink-selection" role="status">Select text to color</p>
-      <div id="inkPalette" class="ink-palette"></div>
-      <p id="inkWarning" class="ink-warning hidden" role="status"></p>
-      <button id="inkReset" class="link-btn hidden">Reset slide color</button>
-</details>
 </div></details></div><div class="ppane hidden" data-pane="photos"><div class="psub lib-sec"><div class="lib-head"><p class="psub-t">Your photos</p><button type="button" id="photoLibAll" class="link-btn hidden">Show all</button></div><div id="photoLib" class="lib-grid"></div><p class="hint lib-hint">Tap one to add it.</p></div><div class="psub grid-sec"><p class="psub-t">Photo layout</p><p class="hint">A photo in each part. Tap a part on the slide, then pick a photo.</p><div id="gridPick" class="grid-pick" role="group" aria-label="Photo layout"></div><button id="gridOff" type="button" class="link-btn hidden">Remove the photo layout</button></div><button type="button" id="bgRow" class="bg-row"><canvas width="88" height="88" aria-hidden="true"></canvas><span><strong>Background photo</strong><small>Sits behind your words</small></span><em>Change</em></button><details class="psec psec-flat" data-sec="ed-image2"><summary><span class="psec-t">On this slide</span><span class="psec-s" id="imgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b"><p class="psub-t pane-h">On this slide</p>
 
@@ -1387,6 +1394,8 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
     <div class="ctx-bar"><div class="ctx-item"><button type="button" class="ctx-btn" data-pop="thLayoutPop" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg><span>Layout</span><b id="thCtxLayoutName"></b></button><div id="thLayoutPop" class="ctx-pop hidden"><details class="psec psec-flat" data-sec="v3-th-layout"><summary><span class="psec-t">Layout</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
 <div id="thLayout" class="tiles" role="group" aria-label="Cover layout"></div>
+<p class="psub-t pop-h">Template set</p>
+<div id="thSet" class="seg" role="group" aria-label="Look"><button data-v="journal">Explainer</button><button data-v="cutout">Bold take</button><button data-v="paper">Paper</button></div>
 </div></details></div></div><div class="ctx-item"><button type="button" class="ctx-btn" data-pop="thBgPop" aria-expanded="false"><span id="thCtxBgDot" class="ctx-dot"></span><span>Background</span></button><div id="thBgPop" class="ctx-pop hidden"><details class="psec psec-flat" data-sec="v3-th-bg"><summary><span class="psec-t">Background</span><span class="psec-s" id="thBgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
 <div class="psub"><p class="psub-t">Background</p>
@@ -1403,7 +1412,7 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
       </div>
 </div>
 
-</div></details></div></div><span class="ctx-hint">Click a word to style it. Double-click to type.</span></div>
+</div></details></div></div><span class="ctx-hint">Click to style, double-click to type.</span></div>
     <div id="thFrameWrap" class="th-frame"><canvas id="thCanvas" width="1280" height="720" aria-label="Cover preview"></canvas></div>
     <div class="stage-foot"><span id="thHint"></span><label id="thGridRow" class="th-gridrow hidden"><input id="thGridToggle" type="checkbox" checked> Show profile grid crop</label></div>
   </main>
@@ -1416,23 +1425,11 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
       <div id="thBottomField" class="field hidden"><label for="thBottom">Bottom line</label><textarea id="thBottom" rows="2"></textarea></div>
 <div class="field"><label for="thLabel">Small label (optional)</label><textarea id="thLabel" rows="1" maxlength="40" placeholder="Series or episode"></textarea></div>
       <div id="thExtraFields"></div></div>
+<div class="font-box"><div class="font-top"><p class="psub-t">Fonts</p><label class="link-btn font-up" title="TTF, OTF or WOFF. Stays in this browser.">Upload a font<input id="thFontUpload" type="file" accept=".ttf,.otf,.woff,.woff2" multiple></label></div>
+      <div class="font-row"><label for="thHeadFontSel">Headline</label><select id="thHeadFontSel"></select></div>
+      <div class="font-row"><label for="thBodyFontSel">Small text</label><select id="thBodyFontSel"></select></div></div>
       </div>
 
-</div></details><details class="psec" data-sec="v3-th-look"><summary><span class="psec-t">Fonts and color</span><span class="psec-s" id="thLookStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-<div class="psec-b">
-<div class="psub"><p class="psub-t">Template set</p>
-      <div id="thSet" class="seg" role="group" aria-label="Look"><button data-v="journal">Explainer</button><button data-v="cutout">Bold take</button><button data-v="paper">Paper</button></div>
-</div>
-<details class="psub psub-fold" data-sec="th-fonts"><summary><p class="psub-t">Fonts</p></summary>
-      <div class="field"><label for="thHeadFontSel">Headline font</label><select id="thHeadFontSel"></select></div>
-      <div class="field"><label for="thBodyFontSel">Small text font <span class="hint">label and tags</span></label><select id="thBodyFontSel"></select></div>
-      <div class="field"><label for="thFontUpload">Upload your own</label><input id="thFontUpload" type="file" accept=".ttf,.otf,.woff,.woff2" multiple><span class="hint">TTF, OTF or WOFF. Shared with your carousels and kept in this browser.</span></div>
-</details><details class="psub psub-fold" data-sec="th-ink"><summary><p class="psub-t">Selected text color</p></summary>
-      <p class="ink-help">Highlight words in a text field, then choose a color. The pop-up also has bold, italic, underline and size, or use Cmd/Ctrl + B, I, U.</p>
-      <p id="thInkSel" class="ink-selection" role="status">Select text to color</p>
-      <div id="thInkPalette" class="ink-palette"></div>
-      <button id="thInkReset" class="link-btn hidden">Reset colors</button>
-</details>
 </div></details></div><div class="ppane hidden" data-pane="photos"><div class="psub lib-sec"><div class="lib-head"><p class="psub-t">Your photos</p><button type="button" id="thPhotoLibAll" class="link-btn hidden">Show all</button></div><div id="thPhotoLib" class="lib-grid"></div><p class="hint lib-hint">Tap one to add it.</p></div><button type="button" id="thBgRow" class="bg-row"><canvas width="88" height="88" aria-hidden="true"></canvas><span><strong>Background photo</strong><small>Sits behind your words</small></span><em>Change</em></button><details class="psec psec-flat" data-sec="v3-th-image"><summary><span class="psec-t">Frames and images</span><span class="psec-s" id="thImgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b"><p class="psub-t pane-h">Frames and images</p>
 
@@ -1580,13 +1577,18 @@ const roleOrder = ['cover','explanation','progression','transition','detail','cl
 /* ---------- Slide roles (unchanged content model) ---------- */
 const roles = {
   cover:{name:'Cover',purpose:'Topic + payoff. Headline up to ~12 words, supporting line up to ~12.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word to highlight it.'],sub:['Supporting line','Optional smaller text beneath the headline.']},sample:{eyebrow:'NOTION / SYSTEMS',title:'WHY YOUR\nNOTION GETS\nMESSY AGAIN',sub:'Even after a complete rebuild.'}},
-  explanation:{name:'Point',purpose:'One idea, explained. The headline is the point (~10 words). Body: 2–3 sentences, about 30–45 words.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word to highlight it.'],body:['Body text','A short paragraph beneath the headline.']},sample:{eyebrow:'THE PATTERN',title:'The workspace grows faster than the decisions behind it.',body:'A new database feels useful in the moment. A few months later, the team has two places for the same work and no clear reason to use either one.'}},
-  progression:{name:'Idea + in practice',purpose:'The idea, what it means, and what it looks like in real life. Headline ~10 words. Each section 1–3 sentences, about 20–35 words.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word to highlight it.'],firstLabel:['Section 1 label','Usually “What it means”.'],first:['Section 1 text','Text for the first section.'],secondLabel:['Section 2 label','Usually “In practice”.'],second:['Section 2 text','Text for the second section.']},sample:{eyebrow:'WHAT USUALLY HAPPENS',title:'It starts small.',firstLabel:'WEEK 1',first:'The new template looks clean. Everyone knows where things go.',secondLabel:'MONTH 3',second:'Tasks appear in two places. A page called “Misc” quietly becomes the default.'}},
-  transition:{name:'Big statement',purpose:'One line people remember. Headline up to ~8 words, optional line up to ~20.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Keep it short enough to read at a glance.'],body:['Supporting line','Optional smaller text beneath the headline.']},sample:{eyebrow:'BEFORE YOU REBUILD',title:'MAKE THE\nDECISIONS\nFIRST.',body:'The design gets easier once the job of the workspace is clear.'}},
-  detail:{name:'Point + image',purpose:'A point with a picture or screenshot as proof. Headline ~10 words, caption 1–2 sentences, up to ~30 words.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word to highlight it.'],body:['Body text','A short paragraph beneath the headline.']},sample:{eyebrow:'01 / THE PURPOSE',title:'What does your Notion need to do?',body:'Be specific. “Organize our business” is too broad. “Track client projects from proposal to delivery” tells you what information to keep and what to leave out.'}},
-  closing:{name:'Where I’d start',purpose:'The next step. Headline ~10 words, up to 3 short list items, one closing line.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','The next step, in one line.'],items:['List items','One item per line. Up to six.'],body:['Body text','A few sentences: where to start and why.'],sub:['Supporting line','Optional smaller line at the bottom, like a save prompt.']},sample:{eyebrow:'BEFORE YOU BUILD',title:'Three decisions\nto make first',items:'What the workspace is for\nHow work actually moves\nWho will keep it current',sub:'Save this before your next rebuild.'}}
+  explanation:{name:'Content',purpose:'One idea per slide. Headline ~10 words, body 2–3 sentences, about 30–45 words.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word to highlight it.'],body:['Body text','A short paragraph beneath the headline.']},sample:{eyebrow:'THE PATTERN',title:'The workspace grows faster than the decisions behind it.',body:'A new database feels useful in the moment. A few months later, the team has two places for the same work and no clear reason to use either one.'}},
+  progression:{name:'Two sections',purpose:'A headline and two short sections, like “What it means” and “In practice”. About 20–35 words each.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word to highlight it.'],firstLabel:['Section 1 label','Usually “What it means”.'],first:['Section 1 text','Text for the first section.'],secondLabel:['Section 2 label','Usually “In practice”.'],second:['Section 2 text','Text for the second section.']},sample:{eyebrow:'WHAT USUALLY HAPPENS',title:'It starts small.',firstLabel:'WEEK 1',first:'The new template looks clean. Everyone knows where things go.',secondLabel:'MONTH 3',second:'Tasks appear in two places. A page called “Misc” quietly becomes the default.'}},
+  transition:{name:'Big headline',purpose:'One line people remember. Headline up to ~8 words, optional line up to ~20.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Keep it short enough to read at a glance.'],body:['Supporting line','Optional smaller text beneath the headline.']},sample:{eyebrow:'BEFORE YOU REBUILD',title:'MAKE THE\nDECISIONS\nFIRST.',body:'The design gets easier once the job of the workspace is clear.'}},
+  detail:{name:'With an image',purpose:'A headline with a picture or screenshot as proof. Headline ~10 words, caption 1–2 sentences, up to ~30 words.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','Select a word to highlight it.'],body:['Body text','A short paragraph beneath the headline.']},sample:{eyebrow:'01 / THE PURPOSE',title:'What does your Notion need to do?',body:'Be specific. “Organize our business” is too broad. “Track client projects from proposal to delivery” tells you what information to keep and what to leave out.'}},
+  closing:{name:'Closing',purpose:'The next step. Headline ~10 words, up to 3 short list items, one closing line.',fields:{eyebrow:['Small label (optional)',''],title:['Headline','The next step, in one line.'],items:['List items','One item per line. Up to six.'],body:['Body text','A few sentences: where to start and why.'],sub:['Supporting line','Optional smaller line at the bottom, like a save prompt.']},sample:{eyebrow:'BEFORE YOU BUILD',title:'Three decisions\nto make first',items:'What the workspace is for\nHow work actually moves\nWho will keep it current',sub:'Save this before your next rebuild.'}}
 };
-const shortRole = {cover:'Cover',explanation:'Point',progression:'Idea + in practice',transition:'Big statement',detail:'Point + image',closing:'Where I’d start'};
+/* people see three layouts: Cover, Content, Closing. Content holds one block of text or two sections, Closing a list or text.
+   'transition' and 'detail' are older content arrangements: still drawn, and still used by uploaded templates. */
+const shortRole = {cover:'Cover',explanation:'Content',progression:'Content',transition:'Content',detail:'Content',closing:'Closing'};
+const longRole = {cover:'Cover',explanation:'Content',progression:'Two sections',transition:'Big headline',detail:'With an image',closing:'Closing'};
+const uiRoles = ['cover','explanation','progression','closing'];
+const contentRoles = ['explanation','progression','transition','detail'];
 /* soft word budgets per field: a guide, going over is allowed */
 const wordBudget={cover:{title:12,sub:12},explanation:{title:10,body:45},progression:{title:10,first:35,second:35},transition:{title:8,body:20},detail:{title:10,body:30},closing:{title:10,body:40,sub:12}};
 /* closing slides come as a list or as text; only the matching field shows */
@@ -1598,7 +1600,6 @@ const extraLabel=(p,k)=>{const x=extrasOf(p).find(x=>x.key===k);return x?EXTRA_L
 const activeFields=s=>[...Object.entries(roles[s.role].fields).filter(([k])=>s.role!=='closing'||(closingText(s)?k!=='items':k!=='body')),...extrasOf(s).map(x=>[x.key,EXTRA_LABEL[x.kind]])];
 const purposeOf=s=>closingText(s)?'The next step. Headline ~10 words, a short paragraph of about 40 words, one closing line.':roles[s.role].purpose;
 const wordCount=v=>String(v||'').replace(/\*/g,'').trim().split(/\s+/).filter(Boolean).length;
-const contentLayouts=['explanation','progression','transition','detail','closing'];
 const typeNames={cover:'Cover',content:'Content',closing:'Closing'};
 function slideType(s){return ['cover','content','closing'].includes(s.type)?s.type:s.role==='cover'?'cover':s.role==='closing'?'closing':'content'}
 function slideLabel(s){return shortRole[s.role]}
@@ -1856,7 +1857,7 @@ const CTX_SLIDE={post:()=>current(),info:()=>CANVAS_INFO,boxes:()=>CANVAS_BOXES,
 const CTX_COVER={post:()=>thCur(),info:()=>TH_INFO,boxes:()=>TH_BOXES,name:k=>({title:'Headline',bottom:'Bottom line',label:'Small label'})[k]||(extraLabel(thCur(),k)||[''])[0],redraw:()=>{thSave();thDraw()}};
 const sizeOf=(ctx,key)=>(ctx.info()[key]||{}).sz||0;
 const styleOf=(p,key)=>(p.styles||{})[key]||{};
-function setStyle(ctx,key,v){const p=ctx.post(),n={...styleOf(p,key),...v};p.styles={...p.styles,[key]:n};const twin=SIZE_PAIR[key];if(twin){const k=tiltOf(p,twin),m={...n};delete m.tilt;p.styles[twin]=k?{...m,tilt:k}:m}ctx.redraw()}
+function setStyle(ctx,key,v){const p=ctx.post(),n={...styleOf(p,key),...v};p.styles={...p.styles,[key]:n};const twin=SIZE_PAIR[key];if(twin){const k=tiltOf(p,twin),m={...n},tc=styleOf(p,twin).color;delete m.tilt;delete m.color;if(tc)m.color=tc;p.styles[twin]=k?{...m,tilt:k}:m}ctx.redraw()}
 const trackOf=(ctx,key)=>{const p=ctx.post(),t=styleOf(p,key).track;return t!==undefined?t:scaleOf(p.scale)[kindOf(p,key)+'Track']};
 const isStyled=(p,key)=>{const f=scaleOf(p.scale),k=kindOf(p,key);return !!(p.styles||{})[key]||f[k]!==1||f[k+'Lead']!==1||f[k+'Track']!==0};
 function resetStyle(ctx,key){
@@ -1880,8 +1881,8 @@ function styleBar(ctx,key,label,all){
   const line=cell('Lines',stepper(label+' line spacing',{get:()=>(ctx.info()[key]||{}).lead||1,set:v=>setStyle(ctx,key,{lead:v}),step:.05,min:.5,max:2.4,dec:2}));
   const lets=cell('Letters',stepper(label+' letter spacing',{get:()=>trackOf(ctx,key)*100,set:v=>setStyle(ctx,key,{track:v/100}),step:1,min:-10,max:20}));
   const tl=cell('Tilt',stepper(label+' tilt in degrees',{get:()=>tiltOf(ctx.post(),key),set:v=>{putTilt(ctx.post(),key,v);ctx.redraw()},step:1,min:-180,max:180}));
-  if(all){const b=el('button','link-btn style-all','Apply to all slides');b.type='button';b.title='Give this text the same size and spacing on every slide';b.onclick=()=>applyStyleAll(key,label);acts.append(b)}
-  const reset=el('button','link-btn style-reset','Reset');reset.type='button';reset.title='Go back to the layout’s own size, spacing and tilt';reset.setAttribute('aria-label','Reset '+label.toLowerCase()+' size and spacing');reset.onclick=()=>resetStyle(ctx,key);acts.append(reset);
+  if(all){const b=el('button','link-btn style-all','Apply to all slides');b.type='button';b.title='Give this text the same size, spacing and color on every slide';b.onclick=()=>applyStyleAll(key,label);acts.append(b)}
+  const reset=el('button','link-btn style-reset','Reset');reset.type='button';reset.title='Go back to the layout’s own size, spacing, tilt and color';reset.setAttribute('aria-label','Reset '+label.toLowerCase()+' size and spacing');reset.onclick=()=>resetStyle(ctx,key);acts.append(reset);
   w.append(grid,acts);
   w.sync=()=>{const p=ctx.post(),i=ctx.info()[key];w.classList.toggle('hidden',!i);if(!i)return;[size,line,lets,tl].forEach(x=>x.sync());
     reset.classList.toggle('off',!isStyled(p,key));acts.classList.toggle('hidden',!all&&!isStyled(p,key));
@@ -1914,7 +1915,7 @@ function rich(c,text,o){
   {const kind=o.scaleAs||(o.key==='title'?'head':'text'),R=RICH_SCALE,f=R[kind]||1,lm=R[kind+'Lead']||1,tr=R[kind+'Track']||0;
    if(f!==1||lm!==1||tr!==0)o={...o,size:Math.round(o.size*f),min:Math.max(10,Math.round(o.min*f)),lead:o.lead*lm,track:(o.track||0)+tr,italicTrack:o.italicTrack===undefined?undefined:o.italicTrack+tr}}
   const st=RICH_STYLE[o.sizeKey||o.key]||{},own=st.size;
-  if(st.lead)o={...o,lead:st.lead};
+  if(st.lead)o={...o,lead:st.lead};if(st.color)o={...o,color:st.color,itColor:st.color};
   if(st.track!==undefined){const d=st.track-(RICH_SCALE[(o.scaleAs||(o.key==='title'?'head':'text'))+'Track']||0);o={...o,track:(o.track||0)+d,italicTrack:o.italicTrack===undefined?undefined:o.italicTrack+d}}
   if(own){const oy=o.y+((o.key&&RICH_POS[o.key]||{}).dy||0);o={...o,size:own,min:10,h:Math.max(o.h,o.anchor==='bottom'?oy-40:RICH_H-40-oy)}}
   let raw=String(text||'');if(o.upper)raw=raw.toUpperCase();
@@ -2195,7 +2196,7 @@ try{customTemplates=JSON.parse(localStorage.getItem(CUSTOM_KEY))||[]}catch{custo
 customTemplates.forEach(t=>{try{packs['c_'+t.id]=buildPack(t)}catch{}});
 const KEY = 'jelly-carousel-studio-v2';
 function fresh(role){let ps=null;try{ps=packs[state.pack].samples}catch{}return {id:uid(),role,content:{...roles[role].sample,...((ps&&ps[role])||{})}}}
-function initial(){return {name:'Untitled carousel',pack:'journal',slides:roleOrder.map(r=>sampleSlide(r,'journal')),active:0,headlineFont:'',bodyFont:'',customFonts:[]}}
+function initial(){return {name:'Untitled carousel',pack:'journal',slides:uiRoles.map(r=>sampleSlide(r,'journal')),active:0,headlineFont:'',bodyFont:'',customFonts:[]}}
 function migrate(old){const map={hook:'cover',explain:'explanation',progression:'progression',statement:'transition',detail:'detail',checklist:'closing'};return {name:'Untitled carousel',pack:'journal',slides:old.slides.map(s=>{const r=map[s.layout]||'explanation';return {id:s.id||uid(),role:r,content:{...roles[r].sample,...s.content}}}),active:old.active||0,headlineFont:old.headlineFont||'',bodyFont:old.bodyFont||'',customFonts:old.customFonts||[]}}
 const LIB_KEY='jelly-carousel-library-v1',MAX_SLIDES=20;
 function normalize(st){
@@ -2398,7 +2399,7 @@ function renderPanel(){
   renderRoleTiles();
   $('#closingPicker').classList.toggle('hidden',s.role!=='closing');
   document.querySelectorAll('#closingStyle button').forEach(b=>{b.setAttribute('aria-pressed',String((closingText(s)?'text':'list')===b.dataset.v));b.onclick=()=>{if(b.dataset.v==='text')s.closingStyle='text';else delete s.closingStyle;save();renderEditor()}});
-  $('#rolePurpose').textContent=purposeOf(s);
+  renderContentStyle();$('#rolePurpose').textContent=purposeOf(s);
   $('#ctxLayoutName').textContent=shortRole[s.role]||'';
   $('#textFields').replaceChildren(...activeFields(s).sort((a,b)=>(a[0]==='eyebrow')-(b[0]==='eyebrow')).map(([key,[label,hint]])=>{
     const box=el('div','field'),id='f_'+key,l=el('label'),ta=el('textarea'),em=el('span','hint',hint);
@@ -2415,11 +2416,11 @@ function renderPanel(){
     if(unusedFields.has(key)){box.classList.add('unused');em.textContent='Your template’s design for this slide doesn’t show this field.'}
     const foot=el('div','field-foot');if(em.textContent)foot.append(em);if(wc)foot.append(wc);if(isExtra(s,key)){const rm=el('button','link-btn x-remove','Remove');rm.type='button';rm.onclick=()=>removeExtra('carousel',key);foot.append(rm)}box.append(l,ta);if(foot.childNodes.length)box.append(foot);box.append(styleBar(CTX_SLIDE,key,label,!isExtra(s,key)));if(key===(styling in roles[s.role].fields?styling:'title'))box.classList.add('styling');box.addEventListener('focusin',()=>{styling=key;activate(box)});updWc();return box;
   }));
-  renderPalette();renderPosReset();renderSelCard('carousel');
+  renderPosReset();renderSelCard('carousel');
   const fontList=[...baseFonts,...state.customFonts];
   for(const k of ['headlineFont','bodyFont']){
     const sel=$('#'+k);
-    sel.replaceChildren(el('option',null,`Set default (${fontName(packDefault(k))})`),...fontList.map(f=>{const o=el('option',null,f.name);o.value=f.id;return o}));
+    sel.replaceChildren(el('option',null,`${fontName(packDefault(k))} (default)`),...fontList.map(f=>{const o=el('option',null,f.name);o.value=f.id;return o}));
     sel.options[0].value='';sel.value=state[k]||'';
   }
 }
@@ -2429,7 +2430,7 @@ $('#brandName').oninput=e=>{brandName=e.target.value;try{localStorage.setItem(BR
 const STYLE_TWIN={body:'first',first:'body',second:'body'};
 function applyStyleAll(key,label){
   const from=current(),i=CANVAS_INFO[key];if(!i)return;
-  const st={size:i.sz,lead:i.lead,track:trackOf(CTX_SLIDE,key)},was=state.slides.map(s=>s.styles&&structuredClone(s.styles));let n=0,kept=false;
+  const own=styleOf(from,key).color,st={size:i.sz,lead:i.lead,track:trackOf(CTX_SLIDE,key),...(own?{color:own}:{})},was=state.slides.map(s=>s.styles&&structuredClone(s.styles));let n=0,kept=false;
   const base=key==='second'?'first':key==='secondLabel'?'firstLabel':key;
   state.slides.forEach(s=>{
     const has=roles[s.role].fields,keys=[base,STYLE_TWIN[base]].filter(k=>k&&k in has).flatMap(k=>SIZE_PAIR[k]?[k,SIZE_PAIR[k]]:[k]);
@@ -2452,13 +2453,24 @@ function add(role,type=role==='cover'?'cover':role==='closing'?'closing':'conten
   const first=document.querySelector('#textFields textarea');if(first)first.focus();
 }
 function changeRole(r,type=slideType(current())){
-  if(current().role!==r){delete current().pos;delete current().styles}
   const s=current();if(s.role===r&&slideType(s)===type)return;
-  if(s.role!==r){const keep=Object.fromEntries(extrasOf(s).map(x=>[x.key,s.content[x.key]||'']));s.content={...Object.fromEntries(Object.keys(roles[r].fields).map(k=>[k,s.content[k]||''])),...keep};s.role=r;s.marks=Object.fromEntries(Object.entries(s.marks||{}).filter(([k])=>k in roles[r].fields||isExtra(s,k)))}
+  if(s.role!==r){
+    const own=k=>isExtra(s,k),only=o=>{const n=Object.fromEntries(Object.entries(o||{}).filter(([k])=>own(k)));return Object.keys(n).length?n:null};
+    for(const k of ['pos','styles']){const n=only(s[k]);if(n)s[k]=n;else delete s[k]}
+    const all={...s.content},was=JSON.stringify([s.content,s.marks||{}]),back=s.away&&s.away.role===r&&s.away.now===was?s.away:null,has=k=>k in roles[r].fields,marks={...(s.marks||{})};
+    const before={role:s.role,content:structuredClone(s.content),marks:structuredClone(s.marks||{})};
+    if(back){s.content={...back.content,...only(all)};s.marks={...back.marks,...only(marks)}}
+    else{
+      const said=k=>String(all[k]||'').trim();
+      if(has('first')&&said('body')&&!said('first')){all.first=all.body;if(marks.body)marks.first=marks.body}
+      else if(has('body')&&!said('body')&&(said('first')||said('second'))){all.body=[all.first,all.second].filter(x=>String(x||'').trim()).join('\n\n');if(marks.first&&said('first'))marks.body=marks.first}
+      s.content={...Object.fromEntries(Object.keys(roles[r].fields).map(k=>[k,all[k]||''])),...only(all)};
+      s.marks=Object.fromEntries(Object.entries(marks).filter(([k])=>has(k)||own(k)))}
+    s.role=r;s.away={...before,now:JSON.stringify([s.content,s.marks])}}
   s.type=type;selection=null;
   save();renderEditor();
 }
-function changeType(type){changeRole(type==='cover'?'cover':type==='closing'?'closing':contentLayouts.includes(current().role)?current().role:'explanation',type)}
+function changeType(type){changeRole(type==='cover'?'cover':type==='closing'?'closing':contentRoles.includes(current().role)?current().role:'explanation',type)}
 function removeCurrent(){
   if(state.slides.length<=1)return;
   const at=state.active,[gone]=state.slides.splice(at,1);
@@ -2478,7 +2490,7 @@ $('#changeSet').onclick=()=>setTab('templates');
 const openSet=()=>editKind==='cover'?(thCur().set||'journal'):state.pack;
 
 /* Add-slide menu */
-$('#addMenu').replaceChildren(...[['cover','cover','Large headline'],['content','explanation','Pick its layout after adding it'],['closing','closing','Final slide, as a list or text'],['paste','','Paste copy for several slides']].map(([type,role,description])=>{const b=el('button');b.setAttribute('role','menuitem');b.append(el('strong',null,type==='paste'?'Paste more slides':typeNames[type]),el('small',null,description));b.onclick=type==='paste'?()=>{closeMenu();pickFormat('carousel');planAppend=true;$('#planText').value='';setTab('plan');$('#planText').focus()}:()=>add(role,type);return b}));
+$('#addMenu').replaceChildren(...[['cover','cover','Large headline'],['content','explanation','Headline and text, in one block or two sections'],['closing','closing','Final slide, as a list or text'],['paste','','Paste copy for several slides']].map(([type,role,description])=>{const b=el('button');b.setAttribute('role','menuitem');b.append(el('strong',null,type==='paste'?'Paste more slides':typeNames[type]),el('small',null,description));b.onclick=type==='paste'?()=>{closeMenu();pickFormat('carousel');planAppend=true;$('#planText').value='';setTab('plan');$('#planText').focus()}:()=>add(role,type);return b}));
 function closeMenu(){$('#addMenu').classList.add('hidden');$('#addSlide').setAttribute('aria-expanded','false')}
 $('#addSlide').onclick=e=>{e.stopPropagation();const open=$('#addMenu').classList.toggle('hidden');$('#addSlide').setAttribute('aria-expanded',String(!open))};
 document.addEventListener('click',e=>{if(!e.target.closest('.add-wrap'))closeMenu()});
@@ -2508,9 +2520,19 @@ const coverTiles={
 };
 function tile(name,svg,on,fn){const b=el('button','tile');b.type='button';b.innerHTML=svg;b.append(el('span',null,name));b.setAttribute('aria-pressed',String(!!on));b.onclick=fn;return b}
 function renderRoleTiles(){
-  $('#roleTiles').replaceChildren(...roleOrder.map(r=>tile(shortRole[r],wire(48,60,roleWire[r]),current().role===r,()=>{changeRole(r,r==='cover'?'cover':r==='closing'?'closing':'content');const n=$('#roleTiles').children[roleOrder.indexOf(r)];if(n)n.focus()})));
-  $('#lookStatus').textContent=packs[state.pack].name;
+  const type=slideType(current()),L=['cover','content','closing'];
+  $('#roleTiles').replaceChildren(...L.map((k,n)=>tile(typeNames[k],wire(48,60,roleWire[k==='content'?'explanation':k]),type===k,()=>{changeType(k);const b=$('#roleTiles').children[n];if(b)b.focus()})));
 }
+/* the ways a Content slide can hold its text. Uploaded templates also offer each extra content design they have. */
+function contentChoices(){
+  const s=current(),p=packs[state.pack];
+  if(p.layout==='custom'){const seen=[],out=[];contentRoles.forEach(r=>{const d=designFor(p,r);if(r==='progression'||!seen.includes(d))out.push(r);if(r!=='progression')seen.push(d)});
+    let n=0;return out.map(r=>[r,r==='progression'?'Two sections':'Design '+(++n)]).map((x,i,a)=>x[1]==='Design 1'&&a.filter(y=>y[1].startsWith('Design')).length===1?[x[0],'One block']:x)}
+  const out=[['explanation','One block'],['progression','Two sections']];if(['transition','detail'].includes(s.role))out.push([s.role,longRole[s.role]]);return out}
+function renderContentStyle(){
+  const s=current(),on=contentRoles.includes(s.role);$('#contentPicker').classList.toggle('hidden',!on);if(!on)return;
+  const list=contentChoices(),p=packs[state.pack],cur=list.some(([r])=>r===s.role)?s.role:(list.find(([r])=>r!=='progression'&&p.layout==='custom'&&designFor(p,r)===designFor(p,s.role))||list[0])[0];
+  $('#contentStyle').replaceChildren(...list.map(([r,n])=>{const b=el('button',null,n);b.type='button';b.setAttribute('aria-pressed',String(r===cur));b.onclick=()=>{if(r!==cur)changeRole(r,'content')};return b}))}
 /* the next slides peek out behind the one you're editing; this is only in the editor, never in an export */
 function renderSheets(){
   const n=state.slides.length;
@@ -2672,9 +2694,9 @@ function openPack(id){
   $('#tplCustomActs').classList.toggle('hidden',!packs[id].custom);
   $('#tplHide').classList.toggle('hidden',!!packs[id].custom);
   const inUse=id===openSet();$('#usePack').disabled=inUse;$('#usePack').textContent=inUse?'In use':'Use this set';
-  $('#roleCards').replaceChildren(...roleOrder.map((r,i)=>{
-    const card=el('article','role-card'),cv=el('canvas');cv.width=1080;cv.height=1350;paint(cv,{...sampleSlide(r,id),demo:true},i+1,6,id);
-    card.append(cv,el('strong',null,(i+1)+'. '+shortRole[r]),el('p',null,roles[r].purpose));return card;
+  $('#roleCards').replaceChildren(...(packs[id].custom?roleOrder:uiRoles).map((r,i)=>{
+    const card=el('article','role-card'),cv=el('canvas');cv.width=1080;cv.height=1350;paint(cv,{...sampleSlide(r,id),demo:true},i+1,packs[id].custom?6:4,id);
+    card.append(cv,el('strong',null,longRole[r]),el('p',null,roles[r].purpose));return card;
   }));
   $('#templates').scrollTop=0;
 }
@@ -2928,7 +2950,7 @@ function rememberColor(hex){if(!/^#[0-9a-f]{6}$/i.test(hex))return;hex=hex.toLow
   inkRefreshAll()}
 /* builds swatches + custom picker + Default; apply(hex|null) */
 function inkItems(apply,startColor){
-  const items=[],swatch=(name,hex)=>{const b=el('button','ink-swatch');b.type='button';b.style.background=hex;b.title=name+' '+hex;b.setAttribute('aria-label',name+' text color');
+  const items=[],swatch=(name,hex)=>{const b=el('button','ink-swatch');b.type='button';b.style.background=hex;b.dataset.hex=String(hex).toUpperCase();b.title=name+' '+hex;b.setAttribute('aria-label',name+' text color');
     b.addEventListener('mousedown',e=>e.preventDefault());b.onclick=()=>apply(hex);return b};
   INK_BRAND.forEach(([n,h])=>items.push(swatch(n,h)));
   const rec=recentColors();if(rec.length){items.push(el('span','ink-sep'));rec.forEach(h=>items.push(swatch('Your color',h)))}
@@ -2950,30 +2972,22 @@ function fmtRow(ta,F){
     el('span','ink-sep'),sizer);
   return row;
 }
-function showInkPop(ta,apply,F){const at=inkPopFor&&inkPopFor.ta===ta?inkPopFor.at:null;inkPopFor={ta,apply,F,at};const kids=[];if(F)kids.push(fmtRow(ta,F));const col=el('div','ink-colors'),sw=el('div','ink-swatches');sw.append(...inkItems(apply));col.append(el('span','ink-pop-t','Text color'),sw);kids.push(col);inkPop.replaceChildren(...kids);inkPop.classList.remove('hidden');placeInkPop()}
+function showInkPop(ta,apply,F){inkPopFor={ta,apply,F};const kids=[];if(F)kids.push(fmtRow(ta,F));const col=el('div','ink-colors'),sw=el('div','ink-swatches');sw.append(...inkItems(apply));col.append(el('span','ink-pop-t','Text color'),sw);kids.push(col);inkPop.replaceChildren(...kids);inkPop.classList.remove('hidden');placeInkPop()}
 function refreshInkPop(){if(!inkPopFor)return;const typing=inkPop.contains(document.activeElement)&&document.activeElement.matches('.stepper input');showInkPop(inkPopFor.ta,inkPopFor.apply,inkPopFor.F);if(typing){const i=inkPop.querySelector('.stepper input');if(i)i.focus()}}
-function placeInkPop(){if(!inkPopFor)return;const r=inkPopFor.at||inkPopFor.ta.getBoundingClientRect();if(!inkPopFor.at&&(r.bottom<0||r.top>innerHeight)){inkPop.classList.add('hidden');return}
+/* the text fields are off screen, so the menu sits under the picked words on the slide */
+function inkAnchor(){
+  const {ta,F}=inkPopFor;if(!ta.closest('.ghost-fields'))return ta.getBoundingClientRect();
+  const kind=ta.closest('#thumbs')?'cover':'carousel',r=F&&F.range(),box=r&&(kind==='carousel'?CANVAS_BOXES:TH_BOXES)[r.key],W=r?((kind==='carousel'?CANVAS_WORDS:TH_WORDS)[r.key]||[]).filter(x=>x.e>r.start&&x.s<r.end):[];
+  if(!W.length)return null;
+  return screenRect(kind,{x0:Math.min(...W.map(x=>x.x0)),x1:Math.max(...W.map(x=>x.x1)),y0:Math.min(...W.map(x=>x.y0)),y1:Math.max(...W.map(x=>x.y1)),tilt:box&&box.tilt,px:box&&box.px,py:box&&box.py})}
+function placeInkPop(){if(!inkPopFor)return;const r=inkAnchor();if(!r||r.bottom<0||r.top>innerHeight){inkPop.classList.add('hidden');return}
   inkPop.classList.remove('hidden');const w=inkPop.offsetWidth;inkPop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';inkPop.style.top=Math.min(innerHeight-inkPop.offsetHeight-8,r.bottom+6)+'px'}
 function hideInkPop(){inkPopFor=null;inkPop.classList.add('hidden')}
-document.addEventListener('pointerdown',e=>{if(inkPopFor&&e.target===inkPopFor.ta)inkPopFor.at=null},true);
 document.addEventListener('mousedown',e=>{if(!inkPopFor)return;if(inkPop.contains(e.target)||e.target===inkPopFor.ta)return;hideInkPop()});
 document.addEventListener('scroll',()=>placeInkPop(),true);addEventListener('resize',()=>placeInkPop());
 inkRefreshers.push(()=>{if(inkPopFor)showInkPop(inkPopFor.ta,inkPopFor.apply,inkPopFor.F)});
-function renderPalette(){
-  const s=current(),p=packs[state.pack],look=resolveLook({...s,textColor:null},p);
-  $('#inkPalette').replaceChildren(...inkItems(applySelectedColor,look.ink));
-}
-inkRefreshers.push(()=>{if(!$('#editor').classList.contains('hidden')){renderPalette();renderInk()}});
-function renderInk(){
-  const s=current(),r=selectedRange(),text=r?String(s.content[r.key]).slice(r.start,r.end).replace(/\s+/g,' ').trim():'';
-  $('#inkSelection').textContent=r?'Selected: “'+(text.length>36?text.slice(0,36)+'…':text)+'”':'Select text to color';
-  $('#inkPalette').querySelectorAll('button,input').forEach(x=>x.disabled=!r);
-  $('#inkReset').classList.toggle('hidden',!s.textColor);
-  const mark=r&&(s.marks?.[r.key]||[]).find(m=>m.start<=r.start&&m.end>=r.end),look=resolveLook(s,packs[state.pack]),low=mark&&s.bg?.mode!=='photo'&&contrast(mark.color,look.bg)<4.5;
-  $('#inkWarning').textContent=low?'Low contrast with this background. Your text may be hard to read.':'';
-  $('#inkWarning').classList.toggle('hidden',!low);
-}
-$('#inkReset').onclick=()=>{delete current().textColor;save();renderCanvas();refreshActiveThumb();renderInk();renderBg()};
+inkRefreshers.push(()=>{if(!$('#editor').classList.contains('hidden'))renderSelCard('carousel')});
+function renderInk(){syncCardColor('carousel')}
 function renderBg(){
   const s=current(),b=s.bg||{mode:'template'},mode=b.mode||'template';
   ctxDot('#ctxBgDot',b,packs[state.pack].colors[s.role][0]);
@@ -3042,8 +3056,8 @@ const roleWords=[
   ['cover',['cover','hook','intro','opening','title']],
   ['explanation',['point','text 1','explanation','explain','context','why']],
   ['progression',['idea in practice','idea practice','in practice','two sections','two parts','progression','progress','before after','stages','timeline']],
-  ['transition',['big statement','statement','transition','turn','break','divider']],
-  ['detail',['point image','point with image','image','text 2','detail','point detail','tip','step','lesson']],
+  ['transition',['big statement','big headline','statement','transition','turn','break','divider']],
+  ['detail',['with an image','point image','point with image','image','text 2','detail','point detail','tip','step','lesson']],
   ['closing',['where i d start','where id start','start here','list','closing','close','cta','summary','checklist','outro','takeaways','end']]
 ];
 const MAP_KEY='jelly-carousel-import-map';
@@ -3172,7 +3186,7 @@ $('#impPasteGo').onclick=()=>{const t=$('#impPaste').value;if(!t.trim()){importE
 $('#impSample').onclick=()=>{
   const esc=v=>/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
   const head=importFields.map(f=>f[1]),lines=[head.map(esc).join(',')];
-  for(const r of roleOrder){const c=roles[r].sample;lines.push(importFields.map(([k])=>k==='role'?typeNames[r==='cover'?'cover':r==='closing'?'closing':'content']:k==='layout'?r==='cover'||r==='closing'?'':shortRole[r]:k==='items'?String(c.items||'').split('\n').join(' | '):String(c[k]||'').replace(/\n/g,' ')).map(esc).join(','))}
+  for(const r of uiRoles){const c=roles[r].sample;lines.push(importFields.map(([k])=>k==='role'?typeNames[r==='cover'?'cover':r==='closing'?'closing':'content']:k==='layout'?r==='progression'?'Two sections':'':k==='items'?String(c.items||'').split('\n').join(' | '):String(c[k]||'').replace(/\n/g,' ')).map(esc).join(','))}
   download(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'}),'carousel-sample-sheet.csv');
 };
 $('#impGo').onclick=()=>{
@@ -3206,9 +3220,10 @@ $('#impGo').onclick=()=>{
 const planLayouts=[
   ['cover',['cover','cover slide','hook']],
   ['explanation',['point']],
-  ['progression',['idea in practice','idea and in practice','idea practice']],
-  ['transition',['big statement','statement']],
-  ['detail',['point image','point and image','point with image']],
+  ['content',['content','content slide','body','body slide']],
+  ['progression',['two sections','content two sections','idea in practice','idea and in practice','idea practice']],
+  ['transition',['big statement','big headline','statement']],
+  ['detail',['with an image','point image','point and image','point with image']],
   ['closing',['where i d start','where id start','where i would start','closing','closing slide','close']]
 ];
 const planLayoutOf=v=>{const n=norm(v),hit=planLayouts.find(([,w])=>w.includes(n));return hit?hit[0]:null};
@@ -3342,7 +3357,7 @@ function planSlide(p,i,n,forced){
   const isLabel=b=>PLAN_SECTION.test(b.plain);
   const sections=blocks.some(isLabel);
   const list=blocks.length>1&&blocks.every(b=>b.kind==='li'||(blocks.length>2&&planWords(b.plain)<=9));
-  let role=forced||p.layout||(i===0?'cover':sections?'progression':i===n-1&&n>1?'closing':!p.topic&&blocks.length===1&&planWords(blocks[0].plain)<=PLAN_LONG?'transition':'explanation');
+  let role=forced||(p.layout==='content'?(sections?'progression':'explanation'):p.layout)||(i===0?'cover':sections?'progression':i===n-1&&n>1?'closing':'explanation');
   if(blocks.length>1&&/^\(.+\)$/.test(blocks[0].plain))eyebrow=blocks.shift().plain.slice(1,-1);
   const first=blocks[0],long=first&&planWords(first.plain)>PLAN_LONG;
   if(p.topic&&(p.numbered||blocks.length<2||list||long||isLabel(first))){title=p.topic;rest=blocks}
@@ -3415,7 +3430,7 @@ function renderPlan(){
     const fr=measureFit(()=>withFonts(look,()=>drawThumb(cv,slide,i,n,pk))),crowded=Object.keys(fr).some(k=>k in roles[slide.role].fields);
     cv.setAttribute('role','img');cv.setAttribute('aria-label','Slide '+(i+1)+': '+snippet(slide));
     sel.setAttribute('aria-label','Layout for slide '+(i+1));
-    sel.append(...roleOrder.map(r=>{const o=el('option',null,shortRole[r]);o.value=r;return o}));sel.value=slide.role;
+    sel.append(...(uiRoles.includes(slide.role)?uiRoles:[...uiRoles,slide.role]).map(r=>{const o=el('option',null,r==='progression'?'Content, two sections':longRole[r]);o.value=r;return o}));sel.value=slide.role;
     sel.onchange=()=>{plan.forced[i]=sel.value;renderPlan();const s=$('#planPreview').children[i].querySelector('select');if(s)s.focus()};
     li.append(cv,sel);if(crowded)li.append(el('small','warn','Crowded. Trim it in Edit.'));else if(guessed)li.append(el('small',null,'Layout picked for you'));
     return li;
@@ -3568,11 +3583,11 @@ function drawZones(c,zones,o,index,total,opts={}){
   for(const z of zones){
     let t=zoneText(z,o,index,total);if(!t.trim())continue;
     if(z.upper)t=t.toUpperCase();
-    const color=opts.override?(ACCENT_FIELDS.includes(z.field)?opts.override.accent:opts.override.ink):z.color;
+    const color=opts.override?(ACCENT_FIELDS.includes(z.field)?opts.override.accent:opts.override.ink):z.color,own1=(RICH_STYLE[z.field]||{}).color;
     const font=(opts.fonts&&(z.field==='title'?opts.fonts.head:opts.fonts.body))||z.font;
     const mk=opts.marks&&!['items','number'].includes(z.field)?opts.marks[z.field]:null;
     const st=RICH_STYLE[z.field]||{},own=st.size,lh=st.lead||z.lh||1.2;spacing(c,(st.track||0)*(own||z.size)+'px');
-    c.save();rotateAt(c,st.tilt,z.x+z.w/2,z.y+z.h/2);blockA(c,t,z.x,z.y,z.w,own?Math.max(z.h,RICH_H-40-z.y):z.h,own||z.size,lh,font,(z.italic?'italic ':'')+(z.weight||'400'),color,own?10:Math.max(12,Math.round(z.size*.45)),z.align||'left',mk);c.restore();spacing(c,'0px');
+    c.save();rotateAt(c,st.tilt,z.x+z.w/2,z.y+z.h/2);blockA(c,t,z.x,z.y,z.w,own?Math.max(z.h,RICH_H-40-z.y):z.h,own||z.size,lh,font,(z.italic?'italic ':'')+(z.weight||'400'),own1||color,own?10:Math.max(12,Math.round(z.size*.45)),z.align||'left',mk);c.restore();spacing(c,'0px');
     if(lastFit){noteInfo(z.field,{sz:lastFit.sz,lead:lh,capped:!!own&&lastFit.sz<own});if(own)lastFit.size=lastFit.sz}
     noteFit(z.field);
   }
@@ -3731,12 +3746,12 @@ function renderSetup(){
   $('#tplDesignList').replaceChildren(...setup.designs.map((x,i)=>{
     const b=el('button','tpl-design'+(i===setup.sel?' active':'')),tc=el('canvas'),t=el('span');
     tc.width=96;tc.height=120;const cx=tc.getContext('2d');if(x.bitmap)drawCover(cx,x.bitmap,96,120);else{cx.fillStyle=x.bg;cx.fillRect(0,0,96,120)}
-    t.append(el('strong',null,'Design '+(i+1)),el('small',null,x.roles.length?x.roles.map(r=>shortRole[r]).join(', '):'Not used yet'),el('small',null,x.zones.length+(x.zones.length===1?' text box':' text boxes')));
+    t.append(el('strong',null,'Design '+(i+1)),el('small',null,x.roles.length?x.roles.map(r=>longRole[r]).join(', '):'Not used yet'),el('small',null,x.zones.length+(x.zones.length===1?' text box':' text boxes')));
     b.append(tc,t);b.onclick=()=>{setup.sel=i;setup.zone=-1;renderSetup()};return b;
   }));
   if(!d)return;
   $('#tplRoles').replaceChildren(...roleOrder.map(r=>{
-    const owner=setup.designs.findIndex(x=>x.roles.includes(r)),on=d.roles.includes(r),b=el('button','role-chip',shortRole[r]);
+    const owner=setup.designs.findIndex(x=>x.roles.includes(r)),on=d.roles.includes(r),b=el('button','role-chip',longRole[r]);
     b.setAttribute('aria-pressed',String(on));b.title=on?roles[r].name:(owner>-1?'Now on design '+(owner+1)+'. Click to move it here.':roles[r].name);
     b.onclick=()=>{setup.designs.forEach(x=>x.roles=x.roles.filter(y=>y!==r));if(!on)d.roles.push(r);else{const other=setup.designs.find(x=>x!==d)||d;other.roles.push(r)}renderSetup()};
     return b;
@@ -4282,7 +4297,7 @@ function thSegs(){
   $('#thLayout').replaceChildren(...coverTiles[kind].map(([v,name,svg])=>{const b=tile(name,wire(ww,wh,svg),t.layout===v,null);b.dataset.v=v;return b}));
   $('#thCopySize').textContent=kind==='reel'?'Copy to YouTube size':'Copy to Reel size';
   {const tl=coverTiles[kind].find(x=>x[0]===t.layout);$('#thCtxLayoutName').textContent=tl?tl[1]:''}
-  thTitleBar();$('#thLookStatus').textContent=(packs[t.set]||packs.journal).name;$('#thBgStatus').textContent={template:'Template',color:'Color',photo:'Photo'}[(t.bg||{}).mode||'template'];
+  thTitleBar();$('#thBgStatus').textContent={template:'Template',color:'Color',photo:'Photo'}[(t.bg||{}).mode||'template'];
   thImgCount();
   $('#thGridRow').classList.toggle('hidden',t.format!=='reel');
   $('#thGridToggle').checked=thShowGrid;
@@ -4355,7 +4370,7 @@ function thFontsUI(){
   const defs={thHeadFontSel:thHeadFont({...t,headFont:''}),thBodyFontSel:''};
   [['thHeadFontSel','headFont'],['thBodyFontSel','bodyFont']].forEach(([id,k])=>{
     const sel=$('#'+id),dn=k==='headFont'?fontName(defs[id]):'EB Garamond italic + Bricolage';
-    sel.replaceChildren(el('option',null,`Set default (${dn})`),...list.map(f=>{const o=el('option',null,f.name);o.value=f.id;return o}));
+    sel.replaceChildren(el('option',null,`${dn} (default)`),...list.map(f=>{const o=el('option',null,f.name);o.value=f.id;return o}));
     sel.options[0].value='';sel.value=t[k]||'';
   });
 }
@@ -4371,16 +4386,8 @@ const FMT_THUMB={ctx:CTX_COVER,text:k=>String(thCur()[k]||''),range:()=>thPick,g
 const TH_FIELDS={thLabel:'label',thTitle:'title',thBottom:'bottom'};
 Object.entries(TH_FIELDS).forEach(([id,key])=>{const ta=$('#'+id);const cap=()=>{thPick=ta.selectionStart<ta.selectionEnd?{key,start:ta.selectionStart,end:ta.selectionEnd}:null;if(thPick)showInkPop(ta,thApplyColor,FMT_THUMB);else if(inkPopFor&&inkPopFor.ta===ta)hideInkPop();thInk()};['select','keyup','mouseup'].forEach(ev=>ta.addEventListener(ev,cap));fmtKeys(ta,FMT_THUMB)});
 function thApplyColor(hex){fmtApply(FMT_THUMB,'color',hex||null)}
-inkRefreshers.push(()=>{if(!$('#thumbs').classList.contains('hidden'))thInk()});
-function thInk(){
-  const t=thCur(),L=thLook(t);
-  $('#thInkPalette').replaceChildren(...inkItems(thApplyColor,L.ink));
-  const txt=thPick?String(t[thPick.key]||'').slice(thPick.start,thPick.end).replace(/\s+/g,' ').trim():'';
-  $('#thInkSel').textContent=thPick?'Selected: “'+(txt.length>36?txt.slice(0,36)+'…':txt)+'”':'Select text to color';
-  $('#thInkPalette').querySelectorAll('button,input').forEach(x=>x.disabled=!thPick);
-  const any=Object.values(t.marks||{}).some(a=>a&&a.length);$('#thInkReset').classList.toggle('hidden',!any);
-}
-$('#thInkReset').onclick=()=>{const t=thCur(),was=t.marks;t.marks={};thSave();thDraw();thInk();toast('Text colors reset','Undo',()=>{t.marks=was;thSave();thDraw();thInk()})};
+inkRefreshers.push(()=>{if(!$('#thumbs').classList.contains('hidden'))renderSelCard('cover')});
+function thInk(){syncCardColor('cover')}
 $('#thGridToggle').onchange=e=>{thShowGrid=e.target.checked;thDraw()};
 ['thLabel','thTitle','thBottom'].forEach(id=>{$('#'+id).oninput=e=>{const k={thLabel:'label',thTitle:'title',thBottom:'bottom'}[id],T=thCur();adjustMarks(T,k,T[k]||'',e.target.value);T[k]=e.target.value;thSave();thDraw();clearTimeout(thRail.t);thRail.t=setTimeout(thRail,400)}});
 $('#thFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)addCoverImage(f)};
@@ -4460,8 +4467,6 @@ function pickWord(kind,key,p,shift){
   ta.focus({preventScroll:true});
   if(!w)return;let a=w.s,b=w.e;if(shift&&had){a=Math.min(a,had[0]);b=Math.max(b,had[1])}
   ta.setSelectionRange(a,b);kind==='carousel'?captureSelection(key,ta):thCapture(key,ta);
-  if(inkPopFor&&inkPopFor.ta===ta){const W=(kind==='carousel'?CANVAS_WORDS:TH_WORDS)[key].filter(x=>x.s>=a&&x.e<=b),bx={x0:Math.min(...W.map(x=>x.x0)),x1:Math.max(...W.map(x=>x.x1)),y0:Math.min(...W.map(x=>x.y0)),y1:Math.max(...W.map(x=>x.y1)),tilt:box&&box.tilt,px:box&&box.px,py:box&&box.py};
-    inkPopFor.at=screenRect(kind,bx);placeInkPop()}
 }
 /* double-click: type right on the slide, in a small box over the words */
 let inlineBox=null;
@@ -4494,7 +4499,7 @@ function renderSelCard(kind){
   if(key){const head=el('div','sel-head'),tt=el('div','sel-title'),edit=el('button','btn sm','Edit text');tt.append(el('span','sel-k','Selected'),el('strong',null,short(key)));
     edit.type='button';edit.onclick=()=>inlineEdit(kind,key);head.append(tt,edit);kids.push(head);
     const budget=kind==='carousel'?(wordBudget[p.role]||{})[key]:null;if(budget){const n=wordCount(textOf(kind,key));kids.push(el('p','sel-wc'+(n>budget?' over':''),n+' / ~'+budget+' words'))}
-    kids.push(styleBar(kind==='carousel'?CTX_SLIDE:CTX_COVER,key,short(key),kind==='carousel'&&!isExtra(p,key)));
+    kids.push(colorRow(kind,key),styleBar(kind==='carousel'?CTX_SLIDE:CTX_COVER,key,short(key),kind==='carousel'&&!isExtra(p,key)));
     if(isExtra(p,key)){const rm=el('button','link-btn x-remove','Remove this text');rm.type='button';rm.onclick=()=>removeExtra(kind,key);kids.push(rm)}}
   else kids.push(el('p','sel-empty','Click any text on the slide to pick it. Click a word to style it, double-click to type.'));
   const empty=keys.filter(k=>!textOf(kind,k).replace(/\*/g,'').trim()&&!isExtra(p,k));
@@ -4503,8 +4508,28 @@ function renderSelCard(kind){
     if(kind==='carousel')paint(cv,q,1,1);else paintThumb(cv,q,.25);const shown=new Set(Object.keys(RICH_BOXES));for(let i=empty.length-1;i>=0;i--)if(!shown.has(empty[i]))empty.splice(i,1)}
   if(empty.length){const row=el('div','sel-add');row.append(el('span','sel-k','Add to this '+(kind==='carousel'?'slide':'cover')));
     empty.forEach(k=>{const b=el('button','chip','+ '+short(k));b.type='button';b.onclick=()=>fillEmpty(kind,k);row.append(b)});kids.push(row)}
-  card.replaceChildren(...kids);syncSizes(scopeOf(kind));
+  card.replaceChildren(...kids);syncSizes(scopeOf(kind));syncCardColor(kind);
 }
+/* one click colors the whole text box; words you colored on their own follow it */
+function setTextColor(kind,key,hex){
+  const ctx=kind==='carousel'?CTX_SLIDE:CTX_COVER,p=ctx.post(),st={...styleOf(p,key)};if(hex)st.color=hex;else{delete st.color;if(kind==='carousel'&&p.textColor)delete p.textColor}
+  p.styles={...p.styles,[key]:st};if(!Object.keys(st).length)delete p.styles[key];if(!Object.keys(p.styles).length)delete p.styles;
+  if(p.marks&&p.marks[key])p.marks[key]=p.marks[key].map(m=>{const n={...m};delete n.color;return n}).filter(m=>markProps(m).length);
+  if(kind==='carousel')selection=null;else thPick=null;const ta=fieldTa(kind,key);if(ta)ta.setSelectionRange(ta.value.length,ta.value.length);
+  hideInkPop();ctx.redraw();syncCardColor(kind);
+  const bar=document.querySelector((kind==='carousel'?'#selCard':'#thSelCard')+' .style-bar');if(bar&&bar.sync)bar.sync()}
+function syncCardColor(kind){
+  const row=document.querySelector((kind==='carousel'?'#selCard':'#thSelCard')+' .sel-color');if(!row)return;
+  const p=IMG[kind].post(),key=row.dataset.key,c=(styleOf(p,key).color||'').toUpperCase();
+  row.querySelectorAll('.ink-swatch').forEach(b=>b.setAttribute('aria-pressed',String(!!c&&b.dataset.hex===c)));
+  const bg=kind==='carousel'?resolveLook(p,packs[state.pack]).bg:thLook(p).bg,photo=(p.bg||{}).mode==='photo',cols=[c,...((p.marks||{})[key]||[]).map(m=>m.color)].filter(Boolean);
+  const low=!photo&&cols.some(x=>contrast(x,bg)<3),w=row.parentElement.querySelector('.sel-warn');w.classList.toggle('hidden',!low)}
+function colorRow(kind,key){
+  const wrap=el('div','sel-colors'),row=el('div','sel-color');row.dataset.key=key;row.setAttribute('role','group');row.setAttribute('aria-label','Color of this text');
+  row.append(...inkItems(hex=>setTextColor(kind,key,hex),styleOf(IMG[kind].post(),key).color));
+  const df=row.querySelector('.link-btn');if(df)df.title='Go back to the template’s color';
+  const top=el('div','sel-ctop');top.append(el('span','sel-k','Color'));if(df)top.append(df);
+  wrap.append(top,row,el('p','sel-warn hidden','Hard to read on this background.'));return wrap}
 function fillEmpty(kind,key){const ta=fieldTa(kind,key);if(!ta)return;ta.value=textName(kind,key).replace(/ \(.*/,'');ta.dispatchEvent(new Event('input',{bubbles:true}));
   picked={on:IMG[kind].post().id,kind:'text',key};pickText(kind,key);kind==='carousel'?renderCanvas():thDraw();requestAnimationFrame(()=>inlineEdit(kind,key))}
 let selTimer=0;document.addEventListener('input',e=>{if(!e.target.closest||!e.target.closest('.ghost-fields'))return;const kind=e.target.closest('#thumbs')?'cover':'carousel';clearTimeout(selTimer);selTimer=setTimeout(()=>renderSelCard(kind),250)});

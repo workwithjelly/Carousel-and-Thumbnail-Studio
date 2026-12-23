@@ -56,19 +56,19 @@ Slide 1 · Cover
 4 signs your team has outgrown its *shared drive*
 and what to do about each one
 
-Slide 2 · Idea + in practice
+Slide 2 · Content
 Give every file *one home*.
 What it means: The same proposal lives in three places.
 In practice: Pick one place for each type of file, and link to it everywhere else.
 
-Slide 3 · Where I'd start
+Slide 3 · Closing
 Start with *one folder*.
 Pick the one your team opens most
 Agree on a naming format
 Give it an owner
 ```
 
-- **Layout names:** Cover, Point, Idea + in practice, Big statement, Point + image, Where I'd start. Leave the name out and the studio picks one for you.
+- **Layout names:** Cover, Content, Closing. A Content slide with labels like "What it means:" and "In practice:" becomes two sections. Leave the name out and the studio picks one for you. Older names (Point, Idea + in practice, Big statement, Point + image, Where I'd start) still work.
 - **Italics and bold** come along when you paste from Notion or a doc. An italic word becomes the highlight.
 - **Notes stay off the slides:** sections like "Caption", "Voice" or "Receipts to grab" are skipped.
 - **Two drafts on one page?** You choose which one to use.
@@ -95,13 +95,13 @@ Fonts and colors can be changed in both, so pick by what you're saying, not by t
 
 ### Make carousels
 - **Paste a plan** and get the whole carousel, or start blank. Use Add slide → Paste more slides to add to one you've started.
-- **Two built-in template sets** (Explainer and Bold take), each with a cover, four content layouts (Point, Idea + in practice, Big statement, Point + image) and a Where I'd start closing slide (as a list or as text).
+- **Two built-in template sets** (Explainer and Bold take), each with a cover, a Content slide (one block of text or two sections) and a Closing slide (a list or text).
 - **Up to 20 slides** per carousel. Drag to reorder, duplicate, or delete.
 - **Add as many images as you want** to a slide or a cover, one at a time or several at once. Click one to size, tilt, reorder or remove it.
 - **Edit on the slide:** click a word to style it (bold, italic, underline, size, color), Shift-click to add the next words, and double-click to type right on the slide.
-- **Text, Photos and Stickers tabs:** there are no text boxes to type in on the side; all text is edited on the slide. The Text tab shows the size, spacing and tilt of the text you picked, and offers any empty text the layout can show. Add your own headline or smaller words anywhere; reuse every photo you have uploaded from Your photos; save PNG stickers once and tap to add them to any slide or cover.
+- **Text, Photos and Stickers tabs:** there are no text boxes to type in on the side; all text is edited on the slide. The Text tab shows the color, size, spacing and tilt of the text you picked, keeps the headline and body fonts in view, and offers any empty text the layout can show. Add your own headline or smaller words anywhere; reuse every photo you have uploaded from Your photos; save PNG stickers once and tap to add them to any slide or cover.
 - **Photo layouts:** one photo, two side by side, two stacked, or four, behind your words. Tap a part, then pick a photo.
-- **Layout and Background** sit in a small bar above the canvas.
+- **Layout and Background** sit in a small bar above the canvas. The template set is under Layout.
 - **Move anything:** drag text and images on slides and covers. Pieces snap to the center, the margins and each other, with a guide line to show it. Hold Option/Alt to move freely, or nudge with the arrow keys.
 - **Tilt anything:** click a piece of text, an image or a cover photo, then turn the round handle. It straightens itself near 0, and Shift turns in steps of 15°. You can also type an exact angle.
 - **Highlight a word:** select it and click Highlight. The same pop-up has bold, underline, size and color. Shortcuts: Cmd/Ctrl + I to highlight, B for bold, U for underline.

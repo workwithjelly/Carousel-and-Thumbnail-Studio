@@ -40,7 +40,7 @@ The whole studio is one file: HTML, CSS and JavaScript together. Slides are draw
   - `colors`: per slide type, `[background, text, accent]`
   - `imageBox`: default position and width for an added image, per slide type
   - `samples`: the example text shown in the gallery and in a new carousel
-- **Slide types** are in `roles` and `roleOrder`: `cover`, `explanation` (Point), `progression` (Idea + in practice), `transition` (Big statement), `detail` (Point + image), `closing` (Where I’d start). Soft word budgets per field live in `wordBudget`. Their text fields (`eyebrow`, `title`, `body`, `sub`, `items`…) are defined in `roles`.
+- **Slide types** are in `roles` and `roleOrder`: `cover`, `explanation` (Content), `progression` (Content, two sections), `closing` (Closing). `transition` and `detail` are older content arrangements, kept for existing slides and uploaded templates. `uiRoles` lists the ones people can pick. Soft word budgets per field live in `wordBudget`. Their text fields (`eyebrow`, `title`, `body`, `sub`, `items`…) are defined in `roles`.
 
 ### How a slide is drawn
 - **`paint()`**: draws the background, texture and image, then hands off to the set's painter.
