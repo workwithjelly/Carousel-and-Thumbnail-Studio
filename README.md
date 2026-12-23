@@ -87,6 +87,8 @@ Give it an owner
 
 **Bold take** is for opinions, stories and big statements, where the headline does the work. Few words per slide, big headlines and a big image.
 
+**Paper collage** is for things you built, launches and behind the scenes: fiber paper, a white serif headline and screenshots around it.
+
 Fonts and colors can be changed in both, so pick by what you're saying, not by the look.
 
 ## Everything it can do
