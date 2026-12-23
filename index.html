@@ -1187,6 +1187,20 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
 .inline-edit textarea{display:block;width:100%;border:0;outline:0;resize:none;background:transparent;font:500 17px/1.35 var(--sans);color:var(--forest);field-sizing:content;min-height:2.6em;max-height:50vh}
 .inline-edit small{display:block;font-size:11px;color:#7A837C;margin-top:4px}
 @media(max-width:1180px){.ptabs{position:static;box-shadow:none}.ctx-hint{display:none}}
+.ghost-fields{position:fixed!important;left:-10000px;top:0;width:340px;opacity:0;pointer-events:none}
+.sel-card{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px;margin:0 0 14px}
+.sel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sel-title{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sel-k{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#7A837C}
+.sel-title strong{font:650 15px var(--sans);color:var(--forest)}
+.sel-wc{font-size:12px;color:#7A837C;margin:-4px 0 8px}.sel-wc.over{color:#B4553E}
+.sel-empty{font-size:13px;color:#5F6B63;line-height:1.45;margin:0}
+.sel-add{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.sel-add .sel-k{width:100%;margin-bottom:2px}
+.chip{height:30px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font:500 12.5px var(--sans);color:var(--forest);cursor:pointer}
+.chip:hover{border-color:var(--forest)}
+.sel-card .x-remove{margin-top:10px}
+.sel-card .style-bar{display:block;margin-top:4px}.sel-card .style-bar.hidden{display:none}
 </style>
 </head>
 <body>
@@ -1321,8 +1335,8 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
   <aside class="panel card" aria-label="Slide controls">
 <div class="ptabs" role="tablist" aria-label="Edit"><button type="button" role="tab" data-pane="text" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text</button><button type="button" role="tab" data-pane="photos" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>Photos</button><button type="button" role="tab" data-pane="stickers" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M14 3.5H6A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5h8l6.5-6.5V6A2.5 2.5 0 0 0 18 3.5h-4z"/><path d="M14 20.5V16a2 2 0 0 1 2-2h4.5"/></svg>Stickers</button></div><div class="ppane" data-pane="text"><div class="add-text"><button type="button" id="addHead" class="add-head">Add a headline</button><button type="button" id="addSmall" class="add-small">Add smaller words</button></div><details class="psec psec-flat" data-sec="v3-text"><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
-<div><p class="ink-help"><span title="It snaps into line. Hold Option/Alt to move it freely, or use the arrow keys to nudge it.">Drag text on the slide to move it. Click it to tilt it.</span> <button id="posReset" class="link-btn hidden">Reset positions</button></p>
-      <div id="textFields"></div>
+<div><p class="ink-help"><span title="It snaps into line. Hold Option/Alt to move it freely, or use the arrow keys to nudge it.">Drag text on the slide to move it.</span> <button id="posReset" class="link-btn hidden">Reset positions</button></p>
+      <div id="selCard" class="sel-card"></div><div id="textFields" class="ghost-fields"></div>
 </div>
 <div class="field brand-field"><label for="brandName">Your name on slides</label><input id="brandName" type="text" maxlength="40" placeholder="Leave empty to hide it"></div>
 </div></details><details class="psec" data-sec="v3-look"><summary><span class="psec-t">Fonts and color</span><span class="psec-s" id="lookStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -1396,11 +1410,12 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
   <aside class="panel card" aria-label="Cover controls">
 <div class="ptabs" role="tablist" aria-label="Edit"><button type="button" role="tab" data-pane="text" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text</button><button type="button" role="tab" data-pane="photos" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>Photos</button><button type="button" role="tab" data-pane="stickers" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M14 3.5H6A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5h8l6.5-6.5V6A2.5 2.5 0 0 0 18 3.5h-4z"/><path d="M14 20.5V16a2 2 0 0 1 2-2h4.5"/></svg>Stickers</button></div><div class="ppane" data-pane="text"><div class="add-text"><button type="button" id="thAddHead" class="add-head">Add a headline</button><button type="button" id="thAddSmall" class="add-small">Add smaller words</button></div><details class="psec psec-flat" data-sec="v3-th-text"><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
-<div><p class="ink-help"><span title="It snaps into line. Hold Option/Alt to move it freely, or use the arrow keys to nudge it.">Drag text on the cover to move it. Click it to tilt it.</span> <button id="thPosReset" class="link-btn hidden">Reset positions</button></p>
+<div><p class="ink-help"><span title="It snaps into line. Hold Option/Alt to move it freely, or use the arrow keys to nudge it.">Drag text on the cover to move it.</span> <button id="thPosReset" class="link-btn hidden">Reset positions</button></p>
+      <div id="thSelCard" class="sel-card"></div><div class="ghost-fields">
       <div class="field"><label for="thTitle">Headline</label><textarea id="thTitle" rows="2"></textarea><span id="thTitleHint" class="hint"></span></div>
       <div id="thBottomField" class="field hidden"><label for="thBottom">Bottom line</label><textarea id="thBottom" rows="2"></textarea></div>
 <div class="field"><label for="thLabel">Small label (optional)</label><textarea id="thLabel" rows="1" maxlength="40" placeholder="Series or episode"></textarea></div>
-      <div id="thExtraFields"></div>
+      <div id="thExtraFields"></div></div>
       </div>
 
 </div></details><details class="psec" data-sec="v3-th-look"><summary><span class="psec-t">Fonts and color</span><span class="psec-s" id="thLookStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -1722,7 +1737,7 @@ function tiltHandle(cv,redraw,commit){
   const end=e=>{if(!turning)return;turning=null;e.stopImmediatePropagation();cv.style.cursor='';leaveField();commit()};
   cv.addEventListener('pointerup',end,true);cv.addEventListener('pointercancel',end,true);
 }
-function unpick(){if(!picked)return;picked=null;document.body.dataset.tab==='thumbs'?thDraw():renderCanvas()}
+function unpick(){if(selKey){const k=openKind();if(k&&selKey[k]){selKey[k]=null;renderSelCard(k)}}if(!picked)return;picked=null;document.body.dataset.tab==='thumbs'?thDraw():renderCanvas()}
 function leaveField(){const a=document.activeElement;if(a&&a.matches('textarea,input'))a.blur();hideInkPop()}
 /* ---------- Undo and redo ---------- */
 /* One list per post, for as long as the studio is open. Quick changes in a row (typing, holding +) count as one step. */
@@ -2400,7 +2415,7 @@ function renderPanel(){
     if(unusedFields.has(key)){box.classList.add('unused');em.textContent='Your template’s design for this slide doesn’t show this field.'}
     const foot=el('div','field-foot');if(em.textContent)foot.append(em);if(wc)foot.append(wc);if(isExtra(s,key)){const rm=el('button','link-btn x-remove','Remove');rm.type='button';rm.onclick=()=>removeExtra('carousel',key);foot.append(rm)}box.append(l,ta);if(foot.childNodes.length)box.append(foot);box.append(styleBar(CTX_SLIDE,key,label,!isExtra(s,key)));if(key===(styling in roles[s.role].fields?styling:'title'))box.classList.add('styling');box.addEventListener('focusin',()=>{styling=key;activate(box)});updWc();return box;
   }));
-  renderPalette();renderPosReset();
+  renderPalette();renderPosReset();renderSelCard('carousel');
   const fontList=[...baseFonts,...state.customFonts];
   for(const k of ['headlineFont','bodyFont']){
     const sel=$('#'+k);
@@ -4029,7 +4044,7 @@ for(const kind of Object.keys(IMG))$(IMG[kind].file).onchange=e=>{const f=[...e.
     for(const [i,m] of imgsOf(s).entries()){if(skip===i)continue;const ib=imgBoxOf(m);vx.push((ib.x0+ib.x1)/2,ib.x0,ib.x1);hy.push((ib.y0+ib.y1)/2,ib.y0,ib.y1)}
     return snapBox(box,vx,hy,cv,1080);
   };
-  cv.addEventListener('pointerdown',e=>{const s=current(),p=pt(e),h=hitAt(s,p);if(!h){unpick();gridTap(s,p);return}if(h.kind==='img'){pickImg('carousel',h.i);renderImg()}else picked={on:s.id,kind:h.kind,key:h.key};
+  cv.addEventListener('pointerdown',e=>{const s=current(),p=pt(e),h=hitAt(s,p);if(!h){unpick();gridTap(s,p);return}if(h.kind==='img'){pickImg('carousel',h.i);renderImg()}else{picked={on:s.id,kind:h.kind,key:h.key};pickText('carousel',h.key)}
     if(h.kind==='img'){const im=imgsOf(s)[h.i];drag={kind:'img',i:h.i,im,p,cx:im.cx,cy:im.cy,box:imgBoxOf(im),moved:false}}
     else{const P=(s.pos||{})[h.key]||{};drag={kind:'text',key:h.key,p,dx:P.dx||0,dy:P.dy||0,box:{...CANVAS_BOXES[h.key]},moved:false}}
     drag.shift=e.shiftKey;cv.setPointerCapture(e.pointerId);e.preventDefault()});
@@ -4304,7 +4319,7 @@ function thFields(){
 }
 async function thRender(){
   startHistory('cover');if(!thReady){thReady=true;await loadWebFonts();await PAPER.ready;await thPreload()}
-  thPick=null;thSegs();thFields();thExtraFields();thFontsUI();thInk();thImages();renderLibs();
+  thPick=null;thSegs();thFields();thExtraFields();renderSelCard('cover');thFontsUI();thInk();thImages();renderLibs();
   thRail();thDraw();
 }
 $('#thSet').onclick=e=>{const b=e.target.closest('button');if(!b)return;setCoverSet(b.dataset.v);thSave();thRender()};
@@ -4400,7 +4415,7 @@ async function exportCover(){const b=$('#downloadAll');if(b.disabled)return;b.di
     return snapBox(box,vx,hy,cv,D.w)};
   cv.addEventListener('pointerdown',e=>{const p=pt(e),k=tHit(p),t=thCur(),n=k?-1:imgAt(t,p);
     if(n>=0){pickImg('cover',n);renderImgs('cover');const im=imgsOf(t)[n];td={im,key:n,p,cx:im.cx,cy:im.cy,box:imgBoxOf(im),moved:false};cv.setPointerCapture(e.pointerId);e.stopImmediatePropagation();e.preventDefault();thDraw();return}
-    if(!k){unpick();return}picked={on:t.id,kind:'text',key:k};const P=(t.pos||{})[k]||{};
+    if(!k){unpick();return}picked={on:t.id,kind:'text',key:k};pickText('cover',k);const P=(t.pos||{})[k]||{};
     td={key:k,p,dx:P.dx||0,dy:P.dy||0,box:{...TH_BOXES[k]},moved:false,shift:e.shiftKey};cv.setPointerCapture(e.pointerId);e.stopImmediatePropagation();e.preventDefault()});
   cv.addEventListener('pointermove',e=>{if(!td)return;const t=thCur(),p=pt(e);let mx=p.x-td.p.x,my=p.y-td.p.y;if(!td.moved&&Math.hypot(mx,my)<4)return;td.moved=true;
     const b=td.box,sn=e.altKey?{ax:0,ay:0,g:[]}:tSnap({x0:b.x0+mx,y0:b.y0+my,x1:b.x1+mx,y1:b.y1+my,tilt:b.tilt},td.key,t);mx+=sn.ax;my+=sn.ay;TH_GUIDES=sn.g;
@@ -4440,9 +4455,9 @@ function thCapture(key,ta){thPick=ta.selectionStart<ta.selectionEnd?{key,start:t
 /* a click on a word selects it in its text box (Shift-click adds the next words), and the style pop-up opens right under it */
 function pickWord(kind,key,p,shift){
   const box=(kind==='carousel'?CANVAS_BOXES:TH_BOXES)[key],w=wordAt((kind==='carousel'?CANVAS_WORDS:TH_WORDS)[key],box,p),ta=fieldTa(kind,key);if(!ta)return;
-  setPane(scopeOf(kind),'text');const f=ta.closest('.field');
+  setPane(scopeOf(kind),'text');pickText(kind,key);
   const had=document.activeElement===ta&&ta.selectionStart<ta.selectionEnd?[ta.selectionStart,ta.selectionEnd]:null;
-  ta.focus({preventScroll:true});if(f){activate(f);setTimeout(()=>f.scrollIntoView({block:'nearest',behavior:'smooth'}),60)}
+  ta.focus({preventScroll:true});
   if(!w)return;let a=w.s,b=w.e;if(shift&&had){a=Math.min(a,had[0]);b=Math.max(b,had[1])}
   ta.setSelectionRange(a,b);kind==='carousel'?captureSelection(key,ta):thCapture(key,ta);
   if(inkPopFor&&inkPopFor.ta===ta){const W=(kind==='carousel'?CANVAS_WORDS:TH_WORDS)[key].filter(x=>x.s>=a&&x.e<=b),bx={x0:Math.min(...W.map(x=>x.x0)),x1:Math.max(...W.map(x=>x.x1)),y0:Math.min(...W.map(x=>x.y0)),y1:Math.max(...W.map(x=>x.y1)),tilt:box&&box.tilt,px:box&&box.px,py:box&&box.py};
@@ -4466,6 +4481,34 @@ document.addEventListener('pointerdown',e=>{if(inlineBox&&!inlineBox.contains(e.
   for(const [k,b] of Object.entries(boxes)){if(ok&&!ok.has(k))continue;const z=toBox(p,b);if(z.x<b.x0-12||z.x>b.x1+12||z.y<b.y0-12||z.y>b.y1+12)continue;const a=(b.x1-b.x0)*(b.y1-b.y0);if(a<ba){ba=a;best=k}}
   if(best){e.preventDefault();inlineEdit(kind,best)}})});
 
+/* the Text tab shows the text you picked on the slide: its size, spacing and tilt, plus anything empty you can add */
+var selKey={carousel:null,cover:null},selOn={carousel:null,cover:null};
+function pickText(kind,key){selKey[kind]=key;selOn[kind]=IMG[kind].post().id;renderSelCard(kind)}
+const textName=(kind,key)=>(kind==='carousel'?(roles[current().role].fields[key]?.[0]||(extraLabel(current(),key)||[''])[0]):CTX_COVER.name(key))||'Text';
+function textKeys(kind){const p=IMG[kind].post();return kind==='carousel'?activeFields(p).map(([k])=>k):['title','label',...(p.layout==='stack'?['bottom']:[]),...extrasOf(p).map(x=>x.key)]}
+const textOf=(kind,key)=>{const p=IMG[kind].post();return String((kind==='carousel'?p.content[key]:p[key])||'')};
+function renderSelCard(kind){
+  const card=$(kind==='carousel'?'#selCard':'#thSelCard');if(!card||!selKey||!window.__libsReady)return;const p=IMG[kind].post(),keys=textKeys(kind);let key=selKey[kind];
+  if(key&&(selOn[kind]!==p.id||!keys.includes(key)||!textOf(kind,key).replace(/\*/g,'').trim()))key=selKey[kind]=null;
+  const kids=[],short=k=>textName(kind,k).replace(/ \(.*/,'');
+  if(key){const head=el('div','sel-head'),tt=el('div','sel-title'),edit=el('button','btn sm','Edit text');tt.append(el('span','sel-k','Selected'),el('strong',null,short(key)));
+    edit.type='button';edit.onclick=()=>inlineEdit(kind,key);head.append(tt,edit);kids.push(head);
+    const budget=kind==='carousel'?(wordBudget[p.role]||{})[key]:null;if(budget){const n=wordCount(textOf(kind,key));kids.push(el('p','sel-wc'+(n>budget?' over':''),n+' / ~'+budget+' words'))}
+    kids.push(styleBar(kind==='carousel'?CTX_SLIDE:CTX_COVER,key,short(key),kind==='carousel'&&!isExtra(p,key)));
+    if(isExtra(p,key)){const rm=el('button','link-btn x-remove','Remove this text');rm.type='button';rm.onclick=()=>removeExtra(kind,key);kids.push(rm)}}
+  else kids.push(el('p','sel-empty','Click any text on the slide to pick it. Click a word to style it, double-click to type.'));
+  const empty=keys.filter(k=>!textOf(kind,k).replace(/\*/g,'').trim()&&!isExtra(p,k));
+  if(empty.length){/* only offer what this layout actually shows: draw a copy with sample words and see which appear */
+    const cv=document.createElement('canvas'),q=kind==='carousel'?{...p,content:{...p.content}}:{...p};empty.forEach(k=>{if(kind==='carousel')q.content[k]='Sample words';else q[k]='Sample words'});
+    if(kind==='carousel')paint(cv,q,1,1);else paintThumb(cv,q,.25);const shown=new Set(Object.keys(RICH_BOXES));for(let i=empty.length-1;i>=0;i--)if(!shown.has(empty[i]))empty.splice(i,1)}
+  if(empty.length){const row=el('div','sel-add');row.append(el('span','sel-k','Add to this '+(kind==='carousel'?'slide':'cover')));
+    empty.forEach(k=>{const b=el('button','chip','+ '+short(k));b.type='button';b.onclick=()=>fillEmpty(kind,k);row.append(b)});kids.push(row)}
+  card.replaceChildren(...kids);syncSizes(scopeOf(kind));
+}
+function fillEmpty(kind,key){const ta=fieldTa(kind,key);if(!ta)return;ta.value=textName(kind,key).replace(/ \(.*/,'');ta.dispatchEvent(new Event('input',{bubbles:true}));
+  picked={on:IMG[kind].post().id,kind:'text',key};pickText(kind,key);kind==='carousel'?renderCanvas():thDraw();requestAnimationFrame(()=>inlineEdit(kind,key))}
+let selTimer=0;document.addEventListener('input',e=>{if(!e.target.closest||!e.target.closest('.ghost-fields'))return;const kind=e.target.closest('#thumbs')?'cover':'carousel';clearTimeout(selTimer);selTimer=setTimeout(()=>renderSelCard(kind),250)});
+
 /* your own text boxes: "Add a headline" / "Add smaller words" */
 function paintExtras(c,p,o){
   extrasOf(p).forEach((x,i)=>{const hd=x.kind==='head',raw=o.text(x.key);
@@ -4480,7 +4523,7 @@ function addExtra(kind,which){
   p.extra=[...extrasOf(p),{key,kind:which,y:y==null?(which==='head'?.36:.62):y}];
   if(kind==='carousel'){p.content[key]=txt;save();renderEditor()}else{p[key]=txt;thSave();thRender()}
   picked={on:p.id,kind:'text',key};kind==='carousel'?renderCanvas():thDraw();setPane(scopeOf(kind),'text');
-  const ta=fieldTa(kind,key);if(ta){ta.focus({preventScroll:true});ta.select();const f=ta.closest('.field');if(f){activate(f);f.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+  pickText(kind,key);requestAnimationFrame(()=>inlineEdit(kind,key));
 }
 function removeExtra(kind,key){
   const p=IMG[kind].post(),was=structuredClone({extra:p.extra,text:kind==='carousel'?p.content[key]:p[key],marks:(p.marks||{})[key],pos:(p.pos||{})[key],style:(p.styles||{})[key]});
@@ -4568,7 +4611,7 @@ function renderLibs(){
 libFile.onchange=async e=>{const files=[...e.target.files],kind=libFile.dataset.kind||'carousel';e.target.value='';const ids=[];
   for(const f of files){try{ids.push(await storeSlideImage(f))}catch{}}if(!ids.length){toast('Could not load that image');return}
   if(ids.length===1)usePhoto(kind,ids[0]);else{renderLibs();toast(ids.length+' photos added to Your photos. Tap one to use it.')}};
-window.__libsReady=true;if(paneOf('#editor')!=='text'||paneOf('#thumbs')!=='text')renderLibs();
+window.__libsReady=true;renderSelCard('carousel');if(paneOf('#editor')!=='text'||paneOf('#thumbs')!=='text')renderLibs();
 stickerFile.onchange=async e=>{const files=[...e.target.files],kind=stickerFile.dataset.kind||'carousel';e.target.value='';const ids=[];
   for(const f of files){try{const id=await storeSlideImage(f);const i=photoLib.indexOf(id);if(i>=0)photoLib.splice(i,1);libAdd(stickerLib,id);ids.push(id)}catch{}}
   if(!ids.length){toast('Could not load that sticker');return}saveLibs();renderLibs();if(ids.length===1)addImageIds(kind,ids,{w:.24,center:true});else toast(ids.length+' stickers saved. Tap one to add it.')};
