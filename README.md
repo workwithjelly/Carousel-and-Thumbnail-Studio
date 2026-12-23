@@ -99,8 +99,9 @@ Fonts and colors can be changed in both, so pick by what you're saying, not by t
 - **Up to 20 slides** per carousel. Drag to reorder, duplicate, or delete.
 - **Add as many images as you want** to a slide or a cover, one at a time or several at once. Click one to size, tilt, reorder or remove it.
 - **One text toolbar above the canvas:** font, size, color, highlight, bold, italic, underline, spacing and tilt. Click text to style the whole box, click a word again to style only that word (Shift-click for more), and double-click to type. Cmd/Ctrl + B, I, U work too.
-- **Text, Photos and Stickers tabs:** there are no text boxes to type in on the side; all text is edited on the slide. The Text tab keeps the headline and body fonts in view, counts words, and offers any empty text the layout can show. Add your own headline or smaller words anywhere; reuse every photo you have uploaded from Your photos; save PNG stickers once and tap to add them to any slide or cover.
-- **Photo layouts:** one photo, two side by side, two stacked, or four, behind your words. Tap a part, then pick a photo.
+- **Text tab:** an outline of every piece of text on the slide, in reading order and in its own font, with a word count. Click a row to pick that text, double-click to type. Empty text the layout can show has an Add link, and New text adds your own headline or body text anywhere.
+- **Photos tab:** choose where the photo goes, then pick it from your photos. It can sit loose on the slide, or behind your words as one photo, side by side, top and bottom, or in four. Covers also have In the frame. Photos you upload stay there to reuse, and you can drop files straight onto the tab.
+- **Stickers tab:** save PNGs once, then click to add them to any slide or cover.
 - **Layout and Background** sit in a small bar above the canvas. The template set is under Layout.
 - **Move anything:** drag text and images on slides and covers. Pieces snap to the center, the margins and each other, with a guide line to show it. Hold Option/Alt to move freely, or nudge with the arrow keys.
 - **Tilt anything:** click a piece of text, an image or a cover photo, then turn the round handle. It straightens itself near 0, and Shift turns in steps of 15°. You can also type an exact angle.

@@ -1129,21 +1129,10 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
 .more-imgs{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.more-imgs .psub-t{margin:0 0 10px}
 /* ---------- Tabs, canvas bar, libraries (Dec 2026) ---------- */
 .panel{padding-top:20px}
-.ptabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px;border-radius:999px;background:#ECEAE3;margin:0 0 20px;position:sticky;top:-20px;z-index:6;box-shadow:0 -14px 0 14px var(--paper)}
-.ptabs button{display:flex;align-items:center;justify-content:center;gap:6px;height:36px;border:0;border-radius:999px;background:transparent;font:600 13px var(--sans);color:#5F6B63;cursor:pointer}
-.ptabs button:hover{color:var(--forest)}
-.ptabs button[aria-selected="true"]{background:var(--surface);color:var(--forest);box-shadow:0 1px 3px rgba(0,57,55,.13)}
-.ptabs .i{width:16px;height:16px}
 .ppane.hidden{display:none}
 .panel .psec.psec-flat{border:0!important;background:transparent!important;margin:0!important}
 .psec.psec-flat>summary{display:none!important}
 .psec.psec-flat>.psec-b{padding:0!important}
-.pane-h{margin:18px 0 8px}
-.add-text{display:grid;gap:8px;margin:0 0 18px}
-.add-text button{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px 16px;color:var(--forest);cursor:pointer;transition:border-color .12s,box-shadow .12s}
-.add-text button:hover{border-color:var(--forest);box-shadow:0 2px 10px rgba(0,57,55,.08)}
-.add-head{font:700 21px/1.1 var(--sans);letter-spacing:-.015em}
-.add-small{font:400 15px/1.3 var(--sans)}
 .ctx-bar{width:100%;max-width:550px;display:flex;align-items:center;gap:4px;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:999px;flex:none}
 #thumbs .ctx-bar{max-width:980px}
 .ctx-item{position:relative}
@@ -1157,56 +1146,11 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
 .ctx-pop{position:absolute;top:calc(100% + 10px);left:0;width:340px;max-height:min(72vh,600px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 44px rgba(27,37,31,.17);padding:16px 18px;z-index:40}
 .ctx-pop.hidden{display:none}
 .slide-frame{width:min(100%,520px,calc((100vh - 300px)*.8))}
-.bg-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;margin:18px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:left;cursor:pointer}
-.bg-row:hover{border-color:var(--forest)}
-.bg-row canvas{width:44px;height:44px;border-radius:8px;background:#ECEAE3;flex:none}
-.bg-row span{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
-.bg-row strong{font:600 13.5px var(--sans);color:var(--forest)}
-.bg-row small{font-size:12px;color:#7A837C}
-.bg-row em{font-style:normal;font-size:12.5px;color:#5F6B63}
-.lib-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.lib-head .psub-t{margin:0}
-.lib-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
-.lib-cell{position:relative;aspect-ratio:1;min-width:0}
-.lib-tile{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px;overflow:hidden;background:#ECEAE3;padding:0;cursor:pointer;display:block}
-.lib-tile canvas{width:100%;height:100%;display:block}
-.lib-tile:hover canvas{opacity:.85}
-.lib-tile:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
-.lib-tile.sticker{background:repeating-conic-gradient(#F1EFE9 0 25%,#FBFAF6 0 50%) 0 0/14px 14px}
-.lib-tile.add{display:grid!important;place-items:center;font-size:24px;font-weight:300;color:var(--forest);border:1px dashed var(--line-strong);background:transparent}
-.lib-tile.add:hover{border-color:var(--forest);background:#F6F5F0}
-.lib-cell .x{position:absolute;z-index:2;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--forest);font-size:14px;line-height:22px;padding:0;display:none;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.lib-cell:hover .x,.lib-cell:focus-within .x{display:block}
-.lib-hint{margin-top:8px}
-.grid-sec{margin-top:18px}
-.grid-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:4px;border-radius:10px;background:#ECEAE3;margin-top:10px}
-.grid-pick button{height:40px;border:0;border-radius:7px;background:transparent;display:grid;place-items:center;color:#5F6B63;cursor:pointer}
-.grid-pick button[aria-pressed="true"]{background:var(--surface);color:var(--forest);box-shadow:0 1px 3px rgba(0,57,55,.13)}
-.grid-pick svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
 .inline-edit{position:fixed;z-index:60;background:rgba(255,255,255,.97);border:1.5px solid var(--forest);border-radius:10px;box-shadow:0 12px 36px rgba(27,37,31,.2);padding:8px 10px 6px}
 .inline-edit textarea{display:block;width:100%;border:0;outline:0;resize:none;background:transparent;font:500 17px/1.35 var(--sans);color:var(--forest);field-sizing:content;min-height:2.6em;max-height:50vh}
 .inline-edit small{display:block;font-size:11px;color:#7A837C;margin-top:4px}
 @media(max-width:1180px){.ptabs{position:static;box-shadow:none}.ctx-hint{display:none}}
 .ghost-fields{position:fixed!important;left:-10000px;top:0;width:340px;opacity:0;pointer-events:none}
-.sel-card{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px;margin:0 0 14px}
-.sel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.sel-title{display:flex;flex-direction:column;gap:3px;min-width:0}
-.sel-k{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#7A837C}
-.sel-title strong{font:650 15px var(--sans);color:var(--forest)}
-.sel-wc{font-size:12px;color:#7A837C;margin:-4px 0 8px}.sel-wc.over{color:#B4553E}
-.sel-empty{font-size:13px;color:#5F6B63;line-height:1.45;margin:0}
-.sel-add{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.sel-add .sel-k{width:100%;margin-bottom:2px}
-.chip{height:30px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font:500 12.5px var(--sans);color:var(--forest);cursor:pointer}
-.chip:hover{border-color:var(--forest)}
-.sel-card .x-remove{margin-top:10px}
-.sel-card .style-grid{padding:6px 0;row-gap:4px}
-.sel-card .style-cell{flex-direction:column-reverse;justify-content:flex-end;align-items:center;gap:2px;padding:6px 8px}
-.sel-card .style-bar{display:block;margin-top:4px}.sel-card .style-bar.hidden{display:none}
-.sel-colors{margin:2px 0 12px}.sel-ctop{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.sel-color{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-.sel-color .ink-swatch,.sel-color .color-pick{width:25px;height:25px;border-radius:50%;flex:none}
-.sel-color .ink-swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--forest)}
 .sel-warn{margin:8px 0 0;font-size:12px;color:#A8452E}.sel-warn.hidden{display:none}
 .font-box{margin:0 0 18px}
 .font-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.font-top .psub-t{margin:0}
@@ -1251,14 +1195,60 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
 .font-list button:hover,.menu-list button:hover{background:#F0EEE8}.font-list button[aria-pressed="true"]{background:#E3DFD3}
 .menu-list .danger{color:#A8452E}
 .tool-row{display:flex;align-items:center;justify-content:space-between;font-size:13.5px;color:var(--forest);margin-bottom:8px}
-.sel-card.hidden{display:none}.sel-head strong{font:650 14px var(--sans);color:var(--forest)}.sel-head{align-items:baseline;margin-bottom:5px}.sel-head .sel-wc{margin:0}
-.sel-card>.sel-add:first-child{margin-top:0;padding-top:0;border-top:0}
 @container (max-width:775px){.has-text>.ctx-item>.ctx-btn b{display:none}}
 .has-text>.ctx-item>.ctx-btn b{display:none}
 @container (max-width:715px){.tool-font{width:104px}.tool{padding-left:5px}.tool-set .ink-sep{margin:0 2px}}
 @container (max-width:660px){.ctx-btn>span:not(.ctx-dot){display:none}.ctx-btn{padding:0 9px}}
 @container (max-width:540px){.tool-set{flex-wrap:wrap}}
 @media(max-width:760px){.ctx-bar,#thumbs .ctx-bar{container-type:normal;flex-wrap:wrap}.tool{flex-basis:100%;border-left:0;margin:0;padding:0}.tool-set{flex-wrap:wrap}.ctx-pop{max-width:calc(100vw - 40px)}.tool-pop,.tool-pop.right{z-index:80;position:fixed;left:12px;right:12px;top:auto;bottom:12px;width:auto}}
+/* ---------- Side panel: folder tabs, outline, contact sheet ---------- */
+.panel{padding-top:14px}
+.ptabs{display:flex;align-items:flex-end;gap:2px;margin:0 -18px 20px;padding:0 14px;border-bottom:1.5px solid var(--forest)}
+.ptabs button{position:relative;height:36px;padding:0 16px;border:1.5px solid transparent;border-bottom:0;border-radius:9px 9px 0 0;background:transparent;font:550 14px var(--sans);color:#5F6B63;cursor:pointer}
+.ptabs button:hover{color:var(--forest);background:rgba(0,57,55,.05)}
+.ptabs button[aria-selected="true"]{height:40px;background:var(--forest);color:#FBF7EF}
+.sheet-h{font:650 15px/1.2 var(--sans);color:var(--forest);margin:0}
+.sheet-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px}
+.sheet-h.hidden{display:none}
+.outline{margin-bottom:24px}
+.out-list{border-top:1px solid var(--line)}
+.out-row{display:block;width:100%;padding:10px 8px 11px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;color:var(--forest);cursor:pointer}
+.out-row:hover{background:rgba(0,57,55,.04)}
+.out-row[aria-pressed="true"]{background:#F6D9CD}
+.out-row:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
+.out-top{display:flex;justify-content:space-between;font:450 12px var(--sans);color:#66716A;margin-bottom:3px}
+.out-row[aria-pressed="true"] .out-top{color:#4B5750}
+.out-n{font-variant-numeric:tabular-nums}.out-n.over{color:#A8452E}
+.out-say{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.35}
+.out-row.big .out-say{font-size:19px;line-height:1.14}
+.out-row.none{display:flex;justify-content:space-between;font:450 13.5px var(--sans);color:#66716A}
+.out-add{color:var(--forest);text-decoration:underline;text-underline-offset:3px}
+.out-new{display:flex;align-items:baseline;gap:14px;padding:12px 8px 0;font-size:13.5px;color:#66716A}
+.out-tip{margin:10px 8px 0;font-size:12.5px;color:#66716A;min-height:1.4em}
+.places{display:flex;align-items:flex-end;gap:10px;margin:14px 0 12px}
+.place{padding:0;border:0;background:transparent;cursor:pointer;line-height:0;border-radius:2px;box-shadow:0 0 0 1px var(--line-strong),0 3px 7px rgba(70,54,32,.10);transition:transform .14s}
+.place svg{display:block;background:#FFFDF8;border-radius:2px}
+.place:hover{transform:translateY(-2px)}
+.place[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--forest),0 5px 12px rgba(70,54,32,.18);transform:translateY(-3px)}
+.place:focus-visible{outline:2px solid var(--clay,#FA9C84);outline-offset:4px}
+.place-say{font-size:13px;line-height:1.45;color:#5F6B63;margin:0 0 26px}.place-say strong{color:var(--forest);font-weight:600}
+.place-acts{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.contact{display:flex;gap:6px;margin-bottom:10px;align-items:flex-start}
+.contact>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.print{position:relative;line-height:0}
+.print>button:first-child{display:block;width:100%;padding:0;border:0;background:#E9E3D7;cursor:pointer;border-radius:1px}
+.print canvas{width:100%;height:auto;display:block;border-radius:1px}
+.stickers .print>button:first-child{background:transparent}
+.print>button:first-child:hover{outline:2.5px solid var(--forest);outline-offset:-2.5px}
+.print>button:focus-visible{outline:2.5px solid var(--forest);outline-offset:1px}
+.print .x{position:absolute;z-index:2;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(255,253,248,.94);color:var(--forest);font-size:14px;line-height:22px;padding:0;opacity:0;cursor:pointer}
+.print:hover .x,.print:focus-within .x{opacity:1}
+@media(hover:none){.print .x{opacity:1}}
+.sheet-empty{width:100%;padding:26px 20px;border:1.5px dashed var(--line-strong);border-radius:8px;background:transparent;font:450 13.5px/1.45 var(--sans);color:#5F6B63;cursor:pointer}
+.sheet-empty:hover,.over .sheet-empty{border-color:var(--forest);color:var(--forest)}
+.ppane.over .contact{outline:2px dashed var(--forest);outline-offset:6px}
+.ppane[data-pane="photos"] .psec-b>.sheet-h{margin:26px 0 12px}
+@media(prefers-reduced-motion:reduce){.place{transition:none}}
 </style>
 </head>
 <body>
@@ -1398,22 +1388,22 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
     <div class="stage-foot"><div class="pager"><button id="prevSlide" class="icon-btn" aria-label="Previous slide"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div id="pagerLabel" class="pager-label"></div><button id="nextSlide" class="icon-btn" aria-label="Next slide"><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div><button id="gridToggle" class="link-btn" aria-pressed="false">Check profile grid crop</button></div>
   </main>
   <aside class="panel card" aria-label="Slide controls">
-<div class="ptabs" role="tablist" aria-label="Edit"><button type="button" role="tab" data-pane="text" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text</button><button type="button" role="tab" data-pane="photos" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>Photos</button><button type="button" role="tab" data-pane="stickers" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M14 3.5H6A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5h8l6.5-6.5V6A2.5 2.5 0 0 0 18 3.5h-4z"/><path d="M14 20.5V16a2 2 0 0 1 2-2h4.5"/></svg>Stickers</button></div><div class="ppane" data-pane="text"><div class="add-text"><button type="button" id="addHead" class="add-head">Add a headline</button><button type="button" id="addSmall" class="add-small">Add smaller words</button></div><details class="psec psec-flat" data-sec="v3-text"><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="ptabs" role="tablist" aria-label="Edit"><button type="button" role="tab" data-pane="text" aria-selected="true">Text</button><button type="button" role="tab" data-pane="photos" aria-selected="false">Photos</button><button type="button" role="tab" data-pane="stickers" aria-selected="false">Stickers</button></div><div class="ppane" data-pane="text"><details class="psec psec-flat" data-sec="v3-text"><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
-<div><p class="ink-help"><span title="It snaps into line. Hold Option/Alt to move it freely, or use the arrow keys to nudge it.">Drag text on the slide to move it.</span> <button id="posReset" class="link-btn hidden">Reset positions</button></p>
-      <div id="selCard" class="sel-card"></div><div id="textFields" class="ghost-fields"></div>
+<div><div class="sheet-top"><h2 class="sheet-h">Text on this slide</h2><button id="posReset" class="link-btn hidden">Reset positions</button></div>
+      <div id="selCard" class="outline"></div><div id="textFields" class="ghost-fields"></div>
 </div>
 <div class="font-box"><div class="font-top"><p class="psub-t">Fonts</p><label class="link-btn font-up" title="TTF, OTF or WOFF. Stays in this browser.">Upload a font<input id="uploadFont" type="file" accept=".ttf,.otf,.woff,.woff2" multiple></label></div>
       <div class="font-row"><label for="headlineFont">Headline</label><select id="headlineFont"></select></div>
       <div class="font-row"><label for="bodyFont">Body</label><select id="bodyFont"></select></div></div>
 <div class="field brand-field"><label for="brandName">Your name on slides</label><input id="brandName" type="text" maxlength="40" placeholder="Leave empty to hide it"></div>
-</div></details></div><div class="ppane hidden" data-pane="photos"><div class="psub lib-sec"><div class="lib-head"><p class="psub-t">Your photos</p><button type="button" id="photoLibAll" class="link-btn hidden">Show all</button></div><div id="photoLib" class="lib-grid"></div><p class="hint lib-hint">Tap one to add it.</p></div><div class="psub grid-sec"><p class="psub-t">Photo layout</p><p class="hint">A photo in each part. Tap a part on the slide, then pick a photo.</p><div id="gridPick" class="grid-pick" role="group" aria-label="Photo layout"></div><button id="gridOff" type="button" class="link-btn hidden">Remove the photo layout</button></div><button type="button" id="bgRow" class="bg-row"><canvas width="88" height="88" aria-hidden="true"></canvas><span><strong>Background photo</strong><small>Sits behind your words</small></span><em>Change</em></button><details class="psec psec-flat" data-sec="ed-image2"><summary><span class="psec-t">On this slide</span><span class="psec-s" id="imgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-<div class="psec-b"><p class="psub-t pane-h">On this slide</p>
+</div></details></div><div class="ppane hidden" data-pane="photos"><h2 class="sheet-h">Where does it go?</h2><div id="place" class="places" role="group" aria-label="Where the photo goes"></div><p id="placeSay" class="place-say"></p><div class="sheet-top"><h2 class="sheet-h">Your photos</h2><button type="button" id="photoUp" class="link-btn">Upload</button></div><div id="photoLib" class="contact"></div><button type="button" id="photoLibAll" class="link-btn hidden"></button><details class="psec psec-flat" data-sec="ed-image2"><summary><span class="psec-t">On this slide</span><span class="psec-s" id="imgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b"><h2 id="imgHead" class="sheet-h">On this slide</h2>
 
       <div id="imgPanel"></div>
       <input id="imgFile" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
 
-</div></details></div><div class="ppane hidden" data-pane="stickers"><div class="psub lib-sec"><div class="lib-head"><p class="psub-t">Your stickers</p></div><div id="stickerLib" class="lib-grid"></div><p class="hint lib-hint">PNGs with a transparent background work best: logos, cut-outs, little marks. Upload once, tap to add to any slide or cover.</p></div></div>
+</div></details></div><div class="ppane hidden" data-pane="stickers"><div class="sheet-top"><h2 class="sheet-h">Your stickers</h2><button type="button" id="stickerUp" class="link-btn">Upload</button></div><div id="stickerLib" class="contact stickers"></div></div>
   </aside>
 </div>
 
@@ -1460,10 +1450,10 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
     <div class="stage-foot"><span id="thHint"></span><label id="thGridRow" class="th-gridrow hidden"><input id="thGridToggle" type="checkbox" checked> Show profile grid crop</label></div>
   </main>
   <aside class="panel card" aria-label="Cover controls">
-<div class="ptabs" role="tablist" aria-label="Edit"><button type="button" role="tab" data-pane="text" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text</button><button type="button" role="tab" data-pane="photos" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>Photos</button><button type="button" role="tab" data-pane="stickers" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M14 3.5H6A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5h8l6.5-6.5V6A2.5 2.5 0 0 0 18 3.5h-4z"/><path d="M14 20.5V16a2 2 0 0 1 2-2h4.5"/></svg>Stickers</button></div><div class="ppane" data-pane="text"><div class="add-text"><button type="button" id="thAddHead" class="add-head">Add a headline</button><button type="button" id="thAddSmall" class="add-small">Add smaller words</button></div><details class="psec psec-flat" data-sec="v3-th-text"><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="ptabs" role="tablist" aria-label="Edit"><button type="button" role="tab" data-pane="text" aria-selected="true">Text</button><button type="button" role="tab" data-pane="photos" aria-selected="false">Photos</button><button type="button" role="tab" data-pane="stickers" aria-selected="false">Stickers</button></div><div class="ppane" data-pane="text"><details class="psec psec-flat" data-sec="v3-th-text"><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
-<div><p class="ink-help"><span title="It snaps into line. Hold Option/Alt to move it freely, or use the arrow keys to nudge it.">Drag text on the cover to move it.</span> <button id="thPosReset" class="link-btn hidden">Reset positions</button></p>
-      <div id="thSelCard" class="sel-card"></div><div class="ghost-fields">
+<div><div class="sheet-top"><h2 class="sheet-h">Text on this cover</h2><button id="thPosReset" class="link-btn hidden">Reset positions</button></div>
+      <div id="thSelCard" class="outline"></div><div class="ghost-fields">
       <div class="field"><label for="thTitle">Headline</label><textarea id="thTitle" rows="2"></textarea><span id="thTitleHint" class="hint"></span></div>
       <div id="thBottomField" class="field hidden"><label for="thBottom">Bottom line</label><textarea id="thBottom" rows="2"></textarea></div>
 <div class="field"><label for="thLabel">Small label (optional)</label><textarea id="thLabel" rows="1" maxlength="40" placeholder="Series or episode"></textarea></div>
@@ -1473,15 +1463,15 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
       <div class="font-row"><label for="thBodyFontSel">Small text</label><select id="thBodyFontSel"></select></div></div>
       </div>
 
-</div></details></div><div class="ppane hidden" data-pane="photos"><div class="psub lib-sec"><div class="lib-head"><p class="psub-t">Your photos</p><button type="button" id="thPhotoLibAll" class="link-btn hidden">Show all</button></div><div id="thPhotoLib" class="lib-grid"></div><p class="hint lib-hint">Tap one to add it.</p></div><button type="button" id="thBgRow" class="bg-row"><canvas width="88" height="88" aria-hidden="true"></canvas><span><strong>Background photo</strong><small>Sits behind your words</small></span><em>Change</em></button><details class="psec psec-flat" data-sec="v3-th-image"><summary><span class="psec-t">Frames and images</span><span class="psec-s" id="thImgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-<div class="psec-b"><p class="psub-t pane-h">Frames and images</p>
+</div></details></div><div class="ppane hidden" data-pane="photos"><h2 class="sheet-h">Where does it go?</h2><div id="thPlace" class="places" role="group" aria-label="Where the photo goes"></div><p id="thPlaceSay" class="place-say"></p><div class="sheet-top"><h2 class="sheet-h">Your photos</h2><button type="button" id="thPhotoUp" class="link-btn">Upload</button></div><div id="thPhotoLib" class="contact"></div><button type="button" id="thPhotoLibAll" class="link-btn hidden"></button><details class="psec psec-flat" data-sec="v3-th-image"><summary><span class="psec-t">Frames and images</span><span class="psec-s" id="thImgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b"><h2 class="sheet-h">On this cover</h2>
 
       <div id="thImgs"></div>
       <div id="thImgPanel" class="more-imgs"></div>
       <input id="thImgFile" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
       <input id="thFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
 
-</div></details></div><div class="ppane hidden" data-pane="stickers"><div class="psub lib-sec"><div class="lib-head"><p class="psub-t">Your stickers</p></div><div id="thStickerLib" class="lib-grid"></div><p class="hint lib-hint">PNGs with a transparent background work best: logos, cut-outs, little marks. Upload once, tap to add to any slide or cover.</p></div></div>
+</div></details></div><div class="ppane hidden" data-pane="stickers"><div class="sheet-top"><h2 class="sheet-h">Your stickers</h2><button type="button" id="thStickerUp" class="link-btn">Upload</button></div><div id="thStickerLib" class="contact stickers"></div></div>
   </aside>
 </div>
 
@@ -2453,7 +2443,7 @@ function renderPanel(){
     if(unusedFields.has(key)){box.classList.add('unused');em.textContent='Your template’s design for this slide doesn’t show this field.'}
     const foot=el('div','field-foot');if(em.textContent)foot.append(em);if(wc)foot.append(wc);if(isExtra(s,key)){const rm=el('button','link-btn x-remove','Remove');rm.type='button';rm.onclick=()=>removeExtra('carousel',key);foot.append(rm)}box.append(l,ta);if(foot.childNodes.length)box.append(foot);if(key===(styling in roles[s.role].fields?styling:'title'))box.classList.add('styling');box.addEventListener('focusin',()=>{styling=key;activate(box)});updWc();return box;
   }));
-  renderPosReset();renderSelCard('carousel');
+  renderPosReset();
   const fontList=[...baseFonts,...state.customFonts];
   for(const k of ['headlineFont','bodyFont']){
     const sel=$('#'+k);
@@ -2476,7 +2466,7 @@ function applyStyleAll(key,label){
   save();renderEditor();
   toast(label.replace(/ \(.*/,'')+' matched on '+n+(n===1?' slide':' slides')+(kept?'. The cover keeps its own.':'.'),'Undo',()=>{state.slides.forEach((s,i)=>{if(was[i])s.styles=was[i];else delete s.styles});save();renderEditor()});
 }
-function renderEditor(){startHistory('carousel');renderRail();renderPanel();renderBg();renderInk();renderImg();renderStage()}
+function renderEditor(){startHistory('carousel');renderRail();renderPanel();renderBg();renderInk();renderImg();renderStage();renderSelCard('carousel')}
 
 /* ---------- Actions ---------- */
 function select(i){state.active=Math.max(0,Math.min(i,state.slides.length-1));save();renderEditor()}
@@ -4016,15 +4006,13 @@ function removeImg(kind,i){
 }
 function renderImgs(kind){
   const K=IMG[kind],p=K.post(),L=imgsOf(p),box=$(K.root),i=selImg(kind);box.innerHTML='';imgTilts[kind]=null;if(kind==='carousel')imgStatus();
-  if(kind==='cover')box.append(el('p','psub-t','More images'));
-  const choose=()=>$(K.file).click();
-  if(!L.length){const e=el('div','img-empty'),b=el('button','btn sm','Add images');b.type='button';b.onclick=choose;
-    e.append(b,el('span','hint',kind==='cover'?'Logos, stickers or cut-outs, anywhere on the cover.':'Pick one or several. A PNG with a transparent background works best for cut-outs.'));box.append(e);return}
+  if(kind==='carousel')$('#imgHead').classList.toggle('hidden',!L.length);
+  if(!L.length)return;if(kind==='cover')box.append(el('p','psub-t','Placed anywhere'));
   const tiles=el('div','img-tiles');
   L.forEach((im,k)=>{const b=el('button','img-tile'+(k===i?' on':''));b.type='button';b.setAttribute('aria-label','Image '+(k+1)+' of '+L.length);b.setAttribute('aria-pressed',k===i);
     const cv=el('canvas');cv.width=cv.height=112;const bm=photoFor(im.id);if(bm&&bm.width){const s=Math.min(104/bm.width,104/bm.height),w=bm.width*s,h=bm.height*s;cv.getContext('2d').drawImage(bm,(112-w)/2,(112-h)/2,w,h)}
     b.append(cv);b.onclick=()=>{pickImg(kind,k);K.draw();renderImgs(kind);const n=box.querySelectorAll('.img-tile')[k];if(n)n.focus({preventScroll:true})};tiles.append(b)});
-  const plus=el('button','img-tile add','+');plus.type='button';plus.setAttribute('aria-label','Add more images');plus.title='Add more images';plus.onclick=choose;tiles.append(plus);box.append(tiles);
+  box.append(tiles);
   const im=L[i],pct=()=>Math.round(im.w/K.w()*100),f=el('div','field');f.innerHTML='<label>Size <span></span></label><input type="range" min="5" max="150" step="1" aria-label="Image size">';
   const r=f.querySelector('input'),v=f.querySelector('label span');r.value=pct();v.textContent=pct()+'%';
   r.oninput=()=>{ownImgs(p);im.w=Math.round(K.w()*r.value/100);v.textContent=r.value+'%';pickImg(kind,i);K.commit()};box.append(f);
@@ -4329,8 +4317,8 @@ function thFields(){
 }
 async function thRender(){
   startHistory('cover');if(!thReady){thReady=true;await loadWebFonts();await PAPER.ready;await thPreload()}
-  thPick=null;thSegs();thFields();thExtraFields();renderSelCard('cover');thFontsUI();thInk();thImages();renderLibs();
-  thRail();thDraw();
+  thPick=null;thSegs();thFields();thExtraFields();thFontsUI();thInk();thImages();renderLibs();
+  thRail();thDraw();renderSelCard('cover');
 }
 $('#thSet').onclick=e=>{const b=e.target.closest('button');if(!b)return;setCoverSet(b.dataset.v);thSave();thRender()};
 $('#thBg').onclick=e=>{const b=e.target.closest('button');if(!b)return;thCur().dark=b.dataset.v==='dark';thSave();thRender()};
@@ -4496,20 +4484,26 @@ const textName=(kind,key)=>(kind==='carousel'?(roles[current().role].fields[key]
 function textKeys(kind){const p=IMG[kind].post();return kind==='carousel'?activeFields(p).map(([k])=>k):['title','label',...(p.layout==='stack'?['bottom']:[]),...extrasOf(p).map(x=>x.key)]}
 const textOf=(kind,key)=>{const p=IMG[kind].post();return String((kind==='carousel'?p.content[key]:p[key])||'')};
 function renderSelCard(kind){
-  const card=$(kind==='carousel'?'#selCard':'#thSelCard');if(!card||!selKey||!window.__libsReady)return;const p=IMG[kind].post(),keys=textKeys(kind);let key=selKey[kind];
-  if(key&&!inlineBox&&(selOn[kind]!==p.id||!keys.includes(key)||!textOf(kind,key).replace(/\*/g,'').trim()))key=selKey[kind]=null;
-  const kids=[],short=k=>textName(kind,k).replace(/ \(.*/,'');
-  if(key){const r=wordRange(kind),budget=kind==='carousel'?(wordBudget[p.role]||{})[key]:null,n=wordCount(textOf(kind,key)),said=r?textOf(kind,key).slice(r.start,r.end).replace(/\*/g,'').replace(/\s+/g,' ').trim():'';
-    const top=el('div','sel-head');top.append(el('strong',null,short(key)));if(budget)top.append(el('span','sel-wc'+(n>budget?' over':''),n+' / ~'+budget+' words'));
-    kids.push(top,el('p','sel-empty',said?'Styling only “'+(said.length>30?said.slice(0,30)+'…':said)+'”.':'Click a word again to style only that word.'))}
-  const empty=keys.filter(k=>!textOf(kind,k).replace(/\*/g,'').trim()&&!isExtra(p,k));
+  const box=$(kind==='carousel'?'#selCard':'#thSelCard');if(!box||!selKey||!window.__libsReady)return;const p=IMG[kind].post(),keys=textKeys(kind);let key=selKey[kind];
+  const has=k=>!!textOf(kind,k).replace(/\*/g,'').trim(),short=k=>textName(kind,k).replace(/ \(.*/,'');
+  if(key&&!inlineBox&&(selOn[kind]!==p.id||!keys.includes(key)||!has(key)))key=selKey[kind]=null;
+  const empty=keys.filter(k=>!has(k)&&!isExtra(p,k));
   if(empty.length){/* only offer what this layout actually shows: draw a copy with sample words and see which appear */
     const cv=document.createElement('canvas'),q=kind==='carousel'?{...p,content:{...p.content}}:{...p};empty.forEach(k=>{if(kind==='carousel')q.content[k]='Sample words';else q[k]='Sample words'});
     if(kind==='carousel')paint(cv,q,1,1);else paintThumb(cv,q,.25);const shown=new Set(Object.keys(RICH_BOXES));for(let i=empty.length-1;i>=0;i--)if(!shown.has(empty[i]))empty.splice(i,1)}
-  if(empty.length){const row=el('div','sel-add');row.append(el('span','sel-k','Add to this '+(kind==='carousel'?'slide':'cover')));
-    empty.forEach(k=>{const b=el('button','chip','+ '+short(k));b.type='button';b.onclick=()=>fillEmpty(kind,k);row.append(b)});kids.push(row)}
-  card.replaceChildren(...kids);card.classList.toggle('hidden',!kids.length);syncTool(kind);
-}
+  /* the same order you read them in on the slide */
+  const at=(kind==='carousel'?CANVAS_BOXES:TH_BOXES),info=ctxOf(kind).info(),rows=keys.filter(k=>has(k)&&at[k]).sort((a,b)=>at[a].y0-at[b].y0||at[a].x0-at[b].x0);
+  const list=el('div','out-list');
+  rows.forEach(k=>{const b=el('button','out-row'+(kindOf(p,k)==='head'?' big':''));b.type='button';b.setAttribute('aria-pressed',String(k===key));
+    const n=wordCount(textOf(kind,k)),max=kind==='carousel'?(wordBudget[p.role]||{})[k]:null,top=el('span','out-top');top.append(el('span',null,short(k)));if(max){const c=el('span','out-n'+(n>max?' over':''),n+' of ~'+max);c.title=n+' words. About '+max+' reads best here.';top.append(c)}
+    const s=el('span','out-say',textOf(kind,k).replace(/\*/g,'').replace(/\s+/g,' ').trim());s.style.fontFamily='"'+((info[k]||{}).font||'Bricolage Grotesque')+'", Georgia, serif';if((info[k]||{}).allItalic)s.style.fontStyle='italic';
+    b.append(top,s);b.title='Click to pick it, double-click to type';
+    b.onclick=e=>{picked={on:p.id,kind:'text',key:k};pickText(kind,k);setRange(kind,k,0,0);if(e.detail===2)inlineEdit(kind,k,textOf(kind,k).length);else{const n=box.querySelector('.out-row[aria-pressed="true"]');if(n)n.focus({preventScroll:true})}};list.append(b)});
+  empty.forEach(k=>{const b=el('button','out-row none');b.type='button';b.append(el('span',null,short(k)),el('span','out-add','Add'));b.onclick=()=>fillEmpty(kind,k);list.append(b)});
+  const add=el('div','out-new'),mk=(t,w)=>{const b=el('button','link-btn',t);b.type='button';b.onclick=()=>addExtra(kind,w);return b};add.append(el('span',null,'New text'),mk('Headline','head'),mk('Body','small'));
+  const r=key&&wordRange(kind),said=r?textOf(kind,key).slice(r.start,r.end).replace(/\*/g,'').replace(/\s+/g,' ').trim():'';
+  const tip=el('p','out-tip',!key?'':said?'Styling only “'+(said.length>30?said.slice(0,30)+'…':said)+'”':'Click a word again to style only that word.');
+  box.replaceChildren(list,add,tip);syncTool(kind)}
 /* =====================================================================
    THE TEXT TOOLBAR — one fixed place above the canvas for every text tool.
    It changes the words you picked, or the whole text box when no word is picked.
@@ -4636,8 +4630,6 @@ function removeExtra(kind,key){
   if(kind==='carousel'){save();renderEditor()}else{thSave();thRender()}
   toast('Text removed','Undo',back);
 }
-$('#addHead').onclick=()=>addExtra('carousel','head');$('#addSmall').onclick=()=>addExtra('carousel','small');
-$('#thAddHead').onclick=()=>addExtra('cover','head');$('#thAddSmall').onclick=()=>addExtra('cover','small');
 function thExtraFields(){const t=thCur();$('#thExtraFields').replaceChildren(...extrasOf(t).map(x=>{
   const [label,hint]=EXTRA_LABEL[x.kind],f=el('div','field'),l=el('label',null,label),ta=el('textarea'),id='th_'+x.key;ta.id=id;l.htmlFor=id;ta.rows=2;ta.value=t[x.key]||'';
   ta.oninput=()=>{const T=thCur();adjustMarks(T,x.key,T[x.key]||'',ta.value);T[x.key]=ta.value;thSave();thDraw()};
@@ -4659,20 +4651,37 @@ function setGrid(layout){const s=current(),b=slideBg(s),was=structuredClone(b),h
   s.bg={...b,mode:'photo',layout,tone:b.tone||'light',dim:b.dim==null?.25:b.dim};
   if(layout==='1'){s.bg.photoId=have[0]||null;delete s.bg.cells}else{const n=gridCells(layout,1,1).length;s.bg.cells=Array.from({length:n},(_,i)=>have[i]||null);s.bg.photoId=s.bg.cells[0]}
   gridSel={on:s.id,i:Math.max(0,s.bg.cells?s.bg.cells.findIndex(x=>!x):0)};if(gridSel.i<0)gridSel.i=0;
-  bgChanged();renderGridPick();toast(layout==='1'?'One photo behind your words. Pick a photo from Your photos.':'Tap a part on the slide, then pick a photo.','Undo',()=>{s.bg=was;bgChanged();renderGridPick()})}
+  bgChanged();renderGridPick();toast(layout==='1'?'One photo behind your words':GRID_NAMES[layout]+', behind your words','Undo',()=>{s.bg=was;bgChanged();renderGridPick()})}
 function setCell(s,i,id){const b=s.bg;b.cells=b.cells||[];b.cells[i]=id;if(i===0)b.photoId=id;const n=b.cells.findIndex(x=>!x);gridSel=n>=0?{on:s.id,i:n}:{on:s.id,i};bgChanged();renderGridPick()}
 function gridTap(s,p){const L=gridOf(s);if(!L)return;const i=gridCells(L,1080,1350).findIndex(r=>p.x>=r[0]&&p.x<=r[0]+r[2]&&p.y>=r[1]&&p.y<=r[1]+r[3]);if(i<0)return;
-  gridSel={on:s.id,i};setPane('#editor','photos');renderCanvas()}
+  gridSel={on:s.id,i};placeOn.carousel={on:s.id,v:L};setPane('#editor','photos');renderCanvas()}
 /* on the editing canvas only: a dashed box on empty parts, a clay outline on the picked part */
 function gridMarks(){const s=current(),L=gridOf(s);if(!L)return;const c=$('#canvas').getContext('2d'),cells=s.bg.cells||[];c.save();
   gridCells(L,1080,1350).forEach((r,i)=>{const on=gridSel&&gridSel.on===s.id&&gridSel.i===i;
     if(!cells[i]){c.fillStyle='rgba(239,232,221,.9)';c.fillRect(r[0]+10,r[1]+10,r[2]-20,r[3]-20);c.setLineDash([14,10]);c.lineWidth=3;c.strokeStyle='rgba(0,57,55,.45)';c.strokeRect(r[0]+10,r[1]+10,r[2]-20,r[3]-20);
-      c.setLineDash([]);c.fillStyle='rgba(0,57,55,.7)';c.font=fontStr('600',30,'Bricolage Grotesque');c.textAlign='center';c.textBaseline='middle';c.fillText(on?'Now pick a photo':'Tap, then pick a photo',r[0]+r[2]/2,r[1]+r[3]/2)}
+      c.setLineDash([]);c.fillStyle='rgba(0,57,55,.7)';c.font=fontStr('600',30,'Bricolage Grotesque');c.textAlign='center';c.textBaseline='middle';c.fillText(on?'Now pick a photo':'Click, then pick a photo',r[0]+r[2]/2,r[1]+r[3]/2)}
     if(on){c.setLineDash([]);c.lineWidth=8;c.strokeStyle='#FA9C84';c.strokeRect(r[0]+4,r[1]+4,r[2]-8,r[3]-8)}});c.restore()}
-function renderGridPick(){const s=current(),b=s.bg||{},cur=b.mode==='photo'&&(b.layout||(b.photoId?'1':''));
-  $('#gridPick').replaceChildren(...['1','2v','2h','4'].map(k=>{const btn=el('button');btn.type='button';btn.title=GRID_NAMES[k];btn.setAttribute('aria-label',GRID_NAMES[k]);btn.setAttribute('aria-pressed',String(cur===k));btn.innerHTML='<svg viewBox="0 0 24 24">'+GRID_ICONS[k]+'</svg>';btn.onclick=()=>setGrid(k);return btn}));
-  $('#gridOff').classList.toggle('hidden',!cur)}
-$('#gridOff').onclick=()=>{const s=current(),was=structuredClone(s.bg);s.bg={...s.bg,mode:'template'};delete s.bg.layout;gridSel=null;bgChanged();renderGridPick();toast('Photo layout removed','Undo',()=>{s.bg=was;bgChanged();renderGridPick()})};
+/* First choose where a photo goes, then pick the photo. The little slides show each choice. */
+const placeOn={carousel:null,cover:null};
+const PLACES={carousel:[['loose','On the slide'],['1','Behind the text'],['2v','Behind, side by side'],['2h','Behind, top and bottom'],['4','Behind, in four']],cover:[['frame','In the frame'],['loose','Anywhere on the cover'],['1','Behind the text']]};
+function placeOf(kind){const p=IMG[kind].post(),m=placeOn[kind];if(m&&m.on===p.id)return m.v;
+  return kind==='carousel'?gridOf(p)||'loose':thFramesOf(p).length?'frame':'loose'}
+function setPlace(kind,v){const p=IMG[kind].post(),b=p.bg||{};placeOn[kind]={on:p.id,v};
+  if(kind==='carousel'&&v!=='loose'&&!(b.mode==='photo'&&(b.layout||(b.photoId?'1':''))===v)&&(v!=='1'||gridOf(p)))setGrid(v);renderLibs()}
+function placeArt(kind,v){const reel=kind==='cover'&&thCur().format==='reel',W=reel?34:kind==='cover'?60:44,H=reel?60:kind==='cover'?34:55,P='#E3AE9A',ln=(x,y,w,c)=>wr(x,y,w,3,c);
+  let s='';const text=c=>ln(W*.14,H*.4,W*.6,c)+ln(W*.14,H*.4+6,W*.42,c),gap=1.5;
+  if(v==='loose')s=text('#003937')+`<rect x="${W*.5}" y="${H*.56}" width="${W*.36}" height="${H*.3}" fill="${P}" transform="rotate(-7 ${W*.68} ${H*.7})"/>`;
+  else if(v==='frame')s=reel?ln(5,8,20,'#003937')+ln(5,14,14,'#003937')+wr(8,26,W-16,26,P):ln(6,11,22,'#003937')+ln(6,17,15,'#003937')+wr(W*.58,5,W*.32,H-10,P);
+  else s=(v==='1'?[[0,0,W,H]]:v==='2v'?[[0,0,W/2-gap/2,H],[W/2+gap/2,0,W/2,H]]:v==='2h'?[[0,0,W,H/2-gap/2],[0,H/2+gap/2,W,H/2]]:[[0,0,W/2-gap/2,H/2-gap/2],[W/2+gap/2,0,W/2,H/2-gap/2],[0,H/2+gap/2,W/2-gap/2,H/2],[W/2+gap/2,H/2+gap/2,W/2,H/2]]).map(r=>wr(...r,P)).join('')+text('#003937');
+  return wire(W,H,s)}
+function renderPlace(kind){
+  const P=kind==='cover'?'th':'',box=$(P?'#thPlace':'#place'),say=$(P?'#thPlaceSay':'#placeSay'),p=IMG[kind].post(),v=placeOf(kind),b=p.bg||{},behind=b.mode==='photo'&&(b.photoId||(b.cells||[]).some(Boolean)||b.layout);
+  box.replaceChildren(...PLACES[kind].filter(([k])=>k!=='frame'||thFramesOf(p).length).map(([k,n])=>{const c=el('button','place');c.type='button';c.innerHTML=placeArt(kind,k);c.title=n;c.setAttribute('aria-label',n);c.setAttribute('aria-pressed',String(k===v));c.onclick=()=>{setPlace(kind,k);const q=[...box.children].find(x=>x.getAttribute('aria-label')===n);if(q)q.focus({preventScroll:true})};return c}));
+  const name=PLACES[kind].find(x=>x[0]===v)[1],line=el('span');line.append(el('strong',null,name+'. '),document.createTextNode(v==='loose'?'Drag it wherever you like.':v==='frame'?'It fills the frame you picked.':v==='1'?'It fills the whole '+(kind==='cover'?'cover.':'slide.'):'Click a part on the slide, then a photo.'));say.replaceChildren(line);
+  if(behind){const w=el('span','place-acts'),a=(t,fn)=>{const x=el('button','link-btn',t);x.type='button';x.onclick=fn;w.append(x)};
+    a('Fade and text color',()=>openPop(P?'thBgPop':'bgPop'));a('Take the background off',()=>clearBehind(kind));say.append(w)}}
+function clearBehind(kind){const p=IMG[kind].post(),was=structuredClone(p.bg),go=()=>{kind==='carousel'?bgChanged():(thSave(),thRender());renderLibs()};p.bg={...p.bg,mode:'template'};delete p.bg.layout;delete p.bg.cells;gridSel=null;placeOn[kind]={on:p.id,v:'loose'};go();toast('Background photo off','Undo',()=>{p.bg=was;go()})}
+function renderGridPick(){renderPlace('carousel')}
 
 /* Your photos and Your stickers */
 if(!photoLib){const ids=[];const take=v=>{if(v&&!ids.includes(v))ids.push(v)};
@@ -4683,39 +4692,49 @@ const libFile=el('input');libFile.type='file';libFile.accept='image/png,image/jp
 const stickerFile=el('input');stickerFile.type='file';stickerFile.accept='image/png,image/webp';stickerFile.multiple=true;stickerFile.hidden=true;document.body.append(stickerFile);
 let libOpen=false;
 async function ensurePhoto(id){const v=photoCache.get(id);if(v&&v!=='loading')return v;try{const blob=await getFont(id);if(!blob)return null;const bm=await createImageBitmap(blob);photoCache.set(id,bm);return bm}catch{return null}}
-function libCell(id,sticker,onpick,onremove,label){const cell=el('div','lib-cell'),b=el('button','lib-tile'+(sticker?' sticker':'')),cv=el('canvas');cv.width=cv.height=160;b.type='button';b.setAttribute('aria-label',label);b.title=label;b.append(cv);b.onclick=onpick;
-  ensurePhoto(id).then(bm=>{if(!bm){cell.remove();return}const x=cv.getContext('2d');if(sticker){const s=Math.min(136/bm.width,136/bm.height),w=bm.width*s,h=bm.height*s;x.drawImage(bm,(160-w)/2,(160-h)/2,w,h)}else drawCover(x,bm,160,160)});
+/* a contact sheet: every picture keeps its own shape */
+function printOf(id,sticker,onpick,onremove,label){const cell=el('div','print'),b=el('button'),cv=el('canvas');b.type='button';b.setAttribute('aria-label',label);b.title=label;b.append(cv);b.onclick=onpick;cv.width=cv.height=8;
+  ensurePhoto(id).then(bm=>{if(!bm){cell.remove();return}const r=Math.max(.5,Math.min(1.9,bm.height/bm.width));cv.width=210;cv.height=Math.round(210*(sticker?1:r));const x=cv.getContext('2d');
+    if(sticker){const s=Math.min(178/bm.width,178/bm.height),w=bm.width*s,h=bm.height*s;x.drawImage(bm,(210-w)/2,(210-h)/2,w,h)}else drawCover(x,bm,cv.width,cv.height)});
   const rm=el('button','x','×');rm.type='button';rm.title=sticker?'Remove from your stickers':'Remove from your photos';rm.setAttribute('aria-label',rm.title);rm.onclick=e=>{e.stopPropagation();onremove()};
   cell.append(b,rm);return cell}
-function plusCell(label,fn){const cell=el('div','lib-cell'),b=el('button','lib-tile add','+');b.type='button';b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;cell.append(b);return cell}
+function sheetEmpty(txt,fn){const b=el('button','sheet-empty',txt);b.type='button';b.onclick=fn;return b}
 function usePhoto(kind,id){
-  if(kind==='carousel'){const s=current();if(gridOf(s)){const cells=s.bg.cells||[];let i=gridSel&&gridSel.on===s.id?gridSel.i:cells.findIndex(x=>!x);if(i<0&&!(gridSel&&gridSel.on===s.id))i=-1;if(i>=0){setCell(s,i,id);libAdd(photoLib,id);renderLibs();return}}
-    else if(s.bg&&s.bg.mode==='photo'&&s.bg.layout==='1'&&!s.bg.photoId){s.bg.photoId=id;bgChanged();renderGridPick();libAdd(photoLib,id);renderLibs();return}}
-  else{const t=thCur(),fr=thFramesOf(t);if(thSel!=null&&fr[thSel]){const sl=thSlot(t,thSel);if(!sl.id){Object.assign(sl,{id,ox:0,oy:0,zoom:1});thSave();thRender();libAdd(photoLib,id);renderLibs();toast('Photo added to the frame. Drag inside the frame to reposition it.');return}}}
-  addImageIds(kind,[id]);libAdd(photoLib,id);renderLibs()}
+  const v=placeOf(kind),done=()=>{libAdd(photoLib,id);renderLibs()};
+  if(kind==='carousel'){const s=current();
+    if(v==='1'){s.bg={...slideBg(s),mode:'photo',layout:'1',photoId:id};delete s.bg.cells;if(s.bg.dim==null)s.bg.dim=.25;s.bg.tone=s.bg.tone||'light';bgChanged();done();return}
+    if(gridOf(s)&&v!=='loose'){const cells=s.bg.cells||[];let i=gridSel&&gridSel.on===s.id?gridSel.i:cells.findIndex(x=>!x);setCell(s,Math.max(0,i),id);done();return}}
+  else{const t=thCur();
+    if(v==='1'){t.bg={...(t.bg||{}),mode:'photo',photoId:id};thSave();thRender();done();return}
+    if(v==='frame'){const n=thFramesOf(t).length,i=thSel!=null&&thSel<n?thSel:0;thSel=i;Object.assign(thSlot(t,i),{id,ox:0,oy:0,zoom:1});thSave();thRender();done();toast('Photo is in the frame. Drag inside the frame to reposition it.');return}}
+  addImageIds(kind,[id]);done()}
 function addImageIds(kind,ids,o={}){const K=IMG[kind],p=K.post(),L=ownImgs(p),d=K.start();
   ids.forEach(id=>{const k=L.length%6*70,w=o.w?Math.round(K.w()*o.w):d.w,cx=o.center?K.w()/2:d.cx,cy=o.center?K.h()/2:d.cy;L.push({id,...d,w,cx:Math.min(K.w()-60,cx+k),cy:Math.min(K.h()-60,cy+k)})});
   pickImg(kind,L.length-1);K.commit();renderImgs(kind);toast(o.w?'Sticker added. Drag it into place.':'Photo added. Drag to move it.')}
 function renderLibs(){
   const kind=openKind()||'carousel',P=kind==='carousel'?'':'th',q=s=>'#'+(P?P+s[0].toUpperCase()+s.slice(1):s);
-  const lst=(photoLib||[]),max=libOpen?lst.length:7,box=$(q('photoLib'));
-  box.replaceChildren(plusCell('Upload photos',()=>{libFile.dataset.kind=kind;libFile.click()}),...lst.slice(0,max).map(id=>libCell(id,false,()=>usePhoto(kind,id),()=>{const i=photoLib.indexOf(id);photoLib.splice(i,1);saveLibs();renderLibs();toast('Removed from your photos. Slides that use it keep it.','Undo',()=>{photoLib.splice(i,0,id);saveLibs();renderLibs()})},'Add this photo')));
-  const all=$(q('photoLibAll'));all.classList.toggle('hidden',lst.length<=7);all.textContent=libOpen?'Show fewer':'Show all '+lst.length;all.onclick=()=>{libOpen=!libOpen;renderLibs()};
-  box.nextElementSibling.textContent=kind==='carousel'&&gridOf(current())?'Tap a part on the slide, then tap a photo here.':kind==='cover'?'Tap one to put it in the picked frame, or anywhere on the cover.':'Tap one to add it to the slide.';
-  $(q('stickerLib')).replaceChildren(plusCell('Upload stickers',()=>{stickerFile.dataset.kind=kind;stickerFile.click()}),...stickerLib.map(id=>libCell(id,true,()=>addImageIds(kind,[id],{w:.24,center:true}),()=>{const i=stickerLib.indexOf(id);stickerLib.splice(i,1);saveLibs();renderLibs();toast('Removed from your stickers. Slides that use it keep it.','Undo',()=>{stickerLib.splice(i,0,id);saveLibs();renderLibs()})},'Add this sticker')));
-  /* background photo row */
-  const row=$(q('bgRow')),cv=row.querySelector('canvas'),x=cv.getContext('2d'),B=(kind==='carousel'?current():thCur()).bg||{},pid=B.mode==='photo'&&(B.photoId||(B.cells||[]).find(Boolean));x.clearRect(0,0,88,88);
-  if(pid)ensurePhoto(pid).then(bm=>{if(bm)drawCover(x,bm,88,88)});row.querySelector('em').textContent=pid?'Change':'Add';
-  row.onclick=()=>openPop(kind==='carousel'?'bgPop':'thBgPop');
-  if(kind==='carousel')renderGridPick();
+  const lst=(photoLib||[]),max=libOpen?lst.length:9,box=$(q('photoLib')),up=()=>{libFile.dataset.kind=kind;libFile.click()},upS=()=>{stickerFile.dataset.kind=kind;stickerFile.click()};
+  const gone=(list,id,what)=>{const i=list.indexOf(id);list.splice(i,1);saveLibs();renderLibs();toast('Removed from your '+what+'. Slides that use it keep it.','Undo',()=>{list.splice(i,0,id);saveLibs();renderLibs()})};
+  const cols=(host,cells)=>{const C=[0,1,2].map(()=>el('div'));cells.forEach((c,i)=>C[i%3].append(c));host.replaceChildren(...C)};
+  $(q('photoUp')).onclick=up;$(q('stickerUp')).onclick=upS;
+  if(lst.length)cols(box,lst.slice(0,max).map(id=>printOf(id,false,()=>usePhoto(kind,id),()=>gone(photoLib,id,'photos'),'Use this photo')));else box.replaceChildren(sheetEmpty('Drop photos here, or click to upload',up));
+  const all=$(q('photoLibAll'));all.classList.toggle('hidden',lst.length<=9);all.textContent=libOpen?'Show fewer':'See all '+lst.length+' photos';all.onclick=()=>{libOpen=!libOpen;renderLibs()};
+  const st=$(q('stickerLib'));if(stickerLib.length)cols(st,stickerLib.map(id=>printOf(id,true,()=>addImageIds(kind,[id],{w:.24,center:true}),()=>gone(stickerLib,id,'stickers'),'Add this sticker')));else st.replaceChildren(sheetEmpty('Drop PNGs here, or click to upload. Logos, cut-outs and little marks with a clear background work best.',upS));
+  renderPlace(kind);
 }
-libFile.onchange=async e=>{const files=[...e.target.files],kind=libFile.dataset.kind||'carousel';e.target.value='';const ids=[];
+
+libFile.onchange=e=>{const f=[...e.target.files];e.target.value='';takePhotos(f,libFile.dataset.kind||'carousel')};
+async function takePhotos(files,kind){const ids=[];
   for(const f of files){try{ids.push(await storeSlideImage(f))}catch{}}if(!ids.length){toast('Could not load that image');return}
-  if(ids.length===1)usePhoto(kind,ids[0]);else{renderLibs();toast(ids.length+' photos added to Your photos. Tap one to use it.')}};
+  if(ids.length===1)usePhoto(kind,ids[0]);else{renderLibs();toast(ids.length+' photos added to Your photos. Click one to use it.')}}
 window.__libsReady=true;buildTool('carousel');buildTool('cover');renderSelCard('carousel');renderSelCard('cover');if(paneOf('#editor')!=='text'||paneOf('#thumbs')!=='text')renderLibs();
-stickerFile.onchange=async e=>{const files=[...e.target.files],kind=stickerFile.dataset.kind||'carousel';e.target.value='';const ids=[];
+stickerFile.onchange=e=>{const f=[...e.target.files];e.target.value='';takeStickers(f,stickerFile.dataset.kind||'carousel')};
+async function takeStickers(files,kind){const ids=[];
   for(const f of files){try{const id=await storeSlideImage(f);const i=photoLib.indexOf(id);if(i>=0)photoLib.splice(i,1);libAdd(stickerLib,id);ids.push(id)}catch{}}
-  if(!ids.length){toast('Could not load that sticker');return}saveLibs();renderLibs();if(ids.length===1)addImageIds(kind,ids,{w:.24,center:true});else toast(ids.length+' stickers saved. Tap one to add it.')};
+  if(!ids.length){toast('Could not load that sticker');return}saveLibs();renderLibs();if(ids.length===1)addImageIds(kind,ids,{w:.24,center:true});else toast(ids.length+' stickers saved. Click one to add it.')}
+document.querySelectorAll('.ppane[data-pane="photos"],.ppane[data-pane="stickers"]').forEach(p=>{const over=on=>p.classList.toggle('over',on);
+  p.addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files')){e.preventDefault();over(true)}});p.addEventListener('dragleave',e=>{if(!p.contains(e.relatedTarget))over(false)});
+  p.addEventListener('drop',e=>{const f=[...e.dataTransfer.files].filter(x=>/^image\/(png|jpeg|webp)$/.test(x.type));over(false);if(!f.length)return;e.preventDefault();e.stopPropagation();const kind=p.closest('#thumbs')?'cover':'carousel';p.dataset.pane==='photos'?takePhotos(f,kind):takeStickers(f,kind)})});
 
 /* registered last, but it listens first (capture) */
 tiltHandle($('#thCanvas'),thDraw,()=>{thSave();thDraw();thImages();thRail()});
