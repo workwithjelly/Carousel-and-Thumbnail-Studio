@@ -1127,6 +1127,66 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
 .img-acts{display:flex;flex-wrap:wrap;gap:6px 16px}.img-acts .link-btn{font-size:13.5px;font-weight:400}.img-acts .link-btn:last-child{margin-left:auto}.img-acts .link-btn:disabled{opacity:.4;cursor:default}
 .th-slot .step-row .stepper input[type=text],.step-row .stepper input[type=text]{width:44px;flex:none}
 .more-imgs{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.more-imgs .psub-t{margin:0 0 10px}
+/* ---------- Tabs, canvas bar, libraries (Dec 2026) ---------- */
+.panel{padding-top:20px}
+.ptabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px;border-radius:999px;background:#ECEAE3;margin:0 0 20px;position:sticky;top:-20px;z-index:6;box-shadow:0 -14px 0 14px var(--paper)}
+.ptabs button{display:flex;align-items:center;justify-content:center;gap:6px;height:36px;border:0;border-radius:999px;background:transparent;font:600 13px var(--sans);color:#5F6B63;cursor:pointer}
+.ptabs button:hover{color:var(--forest)}
+.ptabs button[aria-selected="true"]{background:var(--surface);color:var(--forest);box-shadow:0 1px 3px rgba(0,57,55,.13)}
+.ptabs .i{width:16px;height:16px}
+.ppane.hidden{display:none}
+.panel .psec.psec-flat{border:0!important;background:transparent!important;margin:0!important}
+.psec.psec-flat>summary{display:none!important}
+.psec.psec-flat>.psec-b{padding:0!important}
+.pane-h{margin:18px 0 8px}
+.add-text{display:grid;gap:8px;margin:0 0 18px}
+.add-text button{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px 16px;color:var(--forest);cursor:pointer;transition:border-color .12s,box-shadow .12s}
+.add-text button:hover{border-color:var(--forest);box-shadow:0 2px 10px rgba(0,57,55,.08)}
+.add-head{font:700 21px/1.1 var(--sans);letter-spacing:-.015em}
+.add-small{font:400 15px/1.3 var(--sans)}
+.ctx-bar{width:100%;max-width:550px;display:flex;align-items:center;gap:4px;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:999px;flex:none}
+#thumbs .ctx-bar{max-width:980px}
+.ctx-item{position:relative}
+.ctx-btn{display:flex;align-items:center;gap:7px;height:32px;padding:0 13px;border:0;border-radius:999px;background:transparent;font:600 12.5px var(--sans);color:var(--forest);cursor:pointer;white-space:nowrap}
+.ctx-btn:hover,.ctx-btn[aria-expanded="true"]{background:#F0EEE8}
+.ctx-btn b{font-weight:450;color:#6A756D}
+.ctx-btn .i{width:16px;height:16px}
+.ctx-dot{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.16);background:#EFE8DD;flex:none}
+.ctx-dot.photo{background:linear-gradient(135deg,#9FB4C7 0 45%,#E8C98F 45% 100%)}
+.ctx-hint{margin-left:auto;padding:0 12px 0 8px;font-size:12px;color:#7A837C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ctx-pop{position:absolute;top:calc(100% + 10px);left:0;width:340px;max-height:min(72vh,600px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 44px rgba(27,37,31,.17);padding:16px 18px;z-index:40}
+.ctx-pop.hidden{display:none}
+.slide-frame{width:min(100%,520px,calc((100vh - 300px)*.8))}
+.bg-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;margin:18px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:left;cursor:pointer}
+.bg-row:hover{border-color:var(--forest)}
+.bg-row canvas{width:44px;height:44px;border-radius:8px;background:#ECEAE3;flex:none}
+.bg-row span{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.bg-row strong{font:600 13.5px var(--sans);color:var(--forest)}
+.bg-row small{font-size:12px;color:#7A837C}
+.bg-row em{font-style:normal;font-size:12.5px;color:#5F6B63}
+.lib-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lib-head .psub-t{margin:0}
+.lib-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.lib-cell{position:relative;aspect-ratio:1;min-width:0}
+.lib-tile{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px;overflow:hidden;background:#ECEAE3;padding:0;cursor:pointer;display:block}
+.lib-tile canvas{width:100%;height:100%;display:block}
+.lib-tile:hover canvas{opacity:.85}
+.lib-tile:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+.lib-tile.sticker{background:repeating-conic-gradient(#F1EFE9 0 25%,#FBFAF6 0 50%) 0 0/14px 14px}
+.lib-tile.add{display:grid!important;place-items:center;font-size:24px;font-weight:300;color:var(--forest);border:1px dashed var(--line-strong);background:transparent}
+.lib-tile.add:hover{border-color:var(--forest);background:#F6F5F0}
+.lib-cell .x{position:absolute;z-index:2;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--forest);font-size:14px;line-height:22px;padding:0;display:none;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.lib-cell:hover .x,.lib-cell:focus-within .x{display:block}
+.lib-hint{margin-top:8px}
+.grid-sec{margin-top:18px}
+.grid-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:4px;border-radius:10px;background:#ECEAE3;margin-top:10px}
+.grid-pick button{height:40px;border:0;border-radius:7px;background:transparent;display:grid;place-items:center;color:#5F6B63;cursor:pointer}
+.grid-pick button[aria-pressed="true"]{background:var(--surface);color:var(--forest);box-shadow:0 1px 3px rgba(0,57,55,.13)}
+.grid-pick svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
+.inline-edit{position:fixed;z-index:60;background:rgba(255,255,255,.97);border:1.5px solid var(--forest);border-radius:10px;box-shadow:0 12px 36px rgba(27,37,31,.2);padding:8px 10px 6px}
+.inline-edit textarea{display:block;width:100%;border:0;outline:0;resize:none;background:transparent;font:500 17px/1.35 var(--sans);color:var(--forest);field-sizing:content;min-height:2.6em;max-height:50vh}
+.inline-edit small{display:block;font-size:11px;color:#7A837C;margin-top:4px}
+@media(max-width:1180px){.ptabs{position:static;box-shadow:none}.ctx-hint{display:none}}
 </style>
 </head>
 <body>
@@ -1225,52 +1285,12 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
         <button id="removeSlide" class="icon-btn danger" title="Delete" aria-label="Delete slide"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
       </div>
     </div>
-    <div class="slide-wrap"><canvas id="sheet2" class="sheet b" width="540" height="675" aria-hidden="true"></canvas><canvas id="sheet1" class="sheet a" width="540" height="675" aria-hidden="true"></canvas>
-    <div class="slide-frame"><canvas id="canvas" width="1080" height="1350" aria-label="Live preview of selected slide"></canvas><div id="gridCrop" class="grid-crop hidden" aria-hidden="true"><span></span><em>Hatched edges are hidden on your profile grid</em><span></span></div></div></div>
-    <p id="fitBanner" class="fit-banner hidden" role="status"></p>
-    <div class="stage-foot"><div class="pager"><button id="prevSlide" class="icon-btn" aria-label="Previous slide"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div id="pagerLabel" class="pager-label"></div><button id="nextSlide" class="icon-btn" aria-label="Next slide"><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div><button id="gridToggle" class="link-btn" aria-pressed="false">Check profile grid crop</button></div>
-  </main>
-  <aside class="panel card" aria-label="Slide controls">
-<details class="psec" data-sec="v3-layout" open><summary><span class="psec-t">Layout</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="ctx-bar"><div class="ctx-item"><button type="button" class="ctx-btn" data-pop="layoutPop" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg><span>Layout</span><b id="ctxLayoutName"></b></button><div id="layoutPop" class="ctx-pop hidden"><details class="psec psec-flat" data-sec="v3-layout"><summary><span class="psec-t">Layout</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
 <div id="roleTiles" class="tiles" role="group" aria-label="Slide layout"></div>
 <div id="closingPicker" class="field layout-picker hidden"><label>Closing layout</label><div id="closingStyle" class="seg" role="group" aria-label="Closing layout"><button type="button" data-v="list">List</button><button type="button" data-v="text">Text</button></div></div>
       <p id="rolePurpose" class="role-purpose"></p>
-</div></details>
-<details class="psec" data-sec="v3-text" open><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-<div class="psec-b">
-<div><p class="ink-help"><span title="It snaps into line. Hold Option/Alt to move it freely, or use the arrow keys to nudge it.">Drag text on the slide to move it. Click it to tilt it.</span> <button id="posReset" class="link-btn hidden">Reset positions</button></p>
-      <div id="textFields"></div>
-</div>
-<div class="field brand-field"><label for="brandName">Your name on slides</label><input id="brandName" type="text" maxlength="40" placeholder="Leave empty to hide it"></div>
-</div></details>
-<details class="psec" data-sec="v3-look"><summary><span class="psec-t">Fonts and color</span><span class="psec-s" id="lookStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-<div class="psec-b">
-<div class="set-card">
-      <div id="setSwatches" class="swatches" aria-hidden="true"></div>
-      <div class="set-info"><strong id="setName"></strong><small>Template set</small></div>
-      <button id="changeSet" class="btn sm">Change</button>
-    </div>
-<details class="psub psub-fold" data-sec="ed-fonts"><summary><p class="psub-t">Fonts</p></summary>
-      <div class="field"><label for="headlineFont">Headline font</label><select id="headlineFont"></select></div>
-      <div class="field"><label for="bodyFont">Body font</label><select id="bodyFont"></select></div>
-      <div class="field"><label for="uploadFont">Upload your own</label><input id="uploadFont" type="file" accept=".ttf,.otf,.woff,.woff2" multiple><span class="hint">TTF, OTF or WOFF. Uploaded fonts stay in this browser.</span></div>
-</details><details class="psub psub-fold" data-sec="ed-ink"><summary><p class="psub-t">Selected text color</p></summary>
-      <p class="ink-help">Highlight words in a text field, then choose a color. The pop-up also has bold, italic, underline and size, or use Cmd/Ctrl + B, I, U.</p>
-      <p id="inkSelection" class="ink-selection" role="status">Select text to color</p>
-      <div id="inkPalette" class="ink-palette"></div>
-      <p id="inkWarning" class="ink-warning hidden" role="status"></p>
-      <button id="inkReset" class="link-btn hidden">Reset slide color</button>
-</details>
-</div></details>
-<details class="psec" data-sec="ed-image2"><summary><span class="psec-t">Images</span><span class="psec-s" id="imgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-<div class="psec-b">
-
-      <div id="imgPanel"></div>
-      <input id="imgFile" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
-
-</div></details>
-<details class="psec" data-sec="v3-bg"><summary><span class="psec-t">Background</span><span class="psec-s" id="bgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+</div></details></div></div><div class="ctx-item"><button type="button" class="ctx-btn" data-pop="bgPop" aria-expanded="false"><span id="ctxBgDot" class="ctx-dot"></span><span>Background</span></button><div id="bgPop" class="ctx-pop hidden"><details class="psec psec-flat" data-sec="v3-bg"><summary><span class="psec-t">Background</span><span class="psec-s" id="bgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
 
 <div class="psub"><div class="kicker-row psub-head"><p class="psub-t">Background</p><button id="bgApplyAll" class="link-btn">Apply to all slides</button></div>
@@ -1292,7 +1312,44 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
       </div>
 </div>
 
-</div></details>
+</div></details></div></div><span class="ctx-hint">Click a word to style it. Double-click to type.</span></div>
+    <div class="slide-wrap"><canvas id="sheet2" class="sheet b" width="540" height="675" aria-hidden="true"></canvas><canvas id="sheet1" class="sheet a" width="540" height="675" aria-hidden="true"></canvas>
+    <div class="slide-frame"><canvas id="canvas" width="1080" height="1350" aria-label="Live preview of selected slide"></canvas><div id="gridCrop" class="grid-crop hidden" aria-hidden="true"><span></span><em>Hatched edges are hidden on your profile grid</em><span></span></div></div></div>
+    <p id="fitBanner" class="fit-banner hidden" role="status"></p>
+    <div class="stage-foot"><div class="pager"><button id="prevSlide" class="icon-btn" aria-label="Previous slide"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div id="pagerLabel" class="pager-label"></div><button id="nextSlide" class="icon-btn" aria-label="Next slide"><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div><button id="gridToggle" class="link-btn" aria-pressed="false">Check profile grid crop</button></div>
+  </main>
+  <aside class="panel card" aria-label="Slide controls">
+<div class="ptabs" role="tablist" aria-label="Edit"><button type="button" role="tab" data-pane="text" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text</button><button type="button" role="tab" data-pane="photos" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>Photos</button><button type="button" role="tab" data-pane="stickers" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M14 3.5H6A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5h8l6.5-6.5V6A2.5 2.5 0 0 0 18 3.5h-4z"/><path d="M14 20.5V16a2 2 0 0 1 2-2h4.5"/></svg>Stickers</button></div><div class="ppane" data-pane="text"><div class="add-text"><button type="button" id="addHead" class="add-head">Add a headline</button><button type="button" id="addSmall" class="add-small">Add smaller words</button></div><details class="psec psec-flat" data-sec="v3-text"><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b">
+<div><p class="ink-help"><span title="It snaps into line. Hold Option/Alt to move it freely, or use the arrow keys to nudge it.">Drag text on the slide to move it. Click it to tilt it.</span> <button id="posReset" class="link-btn hidden">Reset positions</button></p>
+      <div id="textFields"></div>
+</div>
+<div class="field brand-field"><label for="brandName">Your name on slides</label><input id="brandName" type="text" maxlength="40" placeholder="Leave empty to hide it"></div>
+</div></details><details class="psec" data-sec="v3-look"><summary><span class="psec-t">Fonts and color</span><span class="psec-s" id="lookStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b">
+<div class="set-card">
+      <div id="setSwatches" class="swatches" aria-hidden="true"></div>
+      <div class="set-info"><strong id="setName"></strong><small>Template set</small></div>
+      <button id="changeSet" class="btn sm">Change</button>
+    </div>
+<details class="psub psub-fold" data-sec="ed-fonts"><summary><p class="psub-t">Fonts</p></summary>
+      <div class="field"><label for="headlineFont">Headline font</label><select id="headlineFont"></select></div>
+      <div class="field"><label for="bodyFont">Body font</label><select id="bodyFont"></select></div>
+      <div class="field"><label for="uploadFont">Upload your own</label><input id="uploadFont" type="file" accept=".ttf,.otf,.woff,.woff2" multiple><span class="hint">TTF, OTF or WOFF. Uploaded fonts stay in this browser.</span></div>
+</details><details class="psub psub-fold" data-sec="ed-ink"><summary><p class="psub-t">Selected text color</p></summary>
+      <p class="ink-help">Highlight words in a text field, then choose a color. The pop-up also has bold, italic, underline and size, or use Cmd/Ctrl + B, I, U.</p>
+      <p id="inkSelection" class="ink-selection" role="status">Select text to color</p>
+      <div id="inkPalette" class="ink-palette"></div>
+      <p id="inkWarning" class="ink-warning hidden" role="status"></p>
+      <button id="inkReset" class="link-btn hidden">Reset slide color</button>
+</details>
+</div></details></div><div class="ppane hidden" data-pane="photos"><div class="psub lib-sec"><div class="lib-head"><p class="psub-t">Your photos</p><button type="button" id="photoLibAll" class="link-btn hidden">Show all</button></div><div id="photoLib" class="lib-grid"></div><p class="hint lib-hint">Tap one to add it.</p></div><div class="psub grid-sec"><p class="psub-t">Photo layout</p><p class="hint">A photo in each part. Tap a part on the slide, then pick a photo.</p><div id="gridPick" class="grid-pick" role="group" aria-label="Photo layout"></div><button id="gridOff" type="button" class="link-btn hidden">Remove the photo layout</button></div><button type="button" id="bgRow" class="bg-row"><canvas width="88" height="88" aria-hidden="true"></canvas><span><strong>Background photo</strong><small>Sits behind your words</small></span><em>Change</em></button><details class="psec psec-flat" data-sec="ed-image2"><summary><span class="psec-t">On this slide</span><span class="psec-s" id="imgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b"><p class="psub-t pane-h">On this slide</p>
+
+      <div id="imgPanel"></div>
+      <input id="imgFile" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+
+</div></details></div><div class="ppane hidden" data-pane="stickers"><div class="psub lib-sec"><div class="lib-head"><p class="psub-t">Your stickers</p></div><div id="stickerLib" class="lib-grid"></div><p class="hint lib-hint">PNGs with a transparent background work best: logos, cut-outs, little marks. Upload once, tap to add to any slide or cover.</p></div></div>
   </aside>
 </div>
 
@@ -1313,49 +1370,10 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
         <span class="sep"></span>
         <button id="thDelete" class="icon-btn danger" title="Delete" aria-label="Delete thumbnail"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
       </div></div>
-    <div id="thFrameWrap" class="th-frame"><canvas id="thCanvas" width="1280" height="720" aria-label="Cover preview"></canvas></div>
-    <div class="stage-foot"><span id="thHint"></span><label id="thGridRow" class="th-gridrow hidden"><input id="thGridToggle" type="checkbox" checked> Show profile grid crop</label></div>
-  </main>
-  <aside class="panel card" aria-label="Cover controls">
-<details class="psec" data-sec="v3-th-layout" open><summary><span class="psec-t">Layout</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="ctx-bar"><div class="ctx-item"><button type="button" class="ctx-btn" data-pop="thLayoutPop" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg><span>Layout</span><b id="thCtxLayoutName"></b></button><div id="thLayoutPop" class="ctx-pop hidden"><details class="psec psec-flat" data-sec="v3-th-layout"><summary><span class="psec-t">Layout</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
 <div id="thLayout" class="tiles" role="group" aria-label="Cover layout"></div>
-</div></details>
-<details class="psec" data-sec="v3-th-text" open><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-<div class="psec-b">
-<div><p class="ink-help"><span title="It snaps into line. Hold Option/Alt to move it freely, or use the arrow keys to nudge it.">Drag text on the cover to move it. Click it to tilt it.</span> <button id="thPosReset" class="link-btn hidden">Reset positions</button></p>
-      <div class="field"><label for="thTitle">Headline</label><textarea id="thTitle" rows="2"></textarea><span id="thTitleHint" class="hint"></span></div>
-      <div id="thBottomField" class="field hidden"><label for="thBottom">Bottom line</label><textarea id="thBottom" rows="2"></textarea></div>
-<div class="field"><label for="thLabel">Small label (optional)</label><textarea id="thLabel" rows="1" maxlength="40" placeholder="Series or episode"></textarea></div>
-      </div>
-
-</div></details>
-<details class="psec" data-sec="v3-th-look"><summary><span class="psec-t">Fonts and color</span><span class="psec-s" id="thLookStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-<div class="psec-b">
-<div class="psub"><p class="psub-t">Template set</p>
-      <div id="thSet" class="seg" role="group" aria-label="Look"><button data-v="journal">Explainer</button><button data-v="cutout">Bold take</button></div>
-</div>
-<details class="psub psub-fold" data-sec="th-fonts"><summary><p class="psub-t">Fonts</p></summary>
-      <div class="field"><label for="thHeadFontSel">Headline font</label><select id="thHeadFontSel"></select></div>
-      <div class="field"><label for="thBodyFontSel">Small text font <span class="hint">label and tags</span></label><select id="thBodyFontSel"></select></div>
-      <div class="field"><label for="thFontUpload">Upload your own</label><input id="thFontUpload" type="file" accept=".ttf,.otf,.woff,.woff2" multiple><span class="hint">TTF, OTF or WOFF. Shared with your carousels and kept in this browser.</span></div>
-</details><details class="psub psub-fold" data-sec="th-ink"><summary><p class="psub-t">Selected text color</p></summary>
-      <p class="ink-help">Highlight words in a text field, then choose a color. The pop-up also has bold, italic, underline and size, or use Cmd/Ctrl + B, I, U.</p>
-      <p id="thInkSel" class="ink-selection" role="status">Select text to color</p>
-      <div id="thInkPalette" class="ink-palette"></div>
-      <button id="thInkReset" class="link-btn hidden">Reset colors</button>
-</details>
-</div></details>
-<details class="psec" data-sec="v3-th-image"><summary><span class="psec-t">Images</span><span class="psec-s" id="thImgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-<div class="psec-b">
-
-      <div id="thImgs"></div>
-      <div id="thImgPanel" class="more-imgs"></div>
-      <input id="thImgFile" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
-      <input id="thFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-
-</div></details>
-<details class="psec" data-sec="v3-th-bg"><summary><span class="psec-t">Background</span><span class="psec-s" id="thBgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+</div></details></div></div><div class="ctx-item"><button type="button" class="ctx-btn" data-pop="thBgPop" aria-expanded="false"><span id="thCtxBgDot" class="ctx-dot"></span><span>Background</span></button><div id="thBgPop" class="ctx-pop hidden"><details class="psec psec-flat" data-sec="v3-th-bg"><summary><span class="psec-t">Background</span><span class="psec-s" id="thBgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="psec-b">
 <div class="psub"><p class="psub-t">Background</p>
       <div id="thBgMode" class="seg" role="group" aria-label="Background type"><button data-mode="template">Template</button><button data-mode="color">Color</button><button data-mode="photo">Photo</button></div>
@@ -1371,7 +1389,44 @@ body[data-tab="posts"] .steps button:hover,body[data-tab="templates"] .steps but
       </div>
 </div>
 
-</div></details>
+</div></details></div></div><span class="ctx-hint">Click a word to style it. Double-click to type.</span></div>
+    <div id="thFrameWrap" class="th-frame"><canvas id="thCanvas" width="1280" height="720" aria-label="Cover preview"></canvas></div>
+    <div class="stage-foot"><span id="thHint"></span><label id="thGridRow" class="th-gridrow hidden"><input id="thGridToggle" type="checkbox" checked> Show profile grid crop</label></div>
+  </main>
+  <aside class="panel card" aria-label="Cover controls">
+<div class="ptabs" role="tablist" aria-label="Edit"><button type="button" role="tab" data-pane="text" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text</button><button type="button" role="tab" data-pane="photos" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>Photos</button><button type="button" role="tab" data-pane="stickers" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M14 3.5H6A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5h8l6.5-6.5V6A2.5 2.5 0 0 0 18 3.5h-4z"/><path d="M14 20.5V16a2 2 0 0 1 2-2h4.5"/></svg>Stickers</button></div><div class="ppane" data-pane="text"><div class="add-text"><button type="button" id="thAddHead" class="add-head">Add a headline</button><button type="button" id="thAddSmall" class="add-small">Add smaller words</button></div><details class="psec psec-flat" data-sec="v3-th-text"><summary><span class="psec-t">Text</span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b">
+<div><p class="ink-help"><span title="It snaps into line. Hold Option/Alt to move it freely, or use the arrow keys to nudge it.">Drag text on the cover to move it. Click it to tilt it.</span> <button id="thPosReset" class="link-btn hidden">Reset positions</button></p>
+      <div class="field"><label for="thTitle">Headline</label><textarea id="thTitle" rows="2"></textarea><span id="thTitleHint" class="hint"></span></div>
+      <div id="thBottomField" class="field hidden"><label for="thBottom">Bottom line</label><textarea id="thBottom" rows="2"></textarea></div>
+<div class="field"><label for="thLabel">Small label (optional)</label><textarea id="thLabel" rows="1" maxlength="40" placeholder="Series or episode"></textarea></div>
+      <div id="thExtraFields"></div>
+      </div>
+
+</div></details><details class="psec" data-sec="v3-th-look"><summary><span class="psec-t">Fonts and color</span><span class="psec-s" id="thLookStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b">
+<div class="psub"><p class="psub-t">Template set</p>
+      <div id="thSet" class="seg" role="group" aria-label="Look"><button data-v="journal">Explainer</button><button data-v="cutout">Bold take</button></div>
+</div>
+<details class="psub psub-fold" data-sec="th-fonts"><summary><p class="psub-t">Fonts</p></summary>
+      <div class="field"><label for="thHeadFontSel">Headline font</label><select id="thHeadFontSel"></select></div>
+      <div class="field"><label for="thBodyFontSel">Small text font <span class="hint">label and tags</span></label><select id="thBodyFontSel"></select></div>
+      <div class="field"><label for="thFontUpload">Upload your own</label><input id="thFontUpload" type="file" accept=".ttf,.otf,.woff,.woff2" multiple><span class="hint">TTF, OTF or WOFF. Shared with your carousels and kept in this browser.</span></div>
+</details><details class="psub psub-fold" data-sec="th-ink"><summary><p class="psub-t">Selected text color</p></summary>
+      <p class="ink-help">Highlight words in a text field, then choose a color. The pop-up also has bold, italic, underline and size, or use Cmd/Ctrl + B, I, U.</p>
+      <p id="thInkSel" class="ink-selection" role="status">Select text to color</p>
+      <div id="thInkPalette" class="ink-palette"></div>
+      <button id="thInkReset" class="link-btn hidden">Reset colors</button>
+</details>
+</div></details></div><div class="ppane hidden" data-pane="photos"><div class="psub lib-sec"><div class="lib-head"><p class="psub-t">Your photos</p><button type="button" id="thPhotoLibAll" class="link-btn hidden">Show all</button></div><div id="thPhotoLib" class="lib-grid"></div><p class="hint lib-hint">Tap one to add it.</p></div><button type="button" id="thBgRow" class="bg-row"><canvas width="88" height="88" aria-hidden="true"></canvas><span><strong>Background photo</strong><small>Sits behind your words</small></span><em>Change</em></button><details class="psec psec-flat" data-sec="v3-th-image"><summary><span class="psec-t">Frames and images</span><span class="psec-s" id="thImgStatus"></span><svg class="i psec-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="psec-b"><p class="psub-t pane-h">Frames and images</p>
+
+      <div id="thImgs"></div>
+      <div id="thImgPanel" class="more-imgs"></div>
+      <input id="thImgFile" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+      <input id="thFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+
+</div></details></div><div class="ppane hidden" data-pane="stickers"><div class="psub lib-sec"><div class="lib-head"><p class="psub-t">Your stickers</p></div><div id="thStickerLib" class="lib-grid"></div><p class="hint lib-hint">PNGs with a transparent background work best: logos, cut-outs, little marks. Upload once, tap to add to any slide or cover.</p></div></div>
   </aside>
 </div>
 
@@ -1521,7 +1576,11 @@ const shortRole = {cover:'Cover',explanation:'Point',progression:'Idea + in prac
 const wordBudget={cover:{title:12,sub:12},explanation:{title:10,body:45},progression:{title:10,first:35,second:35},transition:{title:8,body:20},detail:{title:10,body:30},closing:{title:10,body:40,sub:12}};
 /* closing slides come as a list or as text; only the matching field shows */
 const closingText=s=>s.role==='closing'&&s.closingStyle==='text';
-const activeFields=s=>Object.entries(roles[s.role].fields).filter(([k])=>s.role!=='closing'||(closingText(s)?k!=='items':k!=='body'));
+const extrasOf=p=>(p&&p.extra)||[];
+const isExtra=(p,k)=>extrasOf(p).some(x=>x.key===k);
+const EXTRA_LABEL={head:['Your headline','Your own text box. Drag it anywhere.'],small:['Your smaller words','Your own text box. Drag it anywhere.']};
+const extraLabel=(p,k)=>{const x=extrasOf(p).find(x=>x.key===k);return x?EXTRA_LABEL[x.kind]:null};
+const activeFields=s=>[...Object.entries(roles[s.role].fields).filter(([k])=>s.role!=='closing'||(closingText(s)?k!=='items':k!=='body')),...extrasOf(s).map(x=>[x.key,EXTRA_LABEL[x.kind]])];
 const purposeOf=s=>closingText(s)?'The next step. Headline ~10 words, a short paragraph of about 40 words, one closing line.':roles[s.role].purpose;
 const wordCount=v=>String(v||'').replace(/\*/g,'').trim().split(/\s+/).filter(Boolean).length;
 const contentLayouts=['explanation','progression','transition','detail','closing'];
@@ -1556,7 +1615,7 @@ function parseRich(raw,propsAt){
   const push=(ch,idx)=>{
     const p=propsAt(idx),q=(p&&typeof p==='object')?p:{col:p};
     const col=q.col,b=!!q.b,u=!!q.u,sc=q.sc||1;
-    if(!word){word=[];lines[lines.length-1].push(word)}
+    if(!word){word=[];word.s=idx;lines[lines.length-1].push(word)}word.e=idx+1;
     const last=word[word.length-1];
     if(last&&last.it===it&&last.col===col&&last.b===b&&last.u===u&&last.sc===sc)last.text+=ch;else word.push({text:ch,it,col,b,u,sc});
   };
@@ -1752,7 +1811,7 @@ let RICH_SCALE={head:1,text:1};
 let styling='title',RICH_STYLE={},RICH_INFO={},RICH_H=1350,CANVAS_INFO={},TH_INFO={};
 function noteInfo(key,v){const p=RICH_INFO[key];if(!p||v.sz>p.sz)RICH_INFO[key]=v}
 /* moved text: per-slide {key:{dx,dy}}; RICH_BOXES records where each text field was drawn (for dragging) */
-let RICH_POS={},RICH_BOXES={},CANVAS_BOXES={},GUIDES=[],TH_BOXES={},TH_GUIDES=[];
+let RICH_WORDS={},CANVAS_WORDS={},TH_WORDS={},RICH_POS={},RICH_BOXES={},CANVAS_BOXES={},GUIDES=[],TH_BOXES={},TH_GUIDES=[];
 /* A number with − and +: type it, tap, hold, or use the arrow keys. get() -> number, set(n) */
 function stepper(name,{get,set,step,min,max,dec=0}){
   const w=el('span','stepper'),i=el('input');w.setAttribute('role','group');w.setAttribute('aria-label',name);
@@ -1776,10 +1835,10 @@ function stepper(name,{get,set,step,min,max,dec=0}){
 const sizeStep=v=>v>=60?4:v>=30?2:1,SIZE_MIN=12,SIZE_MAX=400;
 /* fields that should always match */
 const SIZE_PAIR={first:'second',second:'first',firstLabel:'secondLabel',secondLabel:'firstLabel'};
-const kindOf=(post,key)=>key==='title'||key==='bottom'?'head':'text';
+const kindOf=(post,key)=>key==='title'||key==='bottom'||extrasOf(post).some(x=>x.key===key&&x.kind==='head')?'head':'text';
 /* the size box beside a text field. ctx: {post(), info(), redraw()} */
-const CTX_SLIDE={post:()=>current(),info:()=>CANVAS_INFO,boxes:()=>CANVAS_BOXES,name:k=>roles[current().role].fields[k]?.[0],redraw:()=>{save();renderCanvas();refreshActiveThumb()}};
-const CTX_COVER={post:()=>thCur(),info:()=>TH_INFO,boxes:()=>TH_BOXES,name:k=>({title:'Headline',bottom:'Bottom line',label:'Small label'})[k],redraw:()=>{thSave();thDraw()}};
+const CTX_SLIDE={post:()=>current(),info:()=>CANVAS_INFO,boxes:()=>CANVAS_BOXES,name:k=>roles[current().role].fields[k]?.[0]||(extraLabel(current(),k)||[''])[0],redraw:()=>{save();renderCanvas();refreshActiveThumb()}};
+const CTX_COVER={post:()=>thCur(),info:()=>TH_INFO,boxes:()=>TH_BOXES,name:k=>({title:'Headline',bottom:'Bottom line',label:'Small label'})[k]||(extraLabel(thCur(),k)||[''])[0],redraw:()=>{thSave();thDraw()}};
 const sizeOf=(ctx,key)=>(ctx.info()[key]||{}).sz||0;
 const styleOf=(p,key)=>(p.styles||{})[key]||{};
 function setStyle(ctx,key,v){const p=ctx.post(),n={...styleOf(p,key),...v};p.styles={...p.styles,[key]:n};const twin=SIZE_PAIR[key];if(twin){const k=tiltOf(p,twin),m={...n};delete m.tilt;p.styles[twin]=k?{...m,tilt:k}:m}ctx.redraw()}
@@ -1888,9 +1947,10 @@ function rich(c,text,o){
     const base=top+sz*asc+off[i]+dy,x=lineX(ln);bx0=Math.min(bx0,x);bx1=Math.max(bx1,x+ln.w);
     // pass 2: text
     let xx=x;
-    ln.words.forEach(wd=>{xx+=wd.pre||0;for(const [k,s] of wd.word.entries()){richSet(c,o,s,sz);c.fillStyle=isHl(wd.word,k)?o.hl.text:s.col;c.fillText(s.text,xx,base);const sw=c.measureText(s.text).width;
+    ln.words.forEach(wd=>{xx+=wd.pre||0;const wx=xx;for(const [k,s] of wd.word.entries()){richSet(c,o,s,sz);c.fillStyle=isHl(wd.word,k)?o.hl.text:s.col;c.fillText(s.text,xx,base);const sw=c.measureText(s.text).width;
       if(s.u){const ss=sz*(s.sc||1);c.fillRect(xx,base+ss*.1,sw,Math.max(2,ss*.055))}xx+=sw}
       if(wd.word.length&&wd.word[wd.word.length-1].u&&wd!==ln.words[ln.words.length-1]){const nx=ln.words[ln.words.indexOf(wd)+1];if(nx&&nx.word[0]&&nx.word[0].u){const ls=wd.word[wd.word.length-1],ss=sz*(ls.sc||1);c.fillStyle=ls.col;c.fillRect(xx,base+ss*.1,L.sp,Math.max(2,ss*.055))}}
+      if(o.key&&wd.word.s!=null){const io=o.idxOff||0;(RICH_WORDS[o.key]=RICH_WORDS[o.key]||[]).push({s:wd.word.s+io,e:wd.word.e+io,x0:wx,x1:xx,y0:base-sz*asc,y1:base+sz*desc})}
       xx+=L.sp});
   });
   c.restore();spacing(c,'0px');if('fontStretch' in c)c.fontStretch='normal';
@@ -1954,7 +2014,7 @@ function paintJournal(c,slide,role,index,total,head,body,ink,accent,look){
     const ip=RICH_POS.items||{};RICH_GROUP={x:540+(ip.dx||0),y:y+(ip.dy||0)+items.length*gap*k*ld/2};c.save();rotateAt(c,(RICH_STYLE.items||{}).tilt,RICH_GROUP.x,RICH_GROUP.y);
     items.forEach((entry,i)=>{const yy=ry;
       c.save();c.font=`italic 500 ${Math.round(46*k)}px "${G}", Georgia, serif`;c.fillStyle=accent;c.textBaseline='alphabetic';const IP=RICH_POS.items||{};c.fillText(ROMAN[i]||'',96+(IP.dx||0),yy+38*k+(IP.dy||0));c.restore();if(RICH_BOXES.items)RICH_BOXES.items.x0=Math.min(RICH_BOXES.items.x0,96+(IP.dx||0));
-      const rr=rich(c,entry.text,{key:'items',x:186+(own?Math.max(0,Math.round(46*(k-1))):0),y:yy,w:760-(own?Math.max(0,Math.round(46*(k-1))):0),h:gap-10,size:38,min:24,lead:1.2,font:body,weight:'350',italicFont:G,track:-.01,color:ink,marks:itemMarks(marks,entry)});
+      const rr=rich(c,entry.text,{key:'items',x:186+(own?Math.max(0,Math.round(46*(k-1))):0),y:yy,w:760-(own?Math.max(0,Math.round(46*(k-1))):0),h:gap-10,size:38,min:24,lead:1.2,font:body,weight:'350',italicFont:G,track:-.01,color:ink,idxOff:entry.offset,marks:itemMarks(marks,entry)});
       ry=k===1&&ld===1?y+(i+1)*gap:ry+Math.max(rr.height+8,gap*k*ld+Math.max(0,rr.height-(rr.size||0)*1.02));
     });c.restore();RICH_GROUP=null;}
     rich(c,italicAll(o.sub),{key:'sub',x:96,y:1200,w:888,h:90,size:40,min:26,lead:1.15,font:G,weight:'400',italicFont:G,color:accent,anchor:'bottom'});
@@ -2017,7 +2077,7 @@ function paintCutout(c,slide,role,index,total,head,body,ink,accent,look){
     const ip=RICH_POS.items||{};RICH_GROUP={x:540+(ip.dx||0),y:y+(ip.dy||0)+items.length*gap*k*ld/2};c.save();rotateAt(c,(RICH_STYLE.items||{}).tilt,RICH_GROUP.x,RICH_GROUP.y);
     items.forEach((entry,i)=>{const yy=ry;
       c.save();c.font=`italic 500 ${Math.round(46*k)}px "${G}", Georgia, serif`;c.fillStyle=voice;c.textBaseline='alphabetic';const IP=RICH_POS.items||{};c.fillText(ROMAN[i]||'',96+(IP.dx||0),yy+36*k+(IP.dy||0));c.restore();if(RICH_BOXES.items)RICH_BOXES.items.x0=Math.min(RICH_BOXES.items.x0,96+(IP.dx||0));
-      const rr=rich(c,entry.text,{key:'items',x:180+(own?Math.max(0,Math.round(46*(k-1))):0),y:yy,w:780-(own?Math.max(0,Math.round(46*(k-1))):0),h:gap-10,size:40,min:24,lead:1.2,font:body,weight:'300',italicFont:G,track:-.01,color:ink,marks:itemMarks(marks,entry)});
+      const rr=rich(c,entry.text,{key:'items',x:180+(own?Math.max(0,Math.round(46*(k-1))):0),y:yy,w:780-(own?Math.max(0,Math.round(46*(k-1))):0),h:gap-10,size:40,min:24,lead:1.2,font:body,weight:'300',italicFont:G,track:-.01,color:ink,idxOff:entry.offset,marks:itemMarks(marks,entry)});
       ry=k===1&&ld===1?y+(i+1)*gap:ry+Math.max(rr.height+8,gap*k*ld+Math.max(0,rr.height-(rr.size||0)*1.02));
     });c.restore();RICH_GROUP=null;}
     aside('sub',96,1200,888,90,40,{anchor:'bottom'});
@@ -2167,22 +2227,21 @@ function texture(c,type,ink){
 /* ---------- Painting ---------- */
 const EXPORT_SCALE=2;
 function paint(canvas,slide,index,total,packId=state.pack,k=1){
-  RICH_SCALE=scaleOf(slide.scale);RICH_STYLE=slide.styles||{};RICH_INFO={};RICH_H=1350;RICH_POS=slide.pos||{};RICH_BOXES={};
+  RICH_SCALE=scaleOf(slide.scale);RICH_STYLE=slide.styles||{};RICH_INFO={};RICH_H=1350;RICH_POS=slide.pos||{};RICH_BOXES={};RICH_WORDS={};
   const c=canvas.getContext('2d'),pack=packs[packId],role=slide.role,o=slide.content,marks=slide.marks||{},look=resolveLook(slide,pack),{bg,ink,accent}=look;
   if(canvas.width!==1080*k)canvas.width=1080*k;
   if(canvas.height!==1350*k)canvas.height=1350*k;
   c.setTransform(k,0,0,k,0,0);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.globalAlpha=1;c.textAlign='left';spacing(c,'0px');
   c.fillStyle=bg;c.fillRect(0,0,1080,1350);
-  if(look.photo)drawCover(c,look.photo,1080,1350);
+  if(look.cells)look.cells.forEach(({r,img})=>{if(!img)return;c.save();c.beginPath();c.rect(r[0],r[1],r[2],r[3]);c.clip();c.translate(r[0],r[1]);drawCover(c,img,r[2],r[3]);c.restore()});
+  else if(look.photo)drawCover(c,look.photo,1080,1350);
   if(look.veil){c.fillStyle=look.veil;c.fillRect(0,0,1080,1350)}
   texture(c,look.tex,ink);
   const head=selectedFont('headlineFont',packId),body=selectedFont('bodyFont',packId);
   if(pack.layout!=='custom')drawSlideImage(c,slide);
-  if(pack.layout==='custom')return paintCustom(c,slide,index,total,pack,look,packId);
-  if(pack.layout==='journal')return paintJournal(c,slide,role,index,total,head,body,ink,accent,look);
-  if(pack.layout==='cutout')return paintCutout(c,slide,role,index,total,head,body,ink,accent,look);
-
-  return paintJournal(c,slide,role,index,total,head,body,ink,accent,look);
+  const out=pack.layout==='custom'?paintCustom(c,slide,index,total,pack,look,packId):pack.layout==='cutout'?paintCutout(c,slide,role,index,total,head,body,ink,accent,look):paintJournal(c,slide,role,index,total,head,body,ink,accent,look);
+  paintExtras(c,slide,{ink:look.ink,head,body,caps:pack.layout==='cutout',W:1080,H:1350,text:k=>o[k]||'',marks});
+  return out;
 }
 
 /* ---------- Thumbnails ---------- */
@@ -2201,7 +2260,7 @@ const snippet=s=>(s.content.title||s.content.eyebrow||'').replace(/\*/g,'').repl
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function renderCanvas(){
   const r=measureFit(()=>paint($('#canvas'),current(),state.active+1,state.slides.length));
-  CANVAS_BOXES={...RICH_BOXES};CANVAS_INFO={...RICH_INFO};syncSizes('#editor');growAll();
+  CANVAS_BOXES={...RICH_BOXES};CANVAS_INFO={...RICH_INFO};CANVAS_WORDS={...RICH_WORDS};gridMarks();syncSizes('#editor');growAll();
   drawPick($('#canvas'));syncImgTilt('carousel');
   if(GUIDES.length){const c=$('#canvas').getContext('2d');c.save();c.strokeStyle='#E0604A';c.lineWidth=4;c.setLineDash([10,7]);
     GUIDES.forEach(g=>{c.beginPath();if(g.v!=null){c.moveTo(g.v,0);c.lineTo(g.v,1350)}else{c.moveTo(0,g.h);c.lineTo(1080,g.h)}c.stroke()});c.restore()}
@@ -2261,6 +2320,7 @@ function renderPanel(){
   $('#closingPicker').classList.toggle('hidden',s.role!=='closing');
   document.querySelectorAll('#closingStyle button').forEach(b=>{b.setAttribute('aria-pressed',String((closingText(s)?'text':'list')===b.dataset.v));b.onclick=()=>{if(b.dataset.v==='text')s.closingStyle='text';else delete s.closingStyle;save();renderEditor()}});
   $('#rolePurpose').textContent=purposeOf(s);
+  $('#ctxLayoutName').textContent=shortRole[s.role]||'';
   $('#textFields').replaceChildren(...activeFields(s).sort((a,b)=>(a[0]==='eyebrow')-(b[0]==='eyebrow')).map(([key,[label,hint]])=>{
     const box=el('div','field'),id='f_'+key,l=el('label'),ta=el('textarea'),em=el('span','hint',hint);
     l.htmlFor=id;l.append(document.createTextNode(label));
@@ -2274,7 +2334,7 @@ function renderPanel(){
     fmtKeys(ta,FMT_EDITOR);
     ta.oninput=()=>{adjustMarks(s,key,s.content[key]||'',ta.value);s.content[key]=ta.value;updWc();captureSelection(key,ta);save();renderCanvas();refreshActiveThumb()};
     if(unusedFields.has(key)){box.classList.add('unused');em.textContent='Your template’s design for this slide doesn’t show this field.'}
-    const foot=el('div','field-foot');if(em.textContent)foot.append(em);if(wc)foot.append(wc);box.append(l,ta);if(foot.childNodes.length)box.append(foot);box.append(styleBar(CTX_SLIDE,key,label,true));if(key===(styling in roles[s.role].fields?styling:'title'))box.classList.add('styling');box.addEventListener('focusin',()=>{styling=key;activate(box)});updWc();return box;
+    const foot=el('div','field-foot');if(em.textContent)foot.append(em);if(wc)foot.append(wc);if(isExtra(s,key)){const rm=el('button','link-btn x-remove','Remove');rm.type='button';rm.onclick=()=>removeExtra('carousel',key);foot.append(rm)}box.append(l,ta);if(foot.childNodes.length)box.append(foot);box.append(styleBar(CTX_SLIDE,key,label,!isExtra(s,key)));if(key===(styling in roles[s.role].fields?styling:'title'))box.classList.add('styling');box.addEventListener('focusin',()=>{styling=key;activate(box)});updWc();return box;
   }));
   renderPalette();renderPosReset();
   const fontList=[...baseFonts,...state.customFonts];
@@ -2315,7 +2375,7 @@ function add(role,type=role==='cover'?'cover':role==='closing'?'closing':'conten
 function changeRole(r,type=slideType(current())){
   if(current().role!==r){delete current().pos;delete current().styles}
   const s=current();if(s.role===r&&slideType(s)===type)return;
-  if(s.role!==r){s.content=Object.fromEntries(Object.keys(roles[r].fields).map(k=>[k,s.content[k]||'']));s.role=r;s.marks=Object.fromEntries(Object.entries(s.marks||{}).filter(([k])=>k in roles[r].fields))}
+  if(s.role!==r){const keep=Object.fromEntries(extrasOf(s).map(x=>[x.key,s.content[x.key]||'']));s.content={...Object.fromEntries(Object.keys(roles[r].fields).map(k=>[k,s.content[k]||''])),...keep};s.role=r;s.marks=Object.fromEntries(Object.entries(s.marks||{}).filter(([k])=>k in roles[r].fields||isExtra(s,k)))}
   s.type=type;selection=null;
   save();renderEditor();
 }
@@ -2662,9 +2722,10 @@ function resolveLook(slide,pack){
     if(contrast(ink,b.color)<4.5)look.ink=contrast(LIGHT_INK,b.color)>=contrast(DARK_INK,b.color)?LIGHT_INK:DARK_INK;
     if(contrast(accent,b.color)<3)look.accent=look.ink;
   }
-  if(b.mode==='photo'&&b.photoId){
+  if(b.mode==='photo'&&(b.photoId||(b.cells||[]).some(Boolean))){
     const light=b.tone!=='dark',dim=b.dim==null?.4:b.dim;
-    look.photo=photoFor(b.photoId);
+    look.photo=b.photoId?photoFor(b.photoId):null;
+    if(b.layout&&b.layout!=='1')look.cells=gridCells(b.layout,1080,1350).map((r,i)=>({r,img:b.cells&&b.cells[i]?photoFor(b.cells[i]):null}));
     look.bg=light?'#26302E':'#EFE8DD';
     look.ink=look.accent=light?LIGHT_INK:DARK_INK;
     look.veil=light?`rgba(10,20,19,${dim})`:`rgba(255,252,247,${dim})`;
@@ -2676,6 +2737,11 @@ function resolveLook(slide,pack){
 function drawCover(c,img,w,h){const s=Math.max(w/img.width,h/img.height),dw=img.width*s,dh=img.height*s;c.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh)}
 
 const photoCache=new Map();let rerenderTimer;
+/* Your photos and Your stickers: everything you have uploaded, ready to reuse (ids of images kept in this browser) */
+const PLIB_KEY='studio-photo-lib',SLIB_KEY='studio-sticker-lib';
+let photoLib=null,stickerLib=[];try{photoLib=JSON.parse(localStorage.getItem(PLIB_KEY))}catch{}try{stickerLib=JSON.parse(localStorage.getItem(SLIB_KEY))||[]}catch{}
+function saveLibs(){try{localStorage.setItem(PLIB_KEY,JSON.stringify((photoLib||[]).slice(0,200)));localStorage.setItem(SLIB_KEY,JSON.stringify(stickerLib.slice(0,200)))}catch{}}
+function libAdd(list,id){if(!list||!id)return;const i=list.indexOf(id);if(i>=0)list.splice(i,1);list.unshift(id);saveLibs()}
 function rerenderSoon(){clearTimeout(rerenderTimer);rerenderTimer=setTimeout(()=>{if(!$('#editor').classList.contains('hidden'))renderEditor();if(!$('#previewMode').classList.contains('hidden'))showPreview(previewKind);if(!$('#templates').classList.contains('hidden')){if(!$('#packDetail').classList.contains('hidden')){const t=$('#templates').scrollTop;openPack(detailPack);$('#templates').scrollTop=t}else renderPacks()}},60)}
 function photoFor(id){
   const v=photoCache.get(id);
@@ -2691,7 +2757,7 @@ function photoFor(id){
 async function preloadPhotos(){
   const tplIds=Object.values(packs).filter(p=>p.custom).flatMap(p=>p.designs.map(d=>d.imageId));
   const imgIds=state.slides.flatMap(s=>imgsOf(s).map(m=>m.id));
-  const ids=[...new Set(state.slides.map(s=>s.bg&&s.bg.mode==='photo'&&s.bg.photoId).concat(tplIds,imgIds).filter(Boolean))];
+  const ids=[...new Set(state.slides.map(s=>s.bg&&s.bg.mode==='photo'&&s.bg.photoId).concat(tplIds,imgIds,state.slides.flatMap(s=>(s.bg&&s.bg.cells)||[]),stickerLib,(photoLib||[]).slice(0,16)).filter(Boolean))];
   await Promise.all(ids.map(async id=>{try{const blob=await getFont(id);if(blob)photoCache.set(id,await createImageBitmap(blob))}catch{}}));
 }
 async function storePhoto(file){
@@ -2701,6 +2767,7 @@ async function storePhoto(file){
   const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));
   const id='photo_'+uid();await storeFont(id,blob);
   photoCache.set(id,await createImageBitmap(blob));
+  if(photoLib)libAdd(photoLib,id);
   return id;
 }
 
@@ -2713,7 +2780,7 @@ function captureSelection(key,ta){
 }
 function selectedRange(){
   const s=current(),r=selection;
-  return r&&r.slideId===s.id&&r.key in roles[s.role].fields&&r.end<=String(s.content[r.key]||'').length&&r.start<r.end?r:null;
+  return r&&r.slideId===s.id&&(r.key in roles[s.role].fields||isExtra(s,r.key))&&r.end<=String(s.content[r.key]||'').length&&r.start<r.end?r:null;
 }
 function adjustMarks(s,key,before,after){
   const spans=s.marks&&s.marks[key];if(!spans||!spans.length||before===after)return;
@@ -2802,11 +2869,12 @@ function fmtRow(ta,F){
     el('span','ink-sep'),sizer);
   return row;
 }
-function showInkPop(ta,apply,F){inkPopFor={ta,apply,F};const kids=[];if(F)kids.push(fmtRow(ta,F));const col=el('div','ink-colors'),sw=el('div','ink-swatches');sw.append(...inkItems(apply));col.append(el('span','ink-pop-t','Text color'),sw);kids.push(col);inkPop.replaceChildren(...kids);inkPop.classList.remove('hidden');placeInkPop()}
+function showInkPop(ta,apply,F){const at=inkPopFor&&inkPopFor.ta===ta?inkPopFor.at:null;inkPopFor={ta,apply,F,at};const kids=[];if(F)kids.push(fmtRow(ta,F));const col=el('div','ink-colors'),sw=el('div','ink-swatches');sw.append(...inkItems(apply));col.append(el('span','ink-pop-t','Text color'),sw);kids.push(col);inkPop.replaceChildren(...kids);inkPop.classList.remove('hidden');placeInkPop()}
 function refreshInkPop(){if(!inkPopFor)return;const typing=inkPop.contains(document.activeElement)&&document.activeElement.matches('.stepper input');showInkPop(inkPopFor.ta,inkPopFor.apply,inkPopFor.F);if(typing){const i=inkPop.querySelector('.stepper input');if(i)i.focus()}}
-function placeInkPop(){if(!inkPopFor)return;const r=inkPopFor.ta.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){inkPop.classList.add('hidden');return}
+function placeInkPop(){if(!inkPopFor)return;const r=inkPopFor.at||inkPopFor.ta.getBoundingClientRect();if(!inkPopFor.at&&(r.bottom<0||r.top>innerHeight)){inkPop.classList.add('hidden');return}
   inkPop.classList.remove('hidden');const w=inkPop.offsetWidth;inkPop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';inkPop.style.top=Math.min(innerHeight-inkPop.offsetHeight-8,r.bottom+6)+'px'}
 function hideInkPop(){inkPopFor=null;inkPop.classList.add('hidden')}
+document.addEventListener('pointerdown',e=>{if(inkPopFor&&e.target===inkPopFor.ta)inkPopFor.at=null},true);
 document.addEventListener('mousedown',e=>{if(!inkPopFor)return;if(inkPop.contains(e.target)||e.target===inkPopFor.ta)return;hideInkPop()});
 document.addEventListener('scroll',()=>placeInkPop(),true);addEventListener('resize',()=>placeInkPop());
 inkRefreshers.push(()=>{if(inkPopFor)showInkPop(inkPopFor.ta,inkPopFor.apply,inkPopFor.F)});
@@ -2827,6 +2895,7 @@ function renderInk(){
 $('#inkReset').onclick=()=>{delete current().textColor;save();renderCanvas();refreshActiveThumb();renderInk();renderBg()};
 function renderBg(){
   const s=current(),b=s.bg||{mode:'template'},mode=b.mode||'template';
+  ctxDot('#ctxBgDot',b,packs[state.pack].colors[s.role][0]);
   $('#bgStatus').textContent={template:'Template',color:'Color',photo:'Photo'}[mode]||'';
   document.querySelectorAll('#bgMode button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode===mode)));
   $('#bgColorBox').classList.toggle('hidden',mode!=='color');
@@ -3821,6 +3890,7 @@ async function storeSlideImage(file){
   const keepAlpha=/png|webp|gif/.test(file.type);
   const blob=await new Promise(r=>cv.toBlob(r,keepAlpha?'image/png':'image/jpeg',.92));
   const id='img_'+uid();await storeFont(id,blob);photoCache.set(id,await createImageBitmap(blob));
+  if(photoLib)libAdd(photoLib,id);
   return id;
 }
 const IMG={
@@ -3844,7 +3914,7 @@ async function addImages(kind,files){
   const L=ownImgs(p),d=K.start();got.forEach(id=>{const k=L.length%6*70;L.push({id,...d,cx:Math.min(K.w()-60,d.cx+k),cy:Math.min(K.h()-60,d.cy+k)})});
   if(K.post()!==p){kind==='cover'?thSave():save();return}
   pickImg(kind,L.length-1);K.commit();renderImgs(kind);openSec(K.sec);
-  toast((got.length===1?'Image added':got.length+' images added')+(bad?', '+bad+' couldn\u2019t be loaded':'')+'. Drag to move.');
+  toast((got.length===1?'Image added':got.length+' images added')+(bad?', '+bad+' couldn\u2019t be loaded':'')+'. Drag to move.');renderLibs();
 }
 const addSlideImage=f=>addImages('carousel',[f]);
 function removeImg(kind,i){
@@ -3891,10 +3961,10 @@ for(const kind of Object.keys(IMG))$(IMG[kind].file).onchange=e=>{const f=[...e.
     for(const [i,m] of imgsOf(s).entries()){if(skip===i)continue;const ib=imgBoxOf(m);vx.push((ib.x0+ib.x1)/2,ib.x0,ib.x1);hy.push((ib.y0+ib.y1)/2,ib.y0,ib.y1)}
     return snapBox(box,vx,hy,cv,1080);
   };
-  cv.addEventListener('pointerdown',e=>{const s=current(),p=pt(e),h=hitAt(s,p);if(!h){unpick();return}if(h.kind==='img'){pickImg('carousel',h.i);renderImg()}else picked={on:s.id,kind:h.kind,key:h.key};
+  cv.addEventListener('pointerdown',e=>{const s=current(),p=pt(e),h=hitAt(s,p);if(!h){unpick();gridTap(s,p);return}if(h.kind==='img'){pickImg('carousel',h.i);renderImg()}else picked={on:s.id,kind:h.kind,key:h.key};
     if(h.kind==='img'){const im=imgsOf(s)[h.i];drag={kind:'img',i:h.i,im,p,cx:im.cx,cy:im.cy,box:imgBoxOf(im),moved:false}}
     else{const P=(s.pos||{})[h.key]||{};drag={kind:'text',key:h.key,p,dx:P.dx||0,dy:P.dy||0,box:{...CANVAS_BOXES[h.key]},moved:false}}
-    cv.setPointerCapture(e.pointerId);e.preventDefault()});
+    drag.shift=e.shiftKey;cv.setPointerCapture(e.pointerId);e.preventDefault()});
   cv.addEventListener('pointermove',e=>{
     const s=current(),p=pt(e);
     if(!drag){cv.style.cursor=hitAt(s,p)?'move':'';return}
@@ -3907,7 +3977,7 @@ for(const kind of Object.keys(IMG))$(IMG[kind].file).onchange=e=>{const f=[...e.
     cancelAnimationFrame(raf);raf=requestAnimationFrame(renderCanvas);
   });
   const end=()=>{if(!drag)return;const d=drag;drag=null;GUIDES=[];if(d.moved||d.kind==='img')leaveField();
-    if(!d.moved){renderCanvas();if(d.kind==='img')openSec('ed-image2');if(d.kind==='text'){openSec('v3-text');const ta=document.getElementById('f_'+d.key);if(ta){ta.focus();ta.scrollIntoView({block:'center',behavior:'smooth'})}}return}
+    if(!d.moved){renderCanvas();if(d.kind==='img')openSec('ed-image2');if(d.kind==='text')pickWord('carousel',d.key,d.p,d.shift);return}
     save();renderCanvas();refreshActiveThumb();renderPosReset()};
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 })();
@@ -3923,7 +3993,33 @@ Promise.all([loadWebFonts(),preloadPhotos()]).then(()=>{renderEditor();return re
 /* panel sections: remember which are open */
 (function(){const K='studio-panel-sections';let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch{}
   document.querySelectorAll('.psec,.psub-fold').forEach(d=>{const k=d.dataset.sec;if(k in st)d.open=!!st[k];d.addEventListener('toggle',()=>{st[k]=d.open;try{localStorage.setItem(K,JSON.stringify(st))}catch{}})});})();
-function openSec(k){const d=document.querySelector(`.psec[data-sec="${k}"]`);if(d&&!d.open){d.open=true}if(d)d.scrollIntoView({block:'nearest',behavior:'smooth'})}
+/* ---------- Panel tabs (Text / Photos / Stickers) and the bar above the canvas (Layout, Background) ---------- */
+const PANE_KEY='studio-panel-pane';
+function setPane(scope,name,remember=true){const root=$(scope);if(!root)return;
+  root.querySelectorAll('.ptabs [role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.pane===name)));
+  root.querySelectorAll('.ppane').forEach(p=>p.classList.toggle('hidden',p.dataset.pane!==name));
+  if(remember)try{localStorage.setItem(PANE_KEY+scope,name)}catch{}
+  if(name!=='text'&&window.__libsReady)renderLibs();growAll()}
+const paneOf=scope=>{const b=document.querySelector(scope+' .ptabs [aria-selected="true"]');return b?b.dataset.pane:'text'};
+document.querySelectorAll('.ptabs').forEach(bar=>{const scope='#'+bar.closest('.editor').id;
+  bar.addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)setPane(scope,b.dataset.pane)});
+  bar.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const L=[...bar.querySelectorAll('[role=tab]')],i=L.findIndex(b=>b.getAttribute('aria-selected')==='true'),n=L[(i+(e.key==='ArrowRight'?1:L.length-1))%L.length];setPane(scope,n.dataset.pane);n.focus()});
+  try{const v=localStorage.getItem(PANE_KEY+scope);if(v)setPane(scope,v,false)}catch{}});
+function closePops(except){document.querySelectorAll('.ctx-pop').forEach(p=>{if(p===except)return;p.classList.add('hidden');const b=document.querySelector(`[data-pop="${p.id}"]`);if(b)b.setAttribute('aria-expanded','false')})}
+function openPop(id){const p=$('#'+id);if(!p)return;closePops(p);p.classList.remove('hidden');const b=document.querySelector(`[data-pop="${id}"]`);if(b)b.setAttribute('aria-expanded','true')}
+document.querySelectorAll('.ctx-btn').forEach(b=>b.addEventListener('click',()=>{const p=$('#'+b.dataset.pop);p.classList.contains('hidden')?openPop(b.dataset.pop):closePops()}));
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.ctx-item,.ink-pop,.toast,input[type=file]'))return;closePops()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.ctx-pop:not(.hidden)')){closePops();e.stopPropagation()}},true);
+['#roleTiles','#thLayout'].forEach(q=>$(q).addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(closePops,120)}));
+/* the sections that now live in a tab or a pop-up are always open */
+document.querySelectorAll('.psec-flat').forEach(d=>{d.open=true;d.addEventListener('toggle',()=>{if(!d.open)d.open=true})});
+function openSec(k){const d=document.querySelector(`.psec[data-sec="${k}"]`);if(!d)return;
+  const pane=d.closest('.ppane');if(pane)setPane('#'+d.closest('.editor').id,pane.dataset.pane);
+  const pop=d.closest('.ctx-pop');if(pop){openPop(pop.id);return}
+  if(!d.open)d.open=true;d.scrollIntoView({block:'nearest',behavior:'smooth'})}
+/* the small dot on the Background button shows what is behind the words */
+function ctxDot(sel,B,fallback){const d=$(sel);if(!d)return;const b=B||{},m=b.mode||'template';d.classList.toggle('photo',m==='photo');
+  d.style.background=m==='color'&&b.color?b.color:m==='photo'?'':fallback}
 
 
 /* =====================================================================
@@ -4025,7 +4121,7 @@ function thText(c,t,L){
     :rich(c,text,{key:keyOf(text),scaleAs:'head',font:HF,weight:'800',stretch:'condensed',upper:true,lead:.84,track:-.012,italicFont:G,italicWeight:'500',italicTrack:-.02,color:L.ink,marks:[...(M[keyOf(text)]||[]),...lastLine(String(text||''),L.tone)],...o});
   const label=(o)=>{const raw=String(t.label||'');if(!raw.trim())return {height:0,bottom:o.y};
     return BF?rich(c,raw,{key:'label',font:BF,weight:'500',italicFont:G,color:L.voice,lead:1.1,min:18,marks:M.label||[],...o,size:Math.round(o.size*.8)})
-             :rich(c,'*'+raw.replace(/\*/g,'')+'*',{key:'label',font:G,weight:'400',italicFont:G,color:L.voice,lead:1.1,min:20,marks:(M.label||[]).map(m=>({...m,start:m.start+1,end:m.end+1})),...o})};
+             :rich(c,'*'+raw.replace(/\*/g,'')+'*',{key:'label',idxOff:-1,font:G,weight:'400',italicFont:G,color:L.voice,lead:1.1,min:20,marks:(M.label||[]).map(m=>({...m,start:m.start+1,end:m.end+1})),...o})};
   if(t.format==='reel'){
     if(lay==='face'){label({x:92,y:330,w:896,h:50,size:40});head(title,{x:90,y:t.label?392:350,w:900,h:t.label?520:560,size:J?150:160,min:64})}
     if(lay==='stack'){label({x:90,y:300,w:900,h:46,size:38,align:'center'});head(title,{x:90,y:t.label?356:320,w:900,h:t.label?270:300,size:J?124:132,min:56,align:'center'});head(t.bottom,{x:90,y:1390,w:900,h:240,size:J?104:112,min:48,align:'center',hl:null})}
@@ -4053,11 +4149,12 @@ function thText(c,t,L){
   }
 }
 function paintThumb(cv,t,k=1,screen=false){
-  RICH_SCALE=scaleOf(t.scale);RICH_STYLE=t.styles||{};RICH_INFO={};RICH_H=thDims(t).h;RICH_POS=t.pos||{};RICH_BOXES={};
+  RICH_SCALE=scaleOf(t.scale);RICH_STYLE=t.styles||{};RICH_INFO={};RICH_H=thDims(t).h;RICH_POS=t.pos||{};RICH_BOXES={};RICH_WORDS={};
   const {w:TW,h:TH}=thDims(t);
   if(cv.width!==TW*k)cv.width=TW*k;if(cv.height!==TH*k)cv.height=TH*k;
   const c=cv.getContext('2d');c.setTransform(k,0,0,k,0,0);
   const L=thLook(t);thBackground(c,L,TW,TH);thFrames(c,t,L,screen);drawSlideImage(c,t);thText(c,t,L);
+  paintExtras(c,t,{ink:L.ink,head:thHeadFont(t),body:thBodyFont(t)||'Bricolage Grotesque',caps:t.set==='cutout',W:TW,H:TH,text:k=>t[k]||'',marks:t.marks||{}});
   const g=thDims(t).grid;
   if(screen&&g&&thShowGrid){c.save();
     const band=(y0,y1)=>{c.fillStyle='rgba(250,156,132,.30)';c.fillRect(0,y0,TW,y1-y0);c.strokeStyle='rgba(170,60,40,.55)';c.setLineDash([16,12]);c.lineWidth=3;c.beginPath();c.moveTo(0,y0===0?y1:y0);c.lineTo(TW,y0===0?y1:y0);c.stroke()};
@@ -4071,7 +4168,7 @@ async function thPreload(){const ids=thumbs.list.flatMap(t=>(t.slots||[]).map(s=
 
 /* ---------- UI ---------- */
 function thDraw(){
-  const t=thCur(),reel=t.format==='reel',D=thDims(t);paintThumb($('#thCanvas'),t,1,true);TH_BOXES={...RICH_BOXES};TH_INFO={...RICH_INFO};syncSizes('#thumbs');growAll();
+  const t=thCur(),reel=t.format==='reel',D=thDims(t);paintThumb($('#thCanvas'),t,1,true);TH_BOXES={...RICH_BOXES};TH_INFO={...RICH_INFO};TH_WORDS={...RICH_WORDS};syncSizes('#thumbs');growAll();
   drawPick($('#thCanvas'));syncImgTilt('cover');
   if(TH_GUIDES.length){const c=$('#thCanvas').getContext('2d');c.save();c.strokeStyle='#E0604A';c.lineWidth=4;c.setLineDash([10,7]);TH_GUIDES.forEach(g=>{c.beginPath();if(g.v!=null){c.moveTo(g.v,0);c.lineTo(g.v,D.h)}else{c.moveTo(0,g.h);c.lineTo(D.w,g.h)}c.stroke()});c.restore()}
   $('#thPosReset').classList.toggle('hidden',!(t.pos&&Object.keys(t.pos).length));
@@ -4096,6 +4193,7 @@ function thSegs(){
   const kind=t.format==='reel'?'reel':'yt',[ww,wh]=kind==='reel'?[35,62]:[64,40];
   $('#thLayout').replaceChildren(...coverTiles[kind].map(([v,name,svg])=>{const b=tile(name,wire(ww,wh,svg),t.layout===v,null);b.dataset.v=v;return b}));
   $('#thCopySize').textContent=kind==='reel'?'Copy to YouTube size':'Copy to Reel size';
+  {const tl=coverTiles[kind].find(x=>x[0]===t.layout);$('#thCtxLayoutName').textContent=tl?tl[1]:''}
   thTitleBar();$('#thLookStatus').textContent=t.set==='cutout'?'Bold take':'Explainer';$('#thBgStatus').textContent={template:'Template',color:'Color',photo:'Photo'}[(t.bg||{}).mode||'template'];
   thImgCount();
   $('#thGridRow').classList.toggle('hidden',t.format!=='reel');
@@ -4133,13 +4231,14 @@ function thFields(){
 }
 async function thRender(){
   startHistory('cover');if(!thReady){thReady=true;await loadWebFonts();await thPreload()}
-  thPick=null;thSegs();thFields();thFontsUI();thInk();thImages();
+  thPick=null;thSegs();thFields();thExtraFields();thFontsUI();thInk();thImages();renderLibs();
   thRail();thDraw();
 }
 $('#thSet').onclick=e=>{const b=e.target.closest('button');if(!b)return;thCur().set=b.dataset.v;thSave();thRender()};
 $('#thBg').onclick=e=>{const b=e.target.closest('button');if(!b)return;thCur().dark=b.dataset.v==='dark';thSave();thRender()};
 function thBgPanel(){
   const t=thCur(),B=t.bg||{mode:'template'},mode=B.mode||'template';
+  ctxDot('#thCtxBgDot',B,thLook({...t,bg:{mode:'template'}}).bg);
   document.querySelectorAll('#thBgMode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
   $('#thBg').classList.toggle('hidden',mode!=='template');$('#thBgColor').classList.toggle('hidden',mode!=='color');$('#thBgPhoto').classList.toggle('hidden',mode!=='photo');
   const sw=$('#thSwatches');sw.innerHTML='';
@@ -4229,14 +4328,14 @@ async function exportCover(){const b=$('#downloadAll');if(b.disabled)return;b.di
   cv.addEventListener('pointerdown',e=>{const p=pt(e),k=tHit(p),t=thCur(),n=k?-1:imgAt(t,p);
     if(n>=0){pickImg('cover',n);renderImgs('cover');const im=imgsOf(t)[n];td={im,key:n,p,cx:im.cx,cy:im.cy,box:imgBoxOf(im),moved:false};cv.setPointerCapture(e.pointerId);e.stopImmediatePropagation();e.preventDefault();thDraw();return}
     if(!k){unpick();return}picked={on:t.id,kind:'text',key:k};const P=(t.pos||{})[k]||{};
-    td={key:k,p,dx:P.dx||0,dy:P.dy||0,box:{...TH_BOXES[k]},moved:false};cv.setPointerCapture(e.pointerId);e.stopImmediatePropagation();e.preventDefault()});
+    td={key:k,p,dx:P.dx||0,dy:P.dy||0,box:{...TH_BOXES[k]},moved:false,shift:e.shiftKey};cv.setPointerCapture(e.pointerId);e.stopImmediatePropagation();e.preventDefault()});
   cv.addEventListener('pointermove',e=>{if(!td)return;const t=thCur(),p=pt(e);let mx=p.x-td.p.x,my=p.y-td.p.y;if(!td.moved&&Math.hypot(mx,my)<4)return;td.moved=true;
     const b=td.box,sn=e.altKey?{ax:0,ay:0,g:[]}:tSnap({x0:b.x0+mx,y0:b.y0+my,x1:b.x1+mx,y1:b.y1+my,tilt:b.tilt},td.key,t);mx+=sn.ax;my+=sn.ay;TH_GUIDES=sn.g;
     if(td.im){const D=thDims(t);td.im.cx=Math.round(Math.max(0,Math.min(D.w,td.cx+mx)));td.im.cy=Math.round(Math.max(0,Math.min(D.h,td.cy+my)));thDraw();e.stopImmediatePropagation();return}
     t.pos=t.pos||{};t.pos[td.key]={dx:Math.round(td.dx+mx),dy:Math.round(td.dy+my)};thDraw();e.stopImmediatePropagation()});
   const tEnd=()=>{if(!td)return;const d=td;td=null;TH_GUIDES=[];if(d.moved||d.im)leaveField();
     if(!d.moved&&d.im){thDraw();openSec('v3-th-image');return}
-    if(!d.moved){const ta=$('#'+{label:'thLabel',title:'thTitle',bottom:'thBottom'}[d.key]);if(ta){ta.focus();ta.scrollIntoView({block:'center',behavior:'smooth'})}thDraw();return}
+    if(!d.moved){thDraw();pickWord('cover',d.key,d.p,d.shift);return}
     thSave();thDraw();thRail()};
   cv.addEventListener('pointerup',tEnd);cv.addEventListener('pointercancel',tEnd);
   cv.addEventListener('pointerdown',e=>{const p=pt(e),i=hit(p);if(i<0)return;thSel=i;const t=thCur(),sl=thSlot(t,i);
@@ -4248,6 +4347,158 @@ async function exportCover(){const b=$('#downloadAll');if(b.disabled)return;b.di
   const end=()=>{if(d){d=null;thSave();thRail()}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   cv.addEventListener('pointermove',e=>{if(d||td)return;const p=pt(e);cv.style.cursor=tHit(p)||imgAt(thCur(),p)>=0?'move':hit(p)>=0?'grab':'default'});
 })();
+
+/* =====================================================================
+   EDIT ON THE SLIDE — click a word to style it, double-click to type,
+   your own text boxes, Your photos, photo layouts, Your stickers
+   ===================================================================== */
+const FIELD_ID={label:'thLabel',title:'thTitle',bottom:'thBottom'};
+const fieldTa=(kind,key)=>kind==='carousel'?document.getElementById('f_'+key):document.getElementById(FIELD_ID[key]||('th_'+key));
+const scopeOf=kind=>kind==='carousel'?'#editor':'#thumbs';
+const dimsOf=kind=>kind==='carousel'?{w:1080,h:1350}:thDims(thCur());
+function screenRect(kind,b){const cv=kind==='carousel'?$('#canvas'):$('#thCanvas'),r=cv.getBoundingClientRect(),D=dimsOf(kind),sx=r.width/D.w,sy=r.height/D.h;
+  const P=[[b.x0,b.y0],[b.x1,b.y0],[b.x0,b.y1],[b.x1,b.y1]].map(([x,y])=>b.tilt?turn({x,y},b.tilt,b.px,b.py):{x,y}),xs=P.map(p=>p.x),ys=P.map(p=>p.y);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  return {left:r.left+x0*sx,right:r.left+x1*sx,top:r.top+y0*sy,bottom:r.top+y1*sy,width:(x1-x0)*sx,height:(y1-y0)*sy}}
+function wordAt(words,box,q){const p=box?toBox(q,box):q;let best=null,bd=Infinity;
+  for(const w of words||[]){if(p.y<w.y0-6||p.y>w.y1+6)continue;const d=p.x<w.x0?w.x0-p.x:p.x>w.x1?p.x-w.x1:0;if(d<bd){bd=d;best=w}}
+  return bd<=40?best:null}
+function thCapture(key,ta){thPick=ta.selectionStart<ta.selectionEnd?{key,start:ta.selectionStart,end:ta.selectionEnd}:null;if(thPick)showInkPop(ta,thApplyColor,FMT_THUMB);else if(inkPopFor&&inkPopFor.ta===ta)hideInkPop();thInk()}
+/* a click on a word selects it in its text box (Shift-click adds the next words), and the style pop-up opens right under it */
+function pickWord(kind,key,p,shift){
+  const box=(kind==='carousel'?CANVAS_BOXES:TH_BOXES)[key],w=wordAt((kind==='carousel'?CANVAS_WORDS:TH_WORDS)[key],box,p),ta=fieldTa(kind,key);if(!ta)return;
+  setPane(scopeOf(kind),'text');const f=ta.closest('.field');
+  const had=document.activeElement===ta&&ta.selectionStart<ta.selectionEnd?[ta.selectionStart,ta.selectionEnd]:null;
+  ta.focus({preventScroll:true});if(f){activate(f);setTimeout(()=>f.scrollIntoView({block:'nearest',behavior:'smooth'}),60)}
+  if(!w)return;let a=w.s,b=w.e;if(shift&&had){a=Math.min(a,had[0]);b=Math.max(b,had[1])}
+  ta.setSelectionRange(a,b);kind==='carousel'?captureSelection(key,ta):thCapture(key,ta);
+  if(inkPopFor&&inkPopFor.ta===ta){const W=(kind==='carousel'?CANVAS_WORDS:TH_WORDS)[key].filter(x=>x.s>=a&&x.e<=b),bx={x0:Math.min(...W.map(x=>x.x0)),x1:Math.max(...W.map(x=>x.x1)),y0:Math.min(...W.map(x=>x.y0)),y1:Math.max(...W.map(x=>x.y1)),tilt:box&&box.tilt,px:box&&box.px,py:box&&box.py};
+    inkPopFor.at=screenRect(kind,bx);placeInkPop()}
+}
+/* double-click: type right on the slide, in a small box over the words */
+let inlineBox=null;
+function closeInline(){if(!inlineBox)return;const d=inlineBox;inlineBox=null;d.remove()}
+function inlineEdit(kind,key){closeInline();hideInkPop();const ta=fieldTa(kind,key),box=(kind==='carousel'?CANVAS_BOXES:TH_BOXES)[key];if(!ta||!box)return;
+  const R=screenRect(kind,box),d=el('div','inline-edit'),ed=el('textarea');ed.value=ta.value;ed.setAttribute('aria-label','Edit this text');ed.spellcheck=true;
+  d.append(ed,el('small',null,'Changes show on the slide as you type. Press Esc when you’re done.'));document.body.append(d);
+  const w=Math.max(300,Math.min(560,R.width+28));d.style.width=w+'px';d.style.left=Math.max(8,Math.min(innerWidth-w-8,R.left-14))+'px';d.style.top=Math.max(8,Math.min(innerHeight-180,R.top-12))+'px';
+  const a=ta.selectionStart,b=ta.selectionEnd;ed.focus();a<b?ed.setSelectionRange(a,b):ed.select();
+  ed.oninput=()=>{ta.value=ed.value;ta.dispatchEvent(new Event('input',{bubbles:true}))};
+  ed.onkeydown=e=>{if(e.key==='Escape'||(e.key==='Enter'&&(e.metaKey||e.ctrlKey))){e.preventDefault();e.stopPropagation();closeInline()}};
+  inlineBox=d}
+document.addEventListener('pointerdown',e=>{if(inlineBox&&!inlineBox.contains(e.target))closeInline()},true);
+[['carousel','#canvas'],['cover','#thCanvas']].forEach(([kind,q])=>{const cv=$(q);cv.addEventListener('dblclick',e=>{
+  const r=cv.getBoundingClientRect(),D=dimsOf(kind),p={x:(e.clientX-r.left)*D.w/r.width,y:(e.clientY-r.top)*D.h/r.height},boxes=kind==='carousel'?CANVAS_BOXES:TH_BOXES;
+  const ok=kind==='carousel'?new Set(activeFields(current()).map(([k])=>k)):null;let best=null,ba=Infinity;
+  for(const [k,b] of Object.entries(boxes)){if(ok&&!ok.has(k))continue;const z=toBox(p,b);if(z.x<b.x0-12||z.x>b.x1+12||z.y<b.y0-12||z.y>b.y1+12)continue;const a=(b.x1-b.x0)*(b.y1-b.y0);if(a<ba){ba=a;best=k}}
+  if(best){e.preventDefault();inlineEdit(kind,best)}})});
+
+/* your own text boxes: "Add a headline" / "Add smaller words" */
+function paintExtras(c,p,o){
+  extrasOf(p).forEach((x,i)=>{const hd=x.kind==='head',raw=o.text(x.key);
+    rich(c,raw,{key:x.key,scaleAs:hd?'head':'text',x:Math.round(o.W*.09),y:Math.round(o.H*(x.y!=null?x.y:(hd?.36:.6)+(i%4)*.05)),w:Math.round(o.W*.82),h:Math.round(o.H*(hd?.3:.22)),
+      size:Math.round(Math.min(o.W,o.H*1.2)*(hd?.1:.042)),min:14,lead:hd?.92:1.3,font:hd?o.head:o.body,weight:hd?(o.caps?'800':'500'):'400',stretch:hd&&o.caps?'condensed':undefined,upper:hd&&o.caps,
+      track:hd?-.02:0,italicFont:GARAMOND,italicWeight:'500',color:o.ink,marks:o.marks[x.key]||[]})});
+}
+function addExtra(kind,which){
+  const p=IMG[kind].post(),n=extrasOf(p).reduce((m,x)=>Math.max(m,+x.key.slice(1)||0),0)+1,key='x'+n,txt=which==='head'?'Your headline':'Smaller words go here';
+  const D=dimsOf(kind),boxes=Object.values(kind==='carousel'?CANVAS_BOXES:TH_BOXES),bh=which==='head'?.13:.07;
+  const hit=f=>boxes.reduce((n,b)=>n+Math.max(0,Math.min(b.y1,D.h*(f+bh)+20)-Math.max(b.y0,D.h*f-20)),0),y=(which==='head'?[.08,.36,.6,.78]:[.84,.62,.4,.14]).reduce((a,f)=>hit(f)<hit(a)?f:a);
+  p.extra=[...extrasOf(p),{key,kind:which,y:y==null?(which==='head'?.36:.62):y}];
+  if(kind==='carousel'){p.content[key]=txt;save();renderEditor()}else{p[key]=txt;thSave();thRender()}
+  picked={on:p.id,kind:'text',key};kind==='carousel'?renderCanvas():thDraw();setPane(scopeOf(kind),'text');
+  const ta=fieldTa(kind,key);if(ta){ta.focus({preventScroll:true});ta.select();const f=ta.closest('.field');if(f){activate(f);f.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+}
+function removeExtra(kind,key){
+  const p=IMG[kind].post(),was=structuredClone({extra:p.extra,text:kind==='carousel'?p.content[key]:p[key],marks:(p.marks||{})[key],pos:(p.pos||{})[key],style:(p.styles||{})[key]});
+  p.extra=extrasOf(p).filter(x=>x.key!==key);if(!p.extra.length)delete p.extra;
+  if(kind==='carousel')delete p.content[key];else delete p[key];
+  for(const k of ['marks','pos','styles'])if(p[k])delete p[k][key];
+  if(picked&&picked.key===key)picked=null;hideInkPop();
+  const back=()=>{p.extra=was.extra;if(kind==='carousel')p.content[key]=was.text;else p[key]=was.text;if(was.marks)(p.marks=p.marks||{})[key]=was.marks;if(was.pos)(p.pos=p.pos||{})[key]=was.pos;if(was.style)(p.styles=p.styles||{})[key]=was.style;kind==='carousel'?(save(),renderEditor()):(thSave(),thRender())};
+  if(kind==='carousel'){save();renderEditor()}else{thSave();thRender()}
+  toast('Text removed','Undo',back);
+}
+$('#addHead').onclick=()=>addExtra('carousel','head');$('#addSmall').onclick=()=>addExtra('carousel','small');
+$('#thAddHead').onclick=()=>addExtra('cover','head');$('#thAddSmall').onclick=()=>addExtra('cover','small');
+function thExtraFields(){const t=thCur();$('#thExtraFields').replaceChildren(...extrasOf(t).map(x=>{
+  const [label,hint]=EXTRA_LABEL[x.kind],f=el('div','field'),l=el('label',null,label),ta=el('textarea'),id='th_'+x.key;ta.id=id;l.htmlFor=id;ta.rows=2;ta.value=t[x.key]||'';
+  ta.oninput=()=>{const T=thCur();adjustMarks(T,x.key,T[x.key]||'',ta.value);T[x.key]=ta.value;thSave();thDraw()};
+  const cap=()=>thCapture(x.key,ta);['select','keyup','mouseup'].forEach(ev=>ta.addEventListener(ev,cap));fmtKeys(ta,FMT_THUMB);
+  const foot=el('div','field-foot'),rm=el('button','link-btn x-remove','Remove');rm.type='button';rm.onclick=()=>removeExtra('cover',x.key);foot.append(el('span','hint',hint),rm);
+  f.append(l,ta,foot,styleBar(CTX_COVER,x.key,label));f.addEventListener('focusin',()=>activate(f));return f}))}
+/* Delete or Backspace removes your own text box when it is picked on the slide */
+addEventListener('keydown',e=>{if(!['Delete','Backspace'].includes(e.key)||inField(e)||overlayOpen()||inlineBox)return;const kind=openKind();if(!kind||!picked||picked.kind!=='text')return;
+  const p=IMG[kind].post();if(p&&picked.on===p.id&&isExtra(p,picked.key)){e.preventDefault();removeExtra(kind,picked.key)}});
+
+/* photo layouts: a photo in each part of the slide */
+const GRID_ICONS={'1':'<rect x="4" y="4" width="16" height="16" rx="1.5"/>','2v':'<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M12 4v16"/>','2h':'<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 12h16"/>','4':'<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M12 4v16M4 12h16"/>'};
+const GRID_NAMES={'1':'One photo','2v':'Two side by side','2h':'Two stacked','4':'Four'};
+function gridCells(layout,W,H){const w=W/2,h=H/2;return ({'1':[[0,0,W,H]],'2v':[[0,0,w,H],[w,0,W-w,H]],'2h':[[0,0,W,h],[0,h,W,H-h]],'4':[[0,0,w,h],[w,0,W-w,h],[0,h,w,H-h],[w,h,W-w,H-h]]})[layout]||[[0,0,W,H]]}
+var gridSel=null;
+function gridOf(s){const b=s.bg||{};return b.mode==='photo'&&b.layout&&b.layout!=='1'?b.layout:null}
+function gridPhotos(b){return [b.photoId,...(b.cells||[])].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i)}
+function setGrid(layout){const s=current(),b=slideBg(s),was=structuredClone(b),have=gridPhotos(b);
+  s.bg={...b,mode:'photo',layout,tone:b.tone||'light',dim:b.dim==null?.25:b.dim};
+  if(layout==='1'){s.bg.photoId=have[0]||null;delete s.bg.cells}else{const n=gridCells(layout,1,1).length;s.bg.cells=Array.from({length:n},(_,i)=>have[i]||null);s.bg.photoId=s.bg.cells[0]}
+  gridSel={on:s.id,i:Math.max(0,s.bg.cells?s.bg.cells.findIndex(x=>!x):0)};if(gridSel.i<0)gridSel.i=0;
+  bgChanged();renderGridPick();toast(layout==='1'?'One photo behind your words. Pick a photo from Your photos.':'Tap a part on the slide, then pick a photo.','Undo',()=>{s.bg=was;bgChanged();renderGridPick()})}
+function setCell(s,i,id){const b=s.bg;b.cells=b.cells||[];b.cells[i]=id;if(i===0)b.photoId=id;const n=b.cells.findIndex(x=>!x);gridSel=n>=0?{on:s.id,i:n}:{on:s.id,i};bgChanged();renderGridPick()}
+function gridTap(s,p){const L=gridOf(s);if(!L)return;const i=gridCells(L,1080,1350).findIndex(r=>p.x>=r[0]&&p.x<=r[0]+r[2]&&p.y>=r[1]&&p.y<=r[1]+r[3]);if(i<0)return;
+  gridSel={on:s.id,i};setPane('#editor','photos');renderCanvas()}
+/* on the editing canvas only: a dashed box on empty parts, a clay outline on the picked part */
+function gridMarks(){const s=current(),L=gridOf(s);if(!L)return;const c=$('#canvas').getContext('2d'),cells=s.bg.cells||[];c.save();
+  gridCells(L,1080,1350).forEach((r,i)=>{const on=gridSel&&gridSel.on===s.id&&gridSel.i===i;
+    if(!cells[i]){c.fillStyle='rgba(239,232,221,.9)';c.fillRect(r[0]+10,r[1]+10,r[2]-20,r[3]-20);c.setLineDash([14,10]);c.lineWidth=3;c.strokeStyle='rgba(0,57,55,.45)';c.strokeRect(r[0]+10,r[1]+10,r[2]-20,r[3]-20);
+      c.setLineDash([]);c.fillStyle='rgba(0,57,55,.7)';c.font=fontStr('600',30,'Bricolage Grotesque');c.textAlign='center';c.textBaseline='middle';c.fillText(on?'Now pick a photo':'Tap, then pick a photo',r[0]+r[2]/2,r[1]+r[3]/2)}
+    if(on){c.setLineDash([]);c.lineWidth=8;c.strokeStyle='#FA9C84';c.strokeRect(r[0]+4,r[1]+4,r[2]-8,r[3]-8)}});c.restore()}
+function renderGridPick(){const s=current(),b=s.bg||{},cur=b.mode==='photo'&&(b.layout||(b.photoId?'1':''));
+  $('#gridPick').replaceChildren(...['1','2v','2h','4'].map(k=>{const btn=el('button');btn.type='button';btn.title=GRID_NAMES[k];btn.setAttribute('aria-label',GRID_NAMES[k]);btn.setAttribute('aria-pressed',String(cur===k));btn.innerHTML='<svg viewBox="0 0 24 24">'+GRID_ICONS[k]+'</svg>';btn.onclick=()=>setGrid(k);return btn}));
+  $('#gridOff').classList.toggle('hidden',!cur)}
+$('#gridOff').onclick=()=>{const s=current(),was=structuredClone(s.bg);s.bg={...s.bg,mode:'template'};delete s.bg.layout;gridSel=null;bgChanged();renderGridPick();toast('Photo layout removed','Undo',()=>{s.bg=was;bgChanged();renderGridPick()})};
+
+/* Your photos and Your stickers */
+if(!photoLib){const ids=[];const take=v=>{if(v&&!ids.includes(v))ids.push(v)};
+  Object.values(lib.carousels||{}).forEach(cr=>(cr.slides||[]).forEach(s=>{imgsOf(s).forEach(m=>take(m.id));if(s.bg){take(s.bg.photoId);(s.bg.cells||[]).forEach(take)}}));
+  thumbs.list.forEach(tt=>{(tt.slots||[]).forEach(x=>take(x&&x.id));if(tt.bg)take(tt.bg.photoId);imgsOf(tt).forEach(m=>take(m.id))});
+  photoLib=ids.filter(id=>!stickerLib.includes(id));saveLibs()}
+const libFile=el('input');libFile.type='file';libFile.accept='image/png,image/jpeg,image/webp';libFile.multiple=true;libFile.hidden=true;document.body.append(libFile);
+const stickerFile=el('input');stickerFile.type='file';stickerFile.accept='image/png,image/webp';stickerFile.multiple=true;stickerFile.hidden=true;document.body.append(stickerFile);
+let libOpen=false;
+async function ensurePhoto(id){const v=photoCache.get(id);if(v&&v!=='loading')return v;try{const blob=await getFont(id);if(!blob)return null;const bm=await createImageBitmap(blob);photoCache.set(id,bm);return bm}catch{return null}}
+function libCell(id,sticker,onpick,onremove,label){const cell=el('div','lib-cell'),b=el('button','lib-tile'+(sticker?' sticker':'')),cv=el('canvas');cv.width=cv.height=160;b.type='button';b.setAttribute('aria-label',label);b.title=label;b.append(cv);b.onclick=onpick;
+  ensurePhoto(id).then(bm=>{if(!bm){cell.remove();return}const x=cv.getContext('2d');if(sticker){const s=Math.min(136/bm.width,136/bm.height),w=bm.width*s,h=bm.height*s;x.drawImage(bm,(160-w)/2,(160-h)/2,w,h)}else drawCover(x,bm,160,160)});
+  const rm=el('button','x','×');rm.type='button';rm.title=sticker?'Remove from your stickers':'Remove from your photos';rm.setAttribute('aria-label',rm.title);rm.onclick=e=>{e.stopPropagation();onremove()};
+  cell.append(b,rm);return cell}
+function plusCell(label,fn){const cell=el('div','lib-cell'),b=el('button','lib-tile add','+');b.type='button';b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;cell.append(b);return cell}
+function usePhoto(kind,id){
+  if(kind==='carousel'){const s=current();if(gridOf(s)){const cells=s.bg.cells||[];let i=gridSel&&gridSel.on===s.id?gridSel.i:cells.findIndex(x=>!x);if(i<0&&!(gridSel&&gridSel.on===s.id))i=-1;if(i>=0){setCell(s,i,id);libAdd(photoLib,id);renderLibs();return}}
+    else if(s.bg&&s.bg.mode==='photo'&&s.bg.layout==='1'&&!s.bg.photoId){s.bg.photoId=id;bgChanged();renderGridPick();libAdd(photoLib,id);renderLibs();return}}
+  else{const t=thCur(),fr=thFramesOf(t);if(thSel!=null&&fr[thSel]){const sl=thSlot(t,thSel);if(!sl.id){Object.assign(sl,{id,ox:0,oy:0,zoom:1});thSave();thRender();libAdd(photoLib,id);renderLibs();toast('Photo added to the frame. Drag inside the frame to reposition it.');return}}}
+  addImageIds(kind,[id]);libAdd(photoLib,id);renderLibs()}
+function addImageIds(kind,ids,o={}){const K=IMG[kind],p=K.post(),L=ownImgs(p),d=K.start();
+  ids.forEach(id=>{const k=L.length%6*70,w=o.w?Math.round(K.w()*o.w):d.w,cx=o.center?K.w()/2:d.cx,cy=o.center?K.h()/2:d.cy;L.push({id,...d,w,cx:Math.min(K.w()-60,cx+k),cy:Math.min(K.h()-60,cy+k)})});
+  pickImg(kind,L.length-1);K.commit();renderImgs(kind);toast(o.w?'Sticker added. Drag it into place.':'Photo added. Drag to move it.')}
+function renderLibs(){
+  const kind=openKind()||'carousel',P=kind==='carousel'?'':'th',q=s=>'#'+(P?P+s[0].toUpperCase()+s.slice(1):s);
+  const lst=(photoLib||[]),max=libOpen?lst.length:7,box=$(q('photoLib'));
+  box.replaceChildren(plusCell('Upload photos',()=>{libFile.dataset.kind=kind;libFile.click()}),...lst.slice(0,max).map(id=>libCell(id,false,()=>usePhoto(kind,id),()=>{const i=photoLib.indexOf(id);photoLib.splice(i,1);saveLibs();renderLibs();toast('Removed from your photos. Slides that use it keep it.','Undo',()=>{photoLib.splice(i,0,id);saveLibs();renderLibs()})},'Add this photo')));
+  const all=$(q('photoLibAll'));all.classList.toggle('hidden',lst.length<=7);all.textContent=libOpen?'Show fewer':'Show all '+lst.length;all.onclick=()=>{libOpen=!libOpen;renderLibs()};
+  box.nextElementSibling.textContent=kind==='carousel'&&gridOf(current())?'Tap a part on the slide, then tap a photo here.':kind==='cover'?'Tap one to put it in the picked frame, or anywhere on the cover.':'Tap one to add it to the slide.';
+  $(q('stickerLib')).replaceChildren(plusCell('Upload stickers',()=>{stickerFile.dataset.kind=kind;stickerFile.click()}),...stickerLib.map(id=>libCell(id,true,()=>addImageIds(kind,[id],{w:.24,center:true}),()=>{const i=stickerLib.indexOf(id);stickerLib.splice(i,1);saveLibs();renderLibs();toast('Removed from your stickers. Slides that use it keep it.','Undo',()=>{stickerLib.splice(i,0,id);saveLibs();renderLibs()})},'Add this sticker')));
+  /* background photo row */
+  const row=$(q('bgRow')),cv=row.querySelector('canvas'),x=cv.getContext('2d'),B=(kind==='carousel'?current():thCur()).bg||{},pid=B.mode==='photo'&&(B.photoId||(B.cells||[]).find(Boolean));x.clearRect(0,0,88,88);
+  if(pid)ensurePhoto(pid).then(bm=>{if(bm)drawCover(x,bm,88,88)});row.querySelector('em').textContent=pid?'Change':'Add';
+  row.onclick=()=>openPop(kind==='carousel'?'bgPop':'thBgPop');
+  if(kind==='carousel')renderGridPick();
+}
+libFile.onchange=async e=>{const files=[...e.target.files],kind=libFile.dataset.kind||'carousel';e.target.value='';const ids=[];
+  for(const f of files){try{ids.push(await storeSlideImage(f))}catch{}}if(!ids.length){toast('Could not load that image');return}
+  if(ids.length===1)usePhoto(kind,ids[0]);else{renderLibs();toast(ids.length+' photos added to Your photos. Tap one to use it.')}};
+window.__libsReady=true;if(paneOf('#editor')!=='text'||paneOf('#thumbs')!=='text')renderLibs();
+stickerFile.onchange=async e=>{const files=[...e.target.files],kind=stickerFile.dataset.kind||'carousel';e.target.value='';const ids=[];
+  for(const f of files){try{const id=await storeSlideImage(f);const i=photoLib.indexOf(id);if(i>=0)photoLib.splice(i,1);libAdd(stickerLib,id);ids.push(id)}catch{}}
+  if(!ids.length){toast('Could not load that sticker');return}saveLibs();renderLibs();if(ids.length===1)addImageIds(kind,ids,{w:.24,center:true});else toast(ids.length+' stickers saved. Tap one to add it.')};
 
 /* registered last, but it listens first (capture) */
 tiltHandle($('#thCanvas'),thDraw,()=>{thSave();thDraw();thImages();thRail()});

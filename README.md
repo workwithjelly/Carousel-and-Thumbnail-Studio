@@ -96,6 +96,10 @@ Fonts and colors can be changed in both, so pick by what you're saying, not by t
 - **Two built-in template sets** (Explainer and Bold take), each with a cover, four content layouts (Point, Idea + in practice, Big statement, Point + image) and a Where I'd start closing slide (as a list or as text).
 - **Up to 20 slides** per carousel. Drag to reorder, duplicate, or delete.
 - **Add as many images as you want** to a slide or a cover, one at a time or several at once. Click one to size, tilt, reorder or remove it.
+- **Edit on the slide:** click a word to style it (bold, italic, underline, size, color), Shift-click to add the next words, and double-click to type right on the slide.
+- **Text, Photos and Stickers tabs:** add your own headline or smaller words anywhere; reuse every photo you have uploaded from Your photos; save PNG stickers once and tap to add them to any slide or cover.
+- **Photo layouts:** one photo, two side by side, two stacked, or four, behind your words. Tap a part, then pick a photo.
+- **Layout and Background** sit in a small bar above the canvas.
 - **Move anything:** drag text and images on slides and covers. Pieces snap to the center, the margins and each other, with a guide line to show it. Hold Option/Alt to move freely, or nudge with the arrow keys.
 - **Tilt anything:** click a piece of text, an image or a cover photo, then turn the round handle. It straightens itself near 0, and Shift turns in steps of 15°. You can also type an exact angle.
 - **Highlight a word:** select it and click Highlight. The same pop-up has bold, underline, size and color. Shortcuts: Cmd/Ctrl + I to highlight, B for bold, U for underline.
